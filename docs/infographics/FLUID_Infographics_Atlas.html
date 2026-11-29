@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>FLUID Visual Infographic Atlas (INF-00 to INF-08)</title>
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0b1120; color: #f8fafc; }
+  .page { width: 1600px; height: 900px; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+</style>
+</head>
+<body>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-00</text>
+  <text x="176" y="61" class="title">MODULAR ATTENTION — THE ARCHITECTURE OF FOCUS</text>
+  <text x="176" y="87" class="subtitle">Master Encompassing Map: How FLUID Structures Language Across Space and Time So Human &amp; AI Attention Never Collapses</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Top Crisis & Center Hub -->
+  <rect x="60" y="122" width="450" height="255" rx="10" fill="#1a1423" stroke="#ef4444" stroke-width="2"/>
+  <text x="80" y="154" class="h-card" fill="#f87171">1. The Second Crisis (Verification Bottleneck)</text>
+  <text x="80" y="184" class="b-card">• 1968 First Crisis: Scarcity of typing code.</text>
+  <text x="80" y="210" class="b-card">• 2026 Second Crisis: AI makes generation free;</text>
+  <text x="94" y="232" class="b-card">Verification Latency (Lv) is the bottleneck.</text>
+  <text x="80" y="262" class="b-card">• Human working memory (7±2 / 4±1) and</text>
+  <text x="94" y="284" class="b-card">15 calibrated LLMs hit the SAME wall:</text>
+  <text x="94" y="314" class="h-card" fill="#fbbf24">CC = (E + C)² ≤ 81   (≤ 15 Minutes)</text>
+  <text x="80" y="346" class="small">Scale does not buy structure. Fragmentation = collapse.</text>
+
+  <rect x="540" y="122" width="520" height="255" rx="10" fill="#1e1b18" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="800" cy="248" r="105" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="800" y="156" text-anchor="middle" class="h-card" fill="#fbbf24">0D · MODULAR ATTENTION FOCUS</text>
+  <text x="800" y="182" text-anchor="middle" class="small">Vaswani (2017) = How the Shell attends</text>
+  <text x="800" y="202" text-anchor="middle" class="small">FLUID (2026) = What the Ghost attends to</text>
+  <text x="800" y="238" text-anchor="middle" class="title" fill="#fde68a">WIP = 1 · CC ≤ 81</text>
+  <text x="800" y="268" text-anchor="middle" class="b-card">One Cohesive Scene · ≤ 15-Minute Test</text>
+  <text x="800" y="294" text-anchor="middle" class="b-card">2D Standing Rules + 3D Temporals → 1D Thread</text>
+  <text x="800" y="322" text-anchor="middle" class="mono small" fill="#fed7aa">CC_target ≤ min(81, CC_calibrated(LLM))</text>
+  <text x="800" y="356" text-anchor="middle" class="small" fill="#fbbf24">▼ Encompasses the 8 Detail Pillars Below ▼</text>
+
+  <rect x="1090" y="122" width="450" height="255" rx="10" fill="#112233" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1110" y="154" class="h-card" fill="#38bdf8">2. Ghost-to-Shell Hardware Routing</text>
+  <text x="1110" y="182" class="small">Leaderboards (AAII) measure Facts (K) + Templates (P).</text>
+  <text x="1110" y="202" class="small">FLUID structures Structural Reasoning (R):</text>
+  <text x="1110" y="234" class="b-card" fill="#bae6fd">① Concise Name → Coherent MoE Expert Routing</text>
+  <text x="1110" y="264" class="b-card" fill="#bae6fd">② Cohesion &amp; Lenses → Bounded K/V Keys (CC≤81)</text>
+  <text x="1110" y="294" class="b-card" fill="#bae6fd">③ Named step + Fact (C@t_k) → Layer Depth Reset</text>
+  <text x="1110" y="328" class="b-card">Result: 4.0×–9.0× lower reasoning token cost</text>
+  <text x="1110" y="350" class="small">and zero state superposition up to CC = 144.</text>
+
+  <rect x="60" y="415" width="355" height="185" rx="10" fill="#131c31" stroke="#f59e0b" stroke-width="2"/><rect x="60" y="415" width="355" height="32" rx="8" fill="#f59e0b"/><text x="74" y="437" class="badge">INF-01 · METALLURGY</text><text x="76" y="471" class="h-card" fill="#f59e0b">SOLID Stone → FLUID Iron</text><text x="76" y="497" class="b-card">Stone bricks crack under change.</text><text x="76" y="519" class="b-card">Iron is ductile, malleable &amp; castable</text><text x="76" y="541" class="b-card">under HEAT = Reasoning &amp; Attention.</text><text x="76" y="563" class="b-card">Built for managed change to evolve.</text><rect x="435" y="415" width="355" height="185" rx="10" fill="#131c31" stroke="#38bdf8" stroke-width="2"/><rect x="435" y="415" width="355" height="32" rx="8" fill="#38bdf8"/><text x="449" y="437" class="badge">INF-02 · 5 GUIDELINES</text><text x="451" y="471" class="h-card" fill="#38bdf8">S·O·L·I·D → F·L·U·I·D</text><text x="451" y="497" class="b-card">(F) Fluid Cohesion · (L) Living Contracts</text><text x="451" y="519" class="b-card">(U) Unbroken Trust · (I) Intentional Roles</text><text x="451" y="541" class="b-card">(D) Contract Dependency</text><text x="451" y="563" class="b-card">Two Gates: Focus (CC≤81) &amp; Lifecycle.</text><rect x="810" y="415" width="355" height="185" rx="10" fill="#131c31" stroke="#a855f7" stroke-width="2"/><rect x="810" y="415" width="355" height="32" rx="8" fill="#a855f7"/><text x="824" y="437" class="badge">INF-03 · KNOWLEDGE-TIME</text><text x="826" y="471" class="h-card" fill="#a855f7">Temporal vs. Transcendental</text><text x="826" y="497" class="b-card">Ephemeral (Slack) → Temporal (Jira)</text><text x="826" y="519" class="b-card">→ THE UPWARD MELT → Transcendental</text><text x="826" y="541" class="b-card">Standing Concept (Wiki/Git, ≤15 min).</text><text x="826" y="563" class="b-card">Zero ticket graveyards; zero wiki rot.</text><rect x="1185" y="415" width="355" height="185" rx="10" fill="#131c31" stroke="#10b981" stroke-width="2"/><rect x="1185" y="415" width="355" height="32" rx="8" fill="#10b981"/><text x="1199" y="437" class="badge">INF-04 · 4 DIMENSIONS</text><text x="1201" y="471" class="h-card" fill="#10b981">0D · 1D · 2D · 3D Geometry</text><text x="1201" y="497" class="b-card">0D The Instant (Focus, C@t_k, Git SHA)</text><text x="1201" y="519" class="b-card">1D Current Intent Thread (behavior)</text><text x="1201" y="541" class="b-card">2D Standing Concepts (Transcendental)</text><text x="1201" y="563" class="b-card">3D Other Threads (Temporal work)</text><rect x="60" y="625" width="355" height="185" rx="10" fill="#131c31" stroke="#ef4444" stroke-width="2"/><rect x="60" y="625" width="355" height="32" rx="8" fill="#ef4444"/><text x="74" y="647" class="badge">INF-05 · BOUNDARY PRICE</text><text x="76" y="681" class="h-card" fill="#ef4444">Distance Cliff (D: 0.1→22)</text><text x="76" y="707" class="b-card">D=0.5 Cohesive Module / Same Doc</text><text x="76" y="729" class="b-card">D=1.0 Stack Babel · D=1.5 Living Lens</text><text x="76" y="751" class="b-card">D=22.0 Network &amp; 4-Silo Cliff (5Mx).</text><text x="76" y="773" class="b-card">Splitting without gate pays 4–9x CoT.</text><rect x="435" y="625" width="355" height="185" rx="10" fill="#131c31" stroke="#eab308" stroke-width="2"/><rect x="435" y="625" width="355" height="32" rx="8" fill="#eab308"/><text x="449" y="647" class="badge">INF-06 · SEMANTIC MASS</text><text x="451" y="681" class="h-card" fill="#eab308">Physics &amp; Pipeline of Naming</text><text x="451" y="707" class="b-card">Concise Name = Gravity Well (E=1).</text><text x="451" y="729" class="b-card">Purge Black Holes (*Manager, *Service).</text><text x="451" y="751" class="b-card">Deferred Naming (T1→T5): Story →</text><text x="451" y="773" class="b-card">Anon [A-01] → Group M01 → True Name.</text><rect x="810" y="625" width="355" height="185" rx="10" fill="#131c31" stroke="#ec4899" stroke-width="2"/><rect x="810" y="625" width="355" height="32" rx="8" fill="#ec4899"/><text x="824" y="647" class="badge">INF-07 · ONTOLOGY</text><text x="826" y="681" class="h-card" fill="#ec4899">Linguistic Beings &amp; Matrix</text><text x="826" y="707" class="b-card">Beings = Linguistic &amp; Historical Beings.</text><text x="826" y="729" class="b-card">Code = Executable Dialogue (Ghost/Shell).</text><text x="826" y="751" class="b-card">Architecture = Matrix of Distinctions</text><text x="826" y="773" class="b-card">(Echeverría 1993/1995; Malpica 2025).</text><rect x="1185" y="625" width="355" height="185" rx="10" fill="#131c31" stroke="#06b6d4" stroke-width="2"/><rect x="1185" y="625" width="355" height="32" rx="8" fill="#06b6d4"/><text x="1199" y="647" class="badge">INF-08 · FRACTAL UNIT</text><text x="1201" y="681" class="h-card" fill="#06b6d4">Modular Abstractions L0–L5</text><text x="1201" y="707" class="b-card">Module ≡ Concept ≡ Object across</text><text x="1201" y="729" class="b-card">L0 Fact → L1 Step → L2 Lens → L3 Cell</text><text x="1201" y="751" class="b-card">→ L4 Product/Project → L5 Applied DKR.</text><text x="1201" y="773" class="b-card">Governed by Meyer&#x27;s 5 Criteria.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Master Overview (INF-00) → Zoom into INF-01 (Metallurgy) · INF-02 (Guidelines) · INF-03 (Knowledge-Time) · INF-04 (Dimensions) · INF-05 (Distance) · INF-06 (Naming) · INF-07 (Ontology) · INF-08 (Abstractions)</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-01</text>
+  <text x="176" y="61" class="title">FROM SOLID STONE TO FLUID IRON — THE METALLURGY OF EVOLUTION</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 1: Why Static Masonry Shatters Under Change, and How the Heat of Reasoning Makes Modular Systems Evolve</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Left: SOLID Stone (w=710) -->
+  <rect x="60" y="125" width="710" height="685" rx="10" fill="#1a1423" stroke="#ef4444" stroke-width="2"/>
+  <rect x="60" y="125" width="710" height="44" rx="10" fill="#ef4444"/>
+  <text x="415" y="154" text-anchor="middle" class="h-card" fill="#ffffff">LEGACY METAPHOR: STATIC CONSTRUCTION (SOLID STONE)</text>
+  <text x="86" y="202" class="h-card" fill="#fca5a5">Material State: Rigid Stone Bricks Mortared in Place</text>
+  <text x="86" y="230" class="b-card">• Treated like civil-engineering masonry: poured concrete &amp; load-bearing walls.</text>
+  <text x="86" y="256" class="b-card">• Stone has only ONE state (solid &amp; brittle) — NOT built for evolving.</text>
+  <text x="86" y="282" class="b-card">• When requirements change, modifying a wall feels like DEMOLITION.</text>
+
+  <!-- Brick wall visual -->
+  <rect x="86" y="310" width="658" height="190" rx="10" fill="#0f172a" stroke="#7f1d1d" stroke-width="2"/>
+  <text x="415" y="340" text-anchor="middle" class="small" fill="#f87171">THE DEFENSIVE FRAGMENTATION REFLEX (Shattered Across 15 Files &amp; 4 Silos)</text>
+  <rect x="106" y="360" width="145" height="50" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="178" y="390" text-anchor="middle" class="mono small">OrderController</text>
+  <rect x="266" y="360" width="145" height="50" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="338" y="390" text-anchor="middle" class="mono small">OrderService</text>
+  <rect x="426" y="360" width="145" height="50" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="498" y="390" text-anchor="middle" class="mono small">OrderDTO / Map</text>
+  <rect x="586" y="360" width="140" height="50" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="656" y="390" text-anchor="middle" class="mono small">OrderValidator</text>
+  <rect x="106" y="428" width="145" height="50" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="178" y="458" text-anchor="middle" class="mono small">Slack Thread</text>
+  <rect x="266" y="428" width="145" height="50" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="338" y="458" text-anchor="middle" class="mono small">50 Jira Tickets</text>
+  <rect x="426" y="428" width="145" height="50" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="498" y="458" text-anchor="middle" class="mono small">Stale Wiki Page</text>
+  <rect x="586" y="428" width="140" height="50" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="656" y="458" text-anchor="middle" class="mono small">Anemic Repo</text>
+
+  <text x="86" y="540" class="h-card" fill="#fca5a5">Why Static Construction Fails in the AI Era:</text>
+  <text x="86" y="572" class="b-card">✗ Cold Code / Cold Dogma: Strike unheated stone and it cracks across layers.</text>
+  <text x="86" y="602" class="b-card">✗ Attention Dissipation: Tracing 1 transaction across 15 files blows past CC ≤ 81.</text>
+  <text x="86" y="632" class="b-card">✗ 4.0× to 9.0× Reasoning Penalty: LLMs &amp; humans burn effort stitching fragments.</text>
+  <text x="86" y="662" class="b-card">✗ Fear of Modification: Teams wrap bad code in more adapters instead of fixing it.</text>
+  <rect x="86" y="695" width="658" height="85" rx="10" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
+  <text x="415" y="730" text-anchor="middle" class="h-card" fill="#fecaca">Optimization Target: "Easy Typing" (Mechanical Splitting)</text>
+  <text x="415" y="758" text-anchor="middle" class="b-card">Result: The Splinter in the Mind — fragile towers that fight back.</text>
+
+  <!-- Arrow Center -->
+  <text x="800" y="455" text-anchor="middle" class="title" fill="#f59e0b">⟹</text>
+
+  <!-- Right: FLUID Iron (w=710) -->
+  <rect x="830" y="125" width="710" height="685" rx="10" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="830" y="125" width="710" height="44" rx="10" fill="url(#amberGrad)"/>
+  <text x="1185" y="154" text-anchor="middle" class="h-card" fill="#ffffff">THE FORGE METAPHOR: LIVING METALLURGY (FLUID IRON)</text>
+  <text x="856" y="202" class="h-card" fill="#fcd34d">Material State: Ductile, Malleable &amp; Castable Under Heat</text>
+  <text x="856" y="230" class="b-card">• Software &amp; documents are living language that behaves like IRON, not stone.</text>
+  <text x="856" y="256" class="b-card">• HEAT = Human &amp; AI Reasoning (reading, understanding, loading context).</text>
+  <text x="856" y="282" class="b-card">• Depending on how much heat you apply, you reshape or recast it to EVOLVE.</text>
+
+  <!-- 3 Thermal States -->
+  <rect x="856" y="310" width="658" height="110" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="876" y="340" class="h-card" fill="#38bdf8">① COOLED AT REST (In Production) → Solid Living Contract</text>
+  <text x="876" y="368" class="b-card">Once forged and verified, the Cohesive Module cools into a strong, dependable</text>
+  <text x="876" y="392" class="b-card">boundary: Data + Behavior + Intent + Fact/Lens Contract stand together (D = 0.5).</text>
+
+  <rect x="856" y="434" width="658" height="110" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="876" y="464" class="h-card" fill="#fbbf24">② WARMED ON THE ANVIL (Moderate Heat) → Ductile &amp; Malleable</text>
+  <text x="876" y="492" class="b-card">Load the bounded module into focal attention (≤ 15 min, CC ≤ 81). The internal</text>
+  <text x="876" y="516" class="b-card">iron softens so you can hammer and refactor behavior without breaking callers.</text>
+
+  <rect x="856" y="558" width="658" height="115" rx="10" fill="#0f172a" stroke="#ea580c" stroke-width="2"/>
+  <text x="876" y="588" class="h-card" fill="#fb923c">③ MELTED IN THE CRUCIBLE (Intense Heat) → Fluid &amp; Castable</text>
+  <text x="876" y="616" class="b-card">When the domain shifts fundamentally, apply deep Socratic excavation to melt</text>
+  <text x="876" y="640" class="b-card">outdated forms completely and pour the intent into a new modular mold.</text>
+
+  <rect x="856" y="695" width="658" height="85" rx="10" fill="#0c2920" stroke="#10b981" stroke-width="2"/>
+  <text x="1185" y="730" text-anchor="middle" class="h-card" fill="#6ee7b7">Optimization Target: "Easy Thinking" (Low Thermal Resistance)</text>
+  <text x="1185" y="758" text-anchor="middle" class="b-card">Cohesive Modules sized to fit focal attention (CC ≤ 81) — built for managed change.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: Book 1 Foreword (&#x27;The Splinter in the Mind&#x27;) · The FLUID Manifesto (§The Preamble) · Volume 1 Dialogue 1.3 (&#x27;The Forging Metaphor&#x27;)</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-02</text>
+  <text x="176" y="61" class="title">FROM S·O·L·I·D TO F·L·U·I·D — THE FIVE MODULAR GUIDELINES</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 2: Reforging Five Defensive Fragmentation Rules into Five Generative Cohesion Guidelines (Principles Command; Guidelines Orient)</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Top Stanza -->
+  <rect x="60" y="116" width="1480" height="72" rx="10" fill="#1e1b18" stroke="#f59e0b" stroke-width="2"/>
+  <text x="800" y="143" text-anchor="middle" class="h-card" fill="#fbbf24">THE CONSTITUTIONAL MODULE DEFINITION (Module ≡ Concept ≡ Object)</text>
+  <text x="800" y="171" text-anchor="middle" class="b-card" fill="#fef3c7">“A Module is a named reality that gathers Data, Behavior, and Intent. It honors a Contract, focuses through Lenses, and weaves Facts through the living Channels of a system.”</text>
+
+  <rect x="60" y="200" width="710" height="88" rx="10" fill="#161f30" stroke="#64748b" stroke-width="2"/><rect x="76" y="218" width="52" height="52" rx="8" fill="#334155"/><text x="102" y="253" text-anchor="middle" class="title" fill="#cbd5e1">S</text><text x="142" y="230" class="h-card" fill="#e2e8f0">(S) Single Responsibility (SRP)</text><text x="142" y="252" class="b-card">Named cohesion but gave it no gate; drifted into slicing one transaction across</text><text x="142" y="271" class="b-card">15 micro-classes.</text><text x="800" y="252" text-anchor="middle" class="title" fill="#f59e0b">⟶</text><rect x="830" y="200" width="710" height="88" rx="10" fill="#111c2d" stroke="#f59e0b" stroke-width="2"/><rect x="846" y="218" width="52" height="52" rx="8" fill="#f59e0b"/><text x="872" y="253" text-anchor="middle" class="title" fill="#0f172a">F</text><text x="912" y="230" class="h-card" fill="#f59e0b">(F) Fluid Cohesion</text><text x="912" y="252" class="b-card">Intent, Behavior, and Data flow together, grouped by a Name; split them only as</text><text x="912" y="271" class="b-card">a tradeoff for reuse, reduced local complexity, scale, or independent evolution.</text><rect x="60" y="298" width="710" height="88" rx="10" fill="#161f30" stroke="#64748b" stroke-width="2"/><rect x="76" y="316" width="52" height="52" rx="8" fill="#334155"/><text x="102" y="351" text-anchor="middle" class="title" fill="#cbd5e1">O</text><text x="142" y="328" class="h-card" fill="#e2e8f0">(O) Open / Closed (Drifted OCP)</text><text x="142" y="350" class="b-card">1996 restatement omitted Meyer&#x27;s p. 60 permission to rewrite owned code, causing</text><text x="142" y="369" class="b-card">modification paralysis.</text><text x="800" y="350" text-anchor="middle" class="title" fill="#38bdf8">⟶</text><rect x="830" y="298" width="710" height="88" rx="10" fill="#111c2d" stroke="#38bdf8" stroke-width="2"/><rect x="846" y="316" width="52" height="52" rx="8" fill="#38bdf8"/><text x="872" y="351" text-anchor="middle" class="title" fill="#0f172a">L</text><text x="912" y="328" class="h-card" fill="#38bdf8">(L) Living Contracts</text><text x="912" y="350" class="b-card">Modules are open for managed improvements; Contracts adapt. (Honor the external</text><text x="912" y="369" class="b-card">Promise; freely refactor the internal Iron.)</text><rect x="60" y="396" width="710" height="88" rx="10" fill="#161f30" stroke="#64748b" stroke-width="2"/><rect x="76" y="414" width="52" height="52" rx="8" fill="#334155"/><text x="102" y="449" text-anchor="middle" class="title" fill="#cbd5e1">L</text><text x="142" y="426" class="h-card" fill="#e2e8f0">(L) Liskov Substitution (LSP)</text><text x="142" y="448" class="b-card">Reduced in practice to compiler syntax checks (`implements IService`) and</text><text x="142" y="467" class="b-card">brittle bytecode mocks.</text><text x="800" y="448" text-anchor="middle" class="title" fill="#10b981">⟶</text><rect x="830" y="396" width="710" height="88" rx="10" fill="#111c2d" stroke="#10b981" stroke-width="2"/><rect x="846" y="414" width="52" height="52" rx="8" fill="#10b981"/><text x="872" y="449" text-anchor="middle" class="title" fill="#0f172a">U</text><text x="912" y="426" class="h-card" fill="#10b981">(U) Unbroken Trust</text><text x="912" y="448" class="b-card">Every module honors its Contract. Trust is the system&#x27;s foundation. (Behavioral</text><text x="912" y="467" class="b-card">conformance verified on real iron.)</text><rect x="60" y="494" width="710" height="88" rx="10" fill="#161f30" stroke="#64748b" stroke-width="2"/><rect x="76" y="512" width="52" height="52" rx="8" fill="#334155"/><text x="102" y="547" text-anchor="middle" class="title" fill="#cbd5e1">I</text><text x="142" y="524" class="h-card" fill="#e2e8f0">(I) Interface Segregation (ISP)</text><text x="142" y="546" class="b-card">Shredded domain actors into dozens of single-method syntactic interfaces</text><text x="142" y="565" class="b-card">(`Readable`, `Savable`).</text><text x="800" y="546" text-anchor="middle" class="title" fill="#a855f7">⟶</text><rect x="830" y="494" width="710" height="88" rx="10" fill="#111c2d" stroke="#a855f7" stroke-width="2"/><rect x="846" y="512" width="52" height="52" rx="8" fill="#a855f7"/><text x="872" y="547" text-anchor="middle" class="title" fill="#0f172a">I</text><text x="912" y="524" class="h-card" fill="#a855f7">(I) Intentional Roles</text><text x="912" y="546" class="b-card">Use Lenses to focus the Contract into Intentional Roles. (Reenskaug DCI: one</text><text x="912" y="565" class="b-card">cohesive Actor projects role-specific Lenses.)</text><rect x="60" y="592" width="710" height="88" rx="10" fill="#161f30" stroke="#64748b" stroke-width="2"/><rect x="76" y="610" width="52" height="52" rx="8" fill="#334155"/><text x="102" y="645" text-anchor="middle" class="title" fill="#cbd5e1">D</text><text x="142" y="622" class="h-card" fill="#e2e8f0">(D) Dependency Inversion (DIP)</text><text x="142" y="644" class="b-card">Degraded into 200-bean runtime reflection DI fog treating D=0.5 local calls the</text><text x="142" y="663" class="b-card">same as D=22.0 RPCs.</text><text x="800" y="644" text-anchor="middle" class="title" fill="#eab308">⟶</text><rect x="830" y="592" width="710" height="88" rx="10" fill="#111c2d" stroke="#eab308" stroke-width="2"/><rect x="846" y="610" width="52" height="52" rx="8" fill="#eab308"/><text x="872" y="645" text-anchor="middle" class="title" fill="#0f172a">D</text><text x="912" y="622" class="h-card" fill="#eab308">(D) Contract Dependency</text><text x="912" y="644" class="b-card">Depend only on explicit Contract Lenses. (Make collaboration boundaries explicit</text><text x="912" y="663" class="b-card">and priced by Modular Distance D.)</text>
+
+  <!-- Bottom Two Gates (equal inner boxes) -->
+  <rect x="60" y="702" width="1480" height="118" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
+  <text x="800" y="730" text-anchor="middle" class="h-card" fill="#34d399">THE FIRST CHOICE: KEEP IT TOGETHER (D = 0.5) — Split Only When One of the Two Gates Opens</text>
+  <rect x="84" y="744" width="696" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="104" y="769" class="h-card" fill="#38bdf8">Gate 1 · The Focus / Cohesion Gate (Local Complexity)</text>
+  <text x="104" y="793" class="b-card">Local mass exceeds CC &gt; 81 (E + C &gt; 9) OR fails the 15-Minute Understandability Test.</text>
+  <rect x="820" y="744" width="696" height="62" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="840" y="769" class="h-card" fill="#fbbf24">Gate 2 · The Lifecycle / Reuse Gate (Evolution &amp; Scale)</text>
+  <text x="840" y="793" class="b-card">Parts change on different schedules, need isolated failure domains, or demand scale.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: FLUID-concept.md §1 (Tier-0 Constitutional Stanzas) · The FLUID Manifesto · Volume 1 Dialogues 1.5–1.10 · DeMarco (1979) · Meyer (1988, p. 60)</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-03</text>
+  <text x="176" y="61" class="title">TEMPORAL VS. TRANSCENDENTAL — THE DISPOSITION GRID &amp; UPWARD MELT</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 3: Ending Ticket Graveyards and Wiki Rot Across Slack, Jira, Confluence/Docs, and Git Code</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Left: Disposition Grid & 4 Silos (w=710) -->
+  <rect x="60" y="122" width="710" height="690" rx="10" fill="#111c2d" stroke="#38bdf8" stroke-width="2"/>
+  <text x="82" y="156" class="h-card" fill="#38bdf8">1. The 2D Disposition Grid &amp; The 4 Tool Silos</text>
+  <text x="82" y="180" class="small">Prior frameworks modeled phases of work, never the lifespan of knowledge:</text>
+
+  <!-- Tier 1: Ephemeral -->
+  <rect x="82" y="198" width="666" height="158" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+  <rect x="82" y="198" width="666" height="32" rx="8" fill="#475569"/>
+  <text x="98" y="219" class="badge" fill="#ffffff">TIER 1 · EPHEMERAL (Dies with Turn)  ↔  Silo 1: SLACK / CHAT</text>
+  <text x="100" y="250" class="b-card">• Authoritative (Global): Live runtime binding (`active_commitment_binding`).</text>
+  <text x="100" y="274" class="b-card">• Scoped (Local): Slack threads, meeting chatter, turn Todos, scratchpads.</text>
+  <text x="100" y="302" class="b-card" fill="#fca5a5">Rule: Ephemeral Non-Promotion Law — never searched as truth; either bind to a</text><text x="100" y="322" class="b-card" fill="#fca5a5">Commitment or sweep at turn end.</text>
+
+  <!-- Tier 2: Temporal -->
+  <rect x="82" y="372" width="666" height="198" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="82" y="372" width="666" height="32" rx="8" fill="#f59e0b"/>
+  <text x="98" y="393" class="badge">TIER 2 · TEMPORAL (Phased, Meltable)  ↔  Silo 2: JIRA / PROJECTS</text>
+  <text x="100" y="424" class="b-card">• Governs one specific change in a bounded timeframe (`temporals/`).</text>
+  <text x="100" y="448" class="b-card">• Vehicles: Project (`-project.md`), Commitment (`-commitment.md`), Research.</text>
+  <text x="100" y="472" class="b-card">• 6-Flow Router (Service · Fix · Change · Improvement · Innovation · Project)</text>
+  <text x="114" y="494" class="b-card">with Tailored Development Case &amp; Kanban WIP = 1 active focus.</text>
+  <text x="100" y="522" class="b-card" fill="#fbbf24">Rule: Temporal Cohesion — groups the request, options, tasks (TSK-NN), and proof</text><text x="100" y="542" class="b-card" fill="#fbbf24">until it melts upward.</text>
+
+  <!-- Tier 3: Transcendental -->
+  <rect x="82" y="586" width="666" height="208" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="82" y="586" width="666" height="32" rx="8" fill="#10b981"/>
+  <text x="98" y="607" class="badge">TIER 3 · TRANSCENDENTAL (Standing)  ↔  Silos 3 &amp; 4: WIKI + GIT CODE</text>
+  <text x="100" y="638" class="b-card">• Global Canon: Concepts (`*-concept.md`), Products (`-product.md`), Code.</text>
+  <text x="100" y="662" class="b-card">• Scoped Canon: Persona constitutions, product-local specs &amp; runbooks.</text>
+  <text x="100" y="686" class="b-card">• External Google Docs / Confluence act as review-gated Lenses into Git.</text>
+  <text x="100" y="714" class="b-card" fill="#6ee7b7">Rule: Transcendental Cohesion — defines how the domain works RIGHT NOW (≤ 15 min</text><text x="100" y="734" class="b-card" fill="#6ee7b7">read, zero ticket noise). `SalesOrder-concept.md` and `SalesOrder.java` are two</text><text x="100" y="754" class="b-card" fill="#6ee7b7">views of ONE Concept.</text>
+
+  <!-- Center Arrow -->
+  <text x="800" y="465" text-anchor="middle" class="title" fill="#f59e0b">⟹</text>
+
+  <!-- Right: The Upward Melt Loop (w=710) -->
+  <rect x="830" y="122" width="710" height="690" rx="10" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="852" y="156" class="h-card" fill="#fbbf24">2. The Knowledge-Making Loop &amp; The Upward Melt</text>
+  <text x="852" y="180" class="small">How a Temporal change becomes Standing Truth without ticket graveyards:</text>
+
+  <rect x="852" y="198" width="666" height="86" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="2"/>
+  <text x="872" y="228" class="h-card" fill="#c084fc">Stage 1 · CHOICE (Declared Intent)</text>
+  <text x="872" y="254" class="b-card">A question in Slack is ratified (`Request → Offer → Agree`) into a bounded</text><text x="872" y="274" class="b-card">Temporal Commitment.</text>
+
+  <text x="1185" y="304" text-anchor="middle" class="h-card" fill="#f59e0b">▼</text>
+  <rect x="852" y="312" width="666" height="94" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="872" y="342" class="h-card" fill="#fbbf24">Stage 2 · WORK (Bounded Temporal Context · WIP = 1)</text>
+  <text x="872" y="368" class="b-card">Heats the target Concept on the anvil; executes tasks (`TSK-NN`) within CC ≤ 81.</text>
+  <text x="872" y="390" class="small">Space-Time Delegation: delegating to tomorrow's self ≡ delegating to an AI partner.</text>
+
+  <text x="1185" y="426" text-anchor="middle" class="h-card" fill="#f59e0b">▼</text>
+  <rect x="852" y="434" width="666" height="94" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="872" y="464" class="h-card" fill="#38bdf8">Stage 3 · TRANSFORMATION &amp; DUAL PROOF (VG-6 + VG-7)</text>
+  <text x="872" y="490" class="b-card">Validated on 1D Pseudocode (`VG-6` Cognitive Walk) &amp; real iron (`VG-7` Tests).</text>
+  <text x="872" y="512" class="small">Both the `-concept.md` spec and production code update in one atomic Git commit.</text>
+
+  <text x="1185" y="550" text-anchor="middle" class="h-card" fill="#10b981">▲  THE UPWARD MELT (3D → 2D)  ▲</text>
+  <rect x="852" y="560" width="666" height="114" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
+  <text x="872" y="590" class="h-card" fill="#6ee7b7">Stage 4 · STANDING CANON (Transcendental Concept + Code)</text>
+  <text x="872" y="616" class="b-card">Verified deltas melt into `*-concept.md` (and `§9 Runbook`). Prior Commitment</text><text x="872" y="637" class="b-card">cools into a sealed Forensic Record anchored by the 0D Git Commit SHA.</text>
+
+  <rect x="852" y="690" width="666" height="104" rx="10" fill="#1f1a0d" stroke="#eab308" stroke-width="2"/>
+  <text x="1185" y="720" text-anchor="middle" class="h-card" fill="#fde047">Why This Ends Organizational Amnesia</text>
+  <text x="1185" y="746" text-anchor="middle" class="b-card">You never read 60 closed Jira tickets to learn today's rules — you read</text>
+  <text x="1185" y="768" text-anchor="middle" class="b-card">the 15-min Standing Concept, and Git recovers every Commitment that shaped it.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: Volume 2 Dialogue 2.16 · Appendix J (&#x27;The Unified Substrate&#x27;) · FLUID_KM-nutshell-concept.md §1 &amp; §6 · Stage 4A [F-TIME] Paper</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-04</text>
+  <text x="176" y="61" class="title">THE FOUR DIMENSIONS OF FLUID — 0D · 1D · 2D · 3D</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 4: How the Instant (0D), the Current Intent Thread (1D), Standing Concepts (2D), and Other Threads (3D) Converge</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Top: 3D Other Threads -->
+  <rect x="430" y="122" width="740" height="185" rx="10" fill="#191326" stroke="#a855f7" stroke-width="2"/>
+  <rect x="430" y="122" width="740" height="36" rx="8" fill="#a855f7"/>
+  <text x="800" y="146" text-anchor="middle" class="badge" fill="#ffffff">3D · OTHER THREADS (TEMPORAL TIMELINES — Management Context)</text>
+  <text x="455" y="182" class="b-card">• Other Threads of Intent in a specific timeframe &amp; scope (`temporals/`):</text>
+  <text x="475" y="206" class="b-card">Customer Requests · Proposals (`-proposal.md`) · Legacy Autopsies (`-analysis.md`)</text>
+  <text x="475" y="230" class="b-card">Active Commitments (`-commitment.md`) · Projects (`-project.md`) · Researches (`-research.md`)</text>
+  <text x="455" y="258" class="h-card" fill="#d8b4fe">Role: Governs the MUTATION of standing reality (`Choice → Work → Delta`).</text>
+  <text x="455" y="284" class="small">Parallel delegated subagents in space ≡ deferred sessions in time (Space-Time Delegation).</text>
+
+  <!-- Arrow 3D -> 0D -->
+  <line x1="800" y1="307" x2="800" y2="375" stroke="#a855f7" stroke-width="4"/>
+  <text x="815" y="348" class="h-card" fill="#d8b4fe">▼ Distilled Decisions &amp; Upward Melt</text>
+
+  <!-- Left: 2D Standing Concepts -->
+  <rect x="60" y="360" width="490" height="290" rx="10" fill="#0f1e2e" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="60" y="360" width="490" height="36" rx="8" fill="#0284c7"/>
+  <text x="305" y="384" text-anchor="middle" class="badge" fill="#ffffff">2D · STANDING CONCEPTS (TRANSCENDENTAL FIELD)</text>
+  <text x="82" y="424" class="b-card">• What must remain mutually consistent in standing</text>
+  <text x="96" y="446" class="b-card">reality (`concepts/`, `products/`, production code):</text>
+  <text x="96" y="476" class="b-card" fill="#bae6fd">– Sovereign Entities &amp; Domain Invariants</text>
+  <text x="96" y="502" class="b-card" fill="#bae6fd">– 1D FLUID Pseudocode &amp; Host Code Modules</text>
+  <text x="96" y="528" class="b-card" fill="#bae6fd">– Living Contracts &amp; Role Lenses (D = 0.5..1.5)</text>
+  <text x="96" y="554" class="b-card" fill="#bae6fd">– `## §9 Runbook` Directive Projections</text>
+  <text x="82" y="590" class="h-card" fill="#38bdf8">Role: RULES the current 1D Thread of Intent.</text>
+  <text x="82" y="618" class="small">Folds Cowan's 4±1 raw 2D coupling (CC = 16–25)</text>
+  <text x="82" y="636" class="small">into bounded cellular modules.</text>
+
+  <!-- Arrow 2D -> 0D -->
+  <line x1="550" y1="505" x2="615" y2="505" stroke="#38bdf8" stroke-width="4"/>
+  <text x="582" y="492" text-anchor="middle" class="small" fill="#38bdf8">Rules ⟶</text>
+
+  <!-- Center: 0D The Instant -->
+  <rect x="615" y="378" width="370" height="254" rx="10" fill="#1f1912" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="800" cy="505" r="115" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,5"/>
+  <rect x="615" y="378" width="370" height="38" rx="8" fill="#f59e0b"/>
+  <text x="800" y="403" text-anchor="middle" class="badge">0D · THE INSTANT (ATTENTION FOCUS)</text>
+  <text x="800" y="440" text-anchor="middle" class="h-card" fill="#fde68a">The Zero-Dimensional Convergence Nexus</text>
+  <text x="635" y="472" class="b-card">• Active Focus: WIP_focus = 1 (CC ≤ 81)</text>
+  <text x="635" y="498" class="b-card">• Concise Name Collapse: Module → E = 1</text>
+  <text x="635" y="524" class="b-card">• Immutable Fact Snapshot: C@t_k</text>
+  <text x="635" y="550" class="b-card">• Speech Act: Offer / Agree / Promise</text>
+  <text x="635" y="576" class="b-card">• Git Commit SHA: Locks 3D + 2D + 1D</text>
+  <text x="649" y="598" class="b-card">together at one exact point in time.</text>
+
+  <!-- Arrow 0D -> 1D -->
+  <line x1="985" y1="505" x2="1050" y2="505" stroke="#10b981" stroke-width="4"/>
+  <text x="1018" y="492" text-anchor="middle" class="small" fill="#34d399">⟶ Steers</text>
+
+  <!-- Right: 1D Current Intent Thread -->
+  <rect x="1050" y="360" width="490" height="290" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
+  <rect x="1050" y="360" width="490" height="36" rx="8" fill="#10b981"/>
+  <text x="1295" y="384" text-anchor="middle" class="badge">1D · CURRENT INTENT THREAD (ACTIVE TIMELINE)</text>
+  <text x="1072" y="424" class="b-card">• Sequential execution unfolding step by step now:</text>
+  <text x="1086" y="454" class="mono b-card" fill="#a7f3d0">behavior placeOrder(...) -&gt; ConfirmedOrder</text>
+  <text x="1102" y="480" class="mono small" fill="#6ee7b7">require lines.isNotEmpty()</text>
+  <text x="1102" y="504" class="mono small" fill="#6ee7b7">step ReserveStock:      (D=0.3 → E=1)</text>
+  <text x="1102" y="528" class="mono small" fill="#6ee7b7">step AuthorizePayment:  (emit C@t_k)</text>
+  <text x="1102" y="552" class="mono small" fill="#6ee7b7">step ConfirmOrder:      (ensure &amp; yield)</text>
+  <text x="1072" y="590" class="h-card" fill="#34d399">Role: Linear Screenplay of Action (CC ≤ 81).</text>
+  <text x="1072" y="618" class="small">Bounded by Miller's 7±2 sequential chunks; each</text>
+  <text x="1072" y="636" class="small">named `step` resets transformer layer depth L.</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="60" y="682" width="1480" height="130" rx="10" fill="#131c31" stroke="#64748b" stroke-width="2"/>
+  <text x="800" y="716" text-anchor="middle" class="h-card" fill="#f8fafc">THE CONVERGENCE LAW OF KNOWLEDGE-TIME (0D · 1D · 2D · 3D)</text>
+  <text x="800" y="748" text-anchor="middle" class="b-card">At the 0D Instant, human and AI attention holds one bounded working scene in mind without dispersion.</text>
+  <text x="800" y="774" text-anchor="middle" class="b-card">To act without State Superposition, 3D Temporal decisions and 2D Standing Concepts collapse into a single</text>
+  <text x="800" y="798" text-anchor="middle" class="h-card" fill="#fbbf24">0D Instant of Modular Attention Focus (WIP = 1, CC ≤ 81) to execute the 1D Current Intent Thread.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: Book1-concept.md §3.7 · Modular_Concept-concept.md §1.1 &amp; §8.4 · Stage 4A [F-TIME] Paper · Stage 5 [F-MOD-ATTN] Capstone</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-05</text>
+  <text x="176" y="61" class="title">THE DISTANCE CLIFF &amp; THE TRADEOFFS OF (F) FLUID COHESION</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 5: Weighing Boundary Cost (D = 0.1 to 22.0) Against the Three Earned Tradeoffs: Local Complexity, Evolution, and Scale</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Left Column: The 8-Level Distance Ladder (w=710) -->
+  <rect x="60" y="122" width="710" height="690" rx="10" fill="#18141c" stroke="#ef4444" stroke-width="2"/>
+  <rect x="60" y="122" width="710" height="42" rx="10" fill="#ef4444"/>
+  <text x="415" y="149" text-anchor="middle" class="h-card" fill="#ffffff">1. THE PRICE: THE 8-LEVEL MODULAR DISTANCE LADDER (D)</text>
+  <rect x="84" y="186" width="662" height="62" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/><rect x="84" y="186" width="165" height="62" rx="8" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="1.5"/><text x="166" y="212" text-anchor="middle" class="h-card" fill="#10b981">L0–1</text><text x="166" y="234" text-anchor="middle" class="mono small" fill="#f8fafc">D = 0.1–0.3</text><text x="264" y="211" class="b-card" fill="#10b981">Code: Statement / `step Name:` Block (~0.5–1 ns L1)</text><text x="264" y="233" class="small" fill="#cbd5e1">Doc/KM: Same paragraph / table (1 glance, E=1)</text><rect x="84" y="260" width="662" height="62" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/><rect x="84" y="260" width="165" height="62" rx="8" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="1.5"/><text x="166" y="286" text-anchor="middle" class="h-card" fill="#10b981">L2 ★</text><text x="166" y="308" text-anchor="middle" class="mono small" fill="#f8fafc">D = 0.5</text><text x="264" y="285" class="b-card" fill="#10b981">Code: Cohesive Method (shared instance state, ~5 ns)</text><text x="264" y="307" class="small" fill="#cbd5e1">Doc/KM: Same Concept Document (`-concept.md`, ≤15m)</text><rect x="84" y="334" width="662" height="62" rx="10" fill="#0f172a" stroke="#eab308" stroke-width="2"/><rect x="84" y="334" width="165" height="62" rx="8" fill="#eab308" fill-opacity="0.22" stroke="#eab308" stroke-width="1.5"/><text x="166" y="360" text-anchor="middle" class="h-card" fill="#eab308">L3 ⚠</text><text x="166" y="382" text-anchor="middle" class="mono small" fill="#f8fafc">D = 1.0</text><text x="264" y="359" class="b-card" fill="#eab308">Code: Stateless Helper / Parameter Tunneling (~10 ns)</text><text x="264" y="381" class="small" fill="#cbd5e1">Doc/KM: Jumping across 5 fragmented micro-docs</text><rect x="84" y="408" width="662" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><rect x="84" y="408" width="165" height="62" rx="8" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.5"/><text x="166" y="434" text-anchor="middle" class="h-card" fill="#38bdf8">L4</text><text x="166" y="456" text-anchor="middle" class="mono small" fill="#f8fafc">D = 1.5</text><text x="264" y="433" class="b-card" fill="#38bdf8">Code: FLUID Concept / Living Lens (~100 ns in-memory)</text><text x="264" y="455" class="small" fill="#cbd5e1">Doc/KM: Co-located companion doc in same folder</text><rect x="84" y="482" width="662" height="62" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><rect x="84" y="482" width="165" height="62" rx="8" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.5"/><text x="166" y="508" text-anchor="middle" class="h-card" fill="#f59e0b">L5</text><text x="166" y="530" text-anchor="middle" class="mono small" fill="#f8fafc">D = 3.0</text><text x="264" y="507" class="b-card" fill="#f59e0b">Code: Package / Framework Boundary (~1 µs)</text><text x="264" y="529" class="small" fill="#cbd5e1">Doc/KM: Cross-department folder / vocabulary</text><rect x="84" y="556" width="662" height="62" rx="10" fill="#0f172a" stroke="#f97316" stroke-width="2"/><rect x="84" y="556" width="165" height="62" rx="8" fill="#f97316" fill-opacity="0.22" stroke="#f97316" stroke-width="1.5"/><text x="166" y="582" text-anchor="middle" class="h-card" fill="#f97316">L6</text><text x="166" y="604" text-anchor="middle" class="mono small" fill="#f8fafc">D = 5.0</text><text x="264" y="581" class="b-card" fill="#f97316">Code: Relational Persistence / DB Hop (~10 µs–1 ms)</text><text x="264" y="603" class="small" fill="#cbd5e1">Doc/KM: External archive / database lookup</text><rect x="84" y="630" width="662" height="62" rx="10" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><rect x="84" y="630" width="165" height="62" rx="8" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444" stroke-width="1.5"/><text x="166" y="656" text-anchor="middle" class="h-card" fill="#ef4444">L7 !</text><text x="166" y="678" text-anchor="middle" class="mono small" fill="#f8fafc">D = 22.0</text><text x="264" y="655" class="b-card" fill="#ef4444">Code: REMOTE NETWORK HOP (REST/RPC, ~0.5–50 ms — 5Mx)</text><text x="264" y="677" class="small" fill="#cbd5e1">Doc/KM: THE 4-SILO CLIFF (Slack ↔ Jira ↔ Wiki ↔ Git)</text>
+  <rect x="84" y="710" width="662" height="82" rx="10" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
+  <text x="415" y="738" text-anchor="middle" class="h-card" fill="#fca5a5">✗ The Blind-Splitting Trap (DeMarco 1979 &amp; Study D Proof)</text>
+  <text x="415" y="762" class="b-card" text-anchor="middle">Splitting without an earned tradeoff converts cohesion into coupling — you pay</text><text x="415" y="781" class="b-card" text-anchor="middle">twice (4.0× to 9.0× reasoning token penalty at matched CC = 49, 81) for zero</text><text x="415" y="800" class="b-card" text-anchor="middle">return.</text>
+
+  <!-- Center Scale Symbol -->
+  <text x="800" y="465" text-anchor="middle" class="title" fill="#f59e0b">⚖</text>
+
+  <!-- Right Column: The 3 Earned Tradeoffs of Value from (F) Fluid Cohesion (w=710) -->
+  <rect x="830" y="122" width="710" height="690" rx="10" fill="#111c2d" stroke="#10b981" stroke-width="2"/>
+  <rect x="830" y="122" width="710" height="42" rx="10" fill="#10b981"/>
+  <text x="1185" y="149" text-anchor="middle" class="h-card" fill="#0f172a">2. THE VALUE: THE 3 EARNED TRADEOFFS OF (F) FLUID COHESION</text>
+
+  <rect x="854" y="180" width="662" height="92" rx="10" fill="#1e1b18" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1185" y="206" text-anchor="middle" class="h-card" fill="#fbbf24">(F) Fluid Cohesion — When Paying for Distance (D) Earns Its Price</text>
+  <text x="1185" y="230" class="b-card" fill="#fef3c7" text-anchor="middle">“Intent, Behavior, and Data flow together, grouped by a Name; split them only as a</text><text x="1185" y="249" class="b-card" fill="#fef3c7" text-anchor="middle">tradeoff for reuse, reduced local complexity, scale, or independent evolution.”</text>
+
+  <!-- Tradeoff 1: Reducing Local Complexity -->
+  <rect x="854" y="286" width="662" height="158" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="854" y="286" width="662" height="32" rx="8" fill="#0284c7"/>
+  <text x="872" y="307" class="badge" fill="#ffffff">TRADEOFF 1 · REDUCING LOCAL COMPLEXITY (FOCUS)   →   Licenses D = 1.5</text>
+  <text x="874" y="338" class="b-card">• Trigger (Focus Gate): Mass breaches CC &gt; 81 (E+C &gt; 9) or &gt; 15-Min Test.</text>
+  <text x="874" y="362" class="b-card" fill="#bae6fd">• Value Bought: Cognitive Containment &amp; Focus. Extracting a cohesive Concept</text><text x="874" y="381" class="b-card" fill="#bae6fd">behind a Living Lens collapses its internals to E = 1 chunk at parent zoom so</text><text x="874" y="400" class="b-card" fill="#bae6fd">human and AI attention can reason about one bounded scene at a time.</text>
+
+  <!-- Tradeoff 2: Independent Evolution -->
+  <rect x="854" y="458" width="662" height="158" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="854" y="458" width="662" height="32" rx="8" fill="#f59e0b"/>
+  <text x="872" y="479" class="badge">TRADEOFF 2 · INDEPENDENT EVOLUTION &amp; LIFECYCLE   →   Licenses D = 1.5–5.0</text>
+  <text x="874" y="510" class="b-card">• Trigger (Lifecycle Gate): Parts change at different tempos or owners.</text>
+  <text x="874" y="534" class="b-card" fill="#fde68a">• Value Bought: Change Isolation, Reuse &amp; Lifecycle Clarity. Separates 3D Temporal</text><text x="874" y="553" class="b-card" fill="#fde68a">Commitments from 2D Standing Concepts, isolates multi-team packages (D=3.0), and</text><text x="874" y="572" class="b-card" fill="#fde68a">settles durable truths to database iron (D=5.0).</text>
+
+  <!-- Tradeoff 3: Physical Scale & Resilience -->
+  <rect x="854" y="630" width="662" height="162" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
+  <rect x="854" y="630" width="662" height="32" rx="8" fill="#10b981"/>
+  <text x="872" y="651" class="badge">TRADEOFF 3 · PHYSICAL SCALE &amp; FAULT ISOLATION   →   Licenses D = 22.0</text>
+  <text x="874" y="682" class="b-card">• Trigger (Scale Gate): Elastic compute, fault isolation, or sovereignty.</text>
+  <text x="874" y="706" class="b-card" fill="#a7f3d0">• Value Bought: Elastic Throughput, Fault Containment &amp; Read-Projection Scaling.</text><text x="874" y="725" class="b-card" fill="#a7f3d0">Keep exclusive Write authority in 1 cohesive module while projecting unlimited</text><text x="874" y="744" class="b-card" fill="#a7f3d0">read-only views — crossing D=22.0 only when scale pays for the 5,000,000× cliff.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: The FLUID Manifesto (§The First Choice) · Volume 1 Dialogue 1.5 · Volume 2 Dialogue 2.6 · Appendix A §4.4 · Stage 3 [F-CALIB] Paper</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-06</text>
+  <text x="176" y="61" class="title">THE PHYSICS &amp; PIPELINE OF NAMING — GRAVITY WELLS &amp; DEFERRED NAMING</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 6: How Concise Names Bound Reality, Evict Black Holes, and Prevent Premature Naming Bias Across T1–T6</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Top Left: Cognitive Black Hole (w=710) -->
+  <rect x="60" y="122" width="710" height="275" rx="10" fill="#1d1322" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="195" cy="260" r="84" fill="#4c1d95" fill-opacity="0.35" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <circle cx="195" cy="260" r="38" fill="#09050f" stroke="#f87171" stroke-width="2"/>
+  <text x="195" y="256" text-anchor="middle" class="small" fill="#fca5a5">ZERO</text>
+  <text x="195" y="274" text-anchor="middle" class="small" fill="#fca5a5">BOUNDARY</text>
+  <text x="305" y="156" class="h-card" fill="#f87171">✗ Cognitive Black Hole (Zero Semantic Mass)</text>
+  <text x="305" y="186" class="b-card">A name so vague and safe it fits everywhere —</text>
+  <text x="305" y="208" class="b-card">so it holds everything and reveals nothing:</text>
+  <text x="305" y="240" class="mono b-card" fill="#fecaca">*Manager · *Service · *Processor · *Helper</text>
+  <text x="305" y="266" class="mono b-card" fill="#fecaca">*Util · *Handler · Misc · General · FINAL_v2</text>
+  <text x="305" y="302" class="b-card">• No membership filter → entropy pulls stray</text>
+  <text x="319" y="324" class="b-card">methods &amp; unrelated rules into its horizon.</text>
+  <text x="305" y="354" class="h-card" fill="#fca5a5">• Tier-1 Purge Rule: Evict on sight at Gate T5!</text>
+
+  <!-- Top Right: Gravity Well (w=710) -->
+  <rect x="830" y="122" width="710" height="275" rx="10" fill="#181a14" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="965" cy="260" r="84" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="965" cy="260" r="42" fill="#f59e0b"/>
+  <text x="965" y="256" text-anchor="middle" class="badge">CONCISE</text>
+  <text x="965" y="274" text-anchor="middle" class="badge">NAME</text>
+  <text x="1075" y="156" class="h-card" fill="#fbbf24">★ Gravity Well (High Semantic Mass · E = 1)</text>
+  <text x="1075" y="186" class="b-card">An authoritative domain noun that pulls Data,</text>
+  <text x="1075" y="208" class="b-card">Behavior &amp; Intent into one cohesive cell:</text>
+  <text x="1075" y="240" class="mono b-card" fill="#fde68a">SalesOrder · Treasury · Inventory · Admissions</text>
+  <text x="1075" y="268" class="b-card">• Enforces the Intent Membership Filter:</text>
+  <text x="1090" y="294" class="mono small" fill="#fef08a">∀x,  x ∈ M  ⟺  x directly serves Goal(M)</text>
+  <text x="1075" y="326" class="b-card">• Routes LLM MoE experts into coherent domain</text>
+  <text x="1089" y="348" class="b-card">circuits &amp; bends tools (`UserInbox`, not `Kafka`).</text>
+
+  <!-- Middle: Deferred Naming Pipeline -->
+  <text x="60" y="436" class="h-card" fill="#38bdf8">The Deferred Naming Pipeline (Form Before Name: Why Behavior &amp; Grouping Must Precede Naming)</text>
+  <rect x="60" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#38bdf8" stroke-width="2"/><rect x="60" y="455" width="232" height="32" rx="8" fill="#38bdf8"/><text x="176" y="477" text-anchor="middle" class="badge">T1 · STORY BRIEF</text><text x="74" y="512" class="b-card">Capture Goal &amp; stories;</text><text x="74" y="533" class="b-card">bind every REQ to an</text><text x="74" y="554" class="b-card">observable Event (E1..En).</text><text x="301" y="535" text-anchor="middle" class="h-card" fill="#38bdf8">→</text><rect x="310" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#10b981" stroke-width="2"/><rect x="310" y="455" width="232" height="32" rx="8" fill="#10b981"/><text x="426" y="477" text-anchor="middle" class="badge">T2 · GLOSSARY SEEDS</text><text x="324" y="512" class="b-card">Preserve native domain</text><text x="324" y="533" class="b-card">words before IT jargon</text><text x="324" y="554" class="b-card">pollutes them.</text><text x="551" y="535" text-anchor="middle" class="h-card" fill="#10b981">→</text><rect x="560" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#a855f7" stroke-width="2"/><rect x="560" y="455" width="232" height="32" rx="8" fill="#a855f7"/><text x="676" y="477" text-anchor="middle" class="badge">T3 · ANON EVENTS</text><text x="574" y="512" class="b-card">Map timeline &amp; failure</text><text x="574" y="533" class="b-card">pivots using neutral</text><text x="574" y="554" class="b-card">tokens [A-01], [A-02].</text><text x="801" y="535" text-anchor="middle" class="h-card" fill="#a855f7">→</text><rect x="810" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#f59e0b" stroke-width="2"/><rect x="810" y="455" width="232" height="32" rx="8" fill="#f59e0b"/><text x="926" y="477" text-anchor="middle" class="badge">T4 · COHESIVE GROUP</text><text x="824" y="512" class="b-card">Group into 15-min modules</text><text x="824" y="533" class="b-card">(CC ≤ 81) using neutral</text><text x="824" y="554" class="b-card">tokens M01, M02.</text><text x="1051" y="535" text-anchor="middle" class="h-card" fill="#f59e0b">→</text><rect x="1060" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#eab308" stroke-width="2"/><rect x="1060" y="455" width="232" height="32" rx="8" fill="#eab308"/><text x="1176" y="477" text-anchor="middle" class="badge">T5 · CONCISE NAME</text><text x="1074" y="512" class="b-card">Purge Black Holes; extract</text><text x="1074" y="533" class="b-card">true Gravity-Well Noun</text><text x="1074" y="554" class="b-card">(Rungs 1→4).</text><text x="1301" y="535" text-anchor="middle" class="h-card" fill="#eab308">→</text><rect x="1310" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#ec4899" stroke-width="2"/><rect x="1310" y="455" width="232" height="32" rx="8" fill="#ec4899"/><text x="1426" y="477" text-anchor="middle" class="badge">T6 · HOMONYM CHECK</text><text x="1324" y="512" class="b-card">Write 1D script &amp; read</text><text x="1324" y="533" class="b-card">aloud: 1 word = 1 meaning</text><text x="1324" y="554" class="b-card">across all scenes.</text>
+
+  <!-- Bottom: 4-Rung Ladder (w=710) + Typographical & Suffix Ontology (w=710) -->
+  <rect x="60" y="632" width="710" height="185" rx="10" fill="#1a1812" stroke="#eab308" stroke-width="2"/>
+  <text x="82" y="664" class="h-card" fill="#fde047">The 4-Rung Name Origination Ladder (Extraction, Not Manufacture)</text>
+  <text x="82" y="694" class="b-card">1. Native Domain (First Choice): Extract verbatim from the domain glossary.</text>
+  <text x="82" y="720" class="b-card">2. Borrow: Real-world noun from an adjacent domain (`Treasury`, `Ledger`).</text>
+  <text x="82" y="746" class="b-card">3. Compose: Combine two crisp domain nouns (`StockReservation`, `SalesOrder`).</text>
+  <text x="82" y="772" class="b-card">4. Invent from Void (Last Resort): Coin a new word only when Rungs 1–3 fail.</text>
+  <text x="82" y="800" class="small" fill="#fbbf24">“Roles are scaffolds (`The Augment`, `Payer`); Names are homes (`Sati`, `Customer`).”</text>
+
+  <rect x="830" y="632" width="710" height="185" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
+  <text x="852" y="664" class="h-card" fill="#34d399">Typographical Ontology &amp; Suffix Lenses (Structural Duck Typing)</text>
+  <text x="852" y="694" class="b-card">• Uppercase Folder / Identifier = Authoritative Concept (`Fulfillment/`, `Book1/`).</text>
+  <text x="852" y="720" class="b-card">• lowercase folder = Taxonomy or aggregation (`temporals/`, `issues/`, `scripts/`).</text>
+  <text x="852" y="746" class="b-card">• Suffix = The Role Lens a Concept plays (`&lt;Identity&gt;-&lt;lens&gt;.md`):</text>
+  <text x="868" y="772" class="mono small" fill="#a7f3d0">-concept.md (2D Canon) · -commitment.md (3D Work) · -project.md · -nutshell-concept.md</text>
+  <text x="852" y="800" class="small" fill="#6ee7b7">Good tools BEND to domain names; bad tools BREAK and force framework jargon.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: Volume 1 Dialogues 1.1, 1.2 &amp; 1.5.2 · Volume 7 (&#x27;The Safety Rail &amp; Deferred Naming Pipeline&#x27;) · Appendix D (&#x27;Lexicon &amp; Glossary&#x27;)</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-07</text>
+  <text x="176" y="61" class="title">LINGUISTIC BEINGS &amp; THE DEFINITION OF SOFTWARE ARCHITECTURE</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 7: Code as an Executable Dialogue, Ghost/Shell Equivalence, and Architecture as a Matrix of Primary Distinctions</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Left Column: Linguistic Beings (w=710) -->
+  <rect x="60" y="122" width="710" height="690" rx="10" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="60" y="122" width="710" height="42" rx="10" fill="url(#amberGrad)"/>
+  <text x="415" y="149" text-anchor="middle" class="h-card" fill="#ffffff">1. THE ONTOLOGY OF LINGUISTIC BEINGS (MALPICA 2025)</text>
+  <text x="84" y="192" class="small">Generalizing Rafael Echeverría (1995) &amp; Fernando Flores (1991) beyond biology:</text>
+  <rect x="84" y="210" width="662" height="82" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><text x="104" y="236" class="h-card" fill="#f59e0b">1. Beings Are Linguistic Beings</text><text x="104" y="260" class="b-card">We drop the biological boundary: humans, software modules, DKR documents,</text><text x="104" y="279" class="b-card">autonomous AI agents, and organizations all exist in language.</text><rect x="84" y="304" width="662" height="82" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="104" y="330" class="h-card" fill="#38bdf8">2. Language Is Generative</text><text x="104" y="354" class="b-card">Naming does not merely describe a system after the fact — it creates the</text><text x="104" y="373" class="b-card">operational reality that teams and runtimes can conceive and execute.</text><rect x="84" y="398" width="662" height="82" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/><text x="104" y="424" class="h-card" fill="#10b981">3. Self-Creation Through Language</text><text x="104" y="448" class="b-card">A software system is not built from mute stone; it speaks itself into existence</text><text x="104" y="467" class="b-card">through code as an Executable Dialogue.</text><rect x="84" y="492" width="662" height="82" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="2"/><text x="104" y="518" class="h-card" fill="#a855f7">4. Beings Are Historical Beings</text><text x="104" y="542" class="b-card">Intelligence and architecture never exist in amnesiac isolation; they unfold along</text><text x="104" y="561" class="b-card">an enduring narrative trajectory anchored in durable memory.</text>
+
+  <!-- Ghost & Shell Box -->
+  <rect x="84" y="594" width="662" height="196" rx="10" fill="#1f1a0d" stroke="#eab308" stroke-width="2"/>
+  <text x="104" y="624" class="h-card" fill="#fde047">Ghost vs. Shell &amp; Substrate Equivalence (Inverting Ryle 1949)</text>
+  <text x="104" y="650" class="b-card">• The Ghost (Gc): The substrate-independent language construct holding Intent,</text><text x="104" y="669" class="b-card">Contract, and Invariants in plain text.</text>
+  <text x="104" y="692" class="b-card">• The Shell (S): The runtime interpreter that executes the Ghost — a Human Mind,</text><text x="104" y="711" class="b-card">an LLM, a CPU/JVM, or a GPU.</text>
+  <text x="104" y="742" class="h-card" fill="#fbbf24">“Language is executable, and the runtime shell is the interpreter.”</text>
+  <text x="104" y="768" class="small">The Dax Principle (Shell Migration): Identity survives across runtime weights via the DKR.</text>
+
+  <!-- Center Connector -->
+  <text x="800" y="465" text-anchor="middle" class="title" fill="#38bdf8">⟺</text>
+
+  <!-- Right Column: Definition of Software Architecture (w=710) -->
+  <rect x="830" y="122" width="710" height="690" rx="10" fill="#111c2d" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="830" y="122" width="710" height="42" rx="10" fill="url(#cyanGrad)"/>
+  <text x="1185" y="149" text-anchor="middle" class="h-card" fill="#ffffff">2. THE ONTOLOGICAL DEFINITION OF SOFTWARE ARCHITECTURE</text>
+
+  <rect x="854" y="180" width="662" height="114" rx="10" fill="#1e1b18" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1185" y="208" text-anchor="middle" class="h-card" fill="#fbbf24">The Architect = The Master of Distinctions (Reframing Echeverría 1993)</text>
+  <text x="1185" y="236" class="b-card" fill="#fef3c7" text-anchor="middle">“Software Architecture is a set of paradigms (primary distinctions) — a Matrix —</text><text x="1185" y="257" class="b-card" fill="#fef3c7" text-anchor="middle">through which a software system is conceived, bounded, and reasoned about, and the</text><text x="1185" y="278" class="b-card" fill="#fef3c7" text-anchor="middle">discipline of creating those distinctions.”</text>
+  <text x="1185" y="280" text-anchor="middle" class="small" fill="#fcd34d">Architecture is a Kung Fu (功夫) — a living discipline proven on the anvil: “Show me.”</text>
+
+  <rect x="854" y="310" width="662" height="76" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="874" y="335" class="h-card" fill="#38bdf8">◆ Intent  vs.  Platform Infrastructure</text><text x="874" y="357" class="b-card">Design pure domain meaning first (`SalesOrder`), then bind it to technical wiring</text><text x="874" y="375" class="b-card">(`Spring`, `SQL`, `Kafka`). Never let tools name the domain.</text><rect x="854" y="396" width="662" height="76" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><text x="874" y="421" class="h-card" fill="#f59e0b">◆ Owned Internal State  vs.  Borrowed Living Lens</text><text x="874" y="443" class="b-card">An `entity` guards its own invariants (`D=0.5`); external collaborators are</text><text x="874" y="461" class="b-card">projected through focused Role `lens`es (`D=1.5`).</text><rect x="854" y="482" width="662" height="76" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/><text x="874" y="507" class="h-card" fill="#10b981">◆ Timeless Fact  vs.  Temporal Event</text><text x="874" y="529" class="b-card">A `fact` is an immutable value handshake; an `event` (`Outcome` / `Milestone`)</text><text x="874" y="547" class="b-card">records an irreversible transition in time (`C@t_k`).</text><rect x="854" y="568" width="662" height="76" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="2"/><text x="874" y="593" class="h-card" fill="#a855f7">◆ Transcendental Canon (2D)  vs.  Temporal Work (3D)</text><text x="874" y="615" class="b-card">Standing truth (`*-concept.md`) rules the current thread; bounded Commitments</text><text x="874" y="633" class="b-card">(`temporals/`) govern its mutation and melt upward.</text>
+
+  <!-- Composed Intelligence Box -->
+  <rect x="854" y="662" width="662" height="128" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
+  <text x="874" y="690" class="h-card" fill="#34d399">Composed Intelligence (H-LAM/T · Three Collaborators, One Contract)</text>
+  <text x="874" y="714" class="b-card">1. Humans: Feel the &#x27;Splinter in the Mind&#x27;, originate Intent, and hold sole</text><text x="874" y="733" class="b-card">ratification authority (`Agree` / `Accept`).</text>
+  <text x="874" y="754" class="b-card">2. AI Agents (Sati): Socratic partner &amp; high-speed drafter within CC ≤ 81.  3.</text><text x="874" y="773" class="b-card">Automatas: Deterministic code &amp; test gates.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: The FLUID Manifesto (§The Ontological Ground) · Volume 1 Dialogue 1.1 (Takeaways 1.1.1 &amp; 1.1.2) · Volume 4 · Echeverría (1993, 1995)</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+<div class="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-08</text>
+  <text x="176" y="61" class="title">MODULAR ABSTRACTIONS — THE UNIVERSAL FRACTAL SCALE (L0–L5)</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 8: How Module ≡ Concept ≡ Object Unites Code, Documents, Projects, and Commitments Under One Fractal Law</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Left Column: Universal Fractal Scale L0-L5 (w=710) -->
+  <rect x="60" y="122" width="710" height="690" rx="10" fill="#111c2d" stroke="#06b6d4" stroke-width="2"/>
+  <rect x="60" y="122" width="710" height="42" rx="10" fill="url(#cyanGrad)"/>
+  <text x="415" y="149" text-anchor="middle" class="h-card" fill="#ffffff">1. THE UNIVERSAL FRACTAL SCALE (L0 → L5): MODULE ≡ CONCEPT ≡ OBJECT</text>
+  <text x="84" y="188" class="b-card" fill="#e2e8f0">One Modular Fractal Abstraction governs both Software Code and DKR Knowledge:</text>
+  <text x="84" y="210" class="small">At every zoom level, a cohesive unit collapses to E = 1 active chunk at the parent level.</text>
+  <rect x="84" y="224" width="662" height="80" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/><rect x="84" y="224" width="185" height="80" rx="8" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1.5"/><text x="176" y="258" text-anchor="middle" class="h-card" fill="#10b981">L0 · ATOMIC</text><text x="176" y="282" text-anchor="middle" class="mono small" fill="#e2e8f0">D = 0.1</text><text x="284" y="256" class="b-card" fill="#bae6fd">Code: Statement / Expression / Variable</text><text x="284" y="282" class="b-card" fill="#fde68a">DKR:  Atomic Fact / Sentence / Event Line</text><rect x="84" y="316" width="662" height="80" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/><rect x="84" y="316" width="185" height="80" rx="8" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1.5"/><text x="176" y="350" text-anchor="middle" class="h-card" fill="#10b981">L1 · BLOCK</text><text x="176" y="374" text-anchor="middle" class="mono small" fill="#e2e8f0">D = 0.3–0.5</text><text x="284" y="348" class="b-card" fill="#bae6fd">Code: Named `step` Block / Cohesive Method</text><text x="284" y="374" class="b-card" fill="#fde68a">DKR:  Document Section (`§N`) / Task (`TSK-NN`)</text><rect x="84" y="408" width="662" height="80" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><rect x="84" y="408" width="185" height="80" rx="8" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/><text x="176" y="442" text-anchor="middle" class="h-card" fill="#38bdf8">L2 · ROLE LENS</text><text x="176" y="466" text-anchor="middle" class="mono small" fill="#e2e8f0">D = 0.5–1.5</text><text x="284" y="440" class="b-card" fill="#bae6fd">Code: Living `lens` / Intentional Interface</text><text x="284" y="466" class="b-card" fill="#fde68a">DKR:  Document Suffix Lens (`-concept`, `-commitment`)</text><rect x="84" y="500" width="662" height="80" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><rect x="84" y="500" width="185" height="80" rx="8" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="1.5"/><text x="176" y="534" text-anchor="middle" class="h-card" fill="#f59e0b">L3 · CELLULAR UNIT</text><text x="176" y="558" text-anchor="middle" class="mono small" fill="#e2e8f0">D = 0.5 (CC≤81)</text><text x="284" y="532" class="b-card" fill="#bae6fd">Code: Cohesive Class / Module (`SalesOrder.java`)</text><text x="284" y="558" class="b-card" fill="#fde68a">DKR:  Concept Spec (`SalesOrder-concept.md`) &amp; Commitment</text><rect x="84" y="592" width="662" height="80" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="2"/><rect x="84" y="592" width="185" height="80" rx="8" fill="#a855f7" fill-opacity="0.2" stroke="#a855f7" stroke-width="1.5"/><text x="176" y="626" text-anchor="middle" class="h-card" fill="#a855f7">L4 · CONTEXT</text><text x="176" y="650" text-anchor="middle" class="mono small" fill="#e2e8f0">D = 1.5–3.0</text><text x="284" y="624" class="b-card" fill="#bae6fd">Code: Bounded Context / Package / Service</text><text x="284" y="650" class="b-card" fill="#fde68a">DKR:  Product (`-product.md`) / Project (`-project.md`)</text><rect x="84" y="684" width="662" height="80" rx="10" fill="#0f172a" stroke="#eab308" stroke-width="2"/><rect x="84" y="684" width="185" height="80" rx="8" fill="#eab308" fill-opacity="0.2" stroke="#eab308" stroke-width="1.5"/><text x="176" y="718" text-anchor="middle" class="h-card" fill="#eab308">L5 · ECOSYSTEM</text><text x="176" y="742" text-anchor="middle" class="mono small" fill="#e2e8f0">D = 5.0–22.0</text><text x="284" y="716" class="b-card" fill="#bae6fd">Code: Enterprise Platform / Distributed Topology</text><text x="284" y="742" class="b-card" fill="#fde68a">DKR:  Applied DKR (`-dkr.md`) / Binary Star Literature</text>
+
+  <!-- Center Connector -->
+  <text x="800" y="465" text-anchor="middle" class="title" fill="#f59e0b">≡</text>
+
+  <!-- Right Column: Anatomy, Role Taxonomy & Meyer Quality Bridge (w=710) -->
+  <rect x="830" y="122" width="710" height="690" rx="10" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="830" y="122" width="710" height="42" rx="10" fill="url(#amberGrad)"/>
+  <text x="1185" y="149" text-anchor="middle" class="h-card" fill="#ffffff">2. ANATOMY, ROLE TAXONOMY &amp; THE QUALITY BRIDGE</text>
+
+  <!-- Panel A: Internal Anatomy -->
+  <rect x="854" y="180" width="662" height="185" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="874" y="210" class="h-card" fill="#fbbf24">A. The Four-Part Anatomy of Every Modular_Concept (D = 0.5)</text>
+  <text x="874" y="238" class="b-card">① DATA: Owned mutable `entity` state + immutable boundary `fact` handshakes.</text>
+  <text x="874" y="264" class="b-card">② BEHAVIOR: `1D` executable `behavior` script (Thread of Intent) + `## §9 Runbook`.</text>
+  <text x="874" y="290" class="b-card">③ INTENT: Explicit Goal (`∀x ∈ M ⟺ serves Goal`) + `require`/`ensure`/`invariant`.</text>
+  <text x="874" y="316" class="b-card">④ PROOF: Dual-Substrate TDD (`VG-6` 1D Cognitive Walk + `VG-7` Real-Iron Test).</text>
+  <text x="874" y="344" class="small" fill="#fcd34d">Isomorphic Projections: `SalesOrder-concept.md` and `SalesOrder.java` share one identity.</text>
+
+  <!-- Panel B: Module Role Taxonomy -->
+  <rect x="854" y="382" width="662" height="200" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="874" y="412" class="h-card" fill="#38bdf8">B. Module Role Taxonomy (Design Patterns Are Roles, Not New Beings)</text>
+  <text x="874" y="440" class="b-card">• Concept: Sovereign domain actor uniting Data, Behavior &amp; Intent (Two Gates).</text>
+  <text x="874" y="466" class="b-card">• Contract: Stable, explicit promise of behavior; the anchor of Unbroken Trust.</text>
+  <text x="874" y="492" class="b-card">• Lens: Role-focused projection of a Contract (`Role : Character = Lens : Slot`).</text>
+  <text x="874" y="518" class="b-card">• Facade &amp; Strategy: Roles a Concept plays (thin dispatcher; swappable algorithm).</text>
+  <text x="874" y="544" class="b-card">• Verification Seam: Independent harness (`test Name binds Module`) proving parity.</text>
+  <text x="874" y="568" class="small" fill="#bae6fd">Purges GoF Patternitis (`*FactoryVisitorImpl`) — the domain noun stays sovereign.</text>
+
+  <!-- Panel C: Meyer Quality Bridge & Knowledge Density -->
+  <rect x="854" y="598" width="662" height="192" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
+  <text x="874" y="628" class="h-card" fill="#34d399">C. The Quality Bridge (Meyer 1988 Across Code &amp; DKR Documents)</text>
+  <text x="874" y="654" class="b-card">1. Modularity (Meyer&#x27;s 5 Criteria): Decomposability · Composability ·</text><text x="874" y="673" class="b-card">Understandability (in isolation) · Continuity (1 change = 1 module) · Protection.</text>
+  <text x="874" y="696" class="b-card">2. Readability: Passes the 15-Minute Understandability Test (Lv ≤ 15 min, CC ≤</text><text x="874" y="715" class="b-card">81).</text>
+  <text x="874" y="720" class="b-card" fill="#a7f3d0">3. Knowledge Density: High ratio of verifiable meaning to size; subordinate</text><text x="874" y="739" class="b-card" fill="#a7f3d0">projections (diagrams, slides, views) never usurp the 1D sovereign model.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: Modular_Concept-concept.md §1–§5 · FLUID-nutshell-concept.md §7 · Volume 1 Dialogue 1.12 · Bertrand Meyer (1988)</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg></div>
+</body>
+</html>

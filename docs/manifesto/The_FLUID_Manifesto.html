@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The FLUID Manifesto: From Defensive Constraints to Generative
+Permissions</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">
+@page { size: 8.5in 11in; margin: 0.75in; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+font-size: 10.5pt;
+line-height: 1.5;
+color: #1a1a1a;
+max-width: 52em;
+margin: 0 auto;
+padding: 1.5em;
+}
+h1, h2, h3, h4 {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+color: #111;
+line-height: 1.25;
+margin-top: 1.4em;
+margin-bottom: 0.5em;
+}
+h1 { font-size: 18pt; border-bottom: 2px solid #222; padding-bottom: 0.25em; }
+h2 { font-size: 13.5pt; border-bottom: 1px solid #ddd; padding-bottom: 0.15em; }
+h3 { font-size: 11.5pt; }
+table {
+border-collapse: collapse;
+width: 100%;
+margin: 1em 0;
+font-size: 9.2pt;
+}
+th, td {
+border: 1px solid #ccc;
+padding: 6px 8px;
+text-align: left;
+vertical-align: top;
+}
+th { background-color: #f4f4f4; font-weight: 600; }
+blockquote {
+border-left: 3px solid #444;
+margin: 1em 0;
+padding: 0.25em 1em;
+background: #fafafa;
+color: #222;
+}
+pre, code {
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+font-size: 9pt;
+}
+pre {
+background: #f6f8fa;
+border: 1px solid #e1e4e8;
+border-radius: 4px;
+padding: 10px 12px;
+overflow-x: auto;
+}
+</style>
+</head>
+<body>
+<h1 id="the-fluid-manifesto">The FLUID Manifesto</h1>
+<p><strong><em>From Defensive Constraints to Generative
+Permissions</em></strong></p>
+<blockquote>
+<p><strong>Intent.</strong> Establish the diagnosis, the ontological
+foundation, and the five FLUID modularity guidelines in one unbroken
+reading pass, routing each foundational claim to its empirical and
+mathematical proofs in the volumes and appendices.</p>
+</blockquote>
+<p><strong>In this Manifesto:</strong> 1. Why now — the two crises;
+verification is the bottleneck 2. What software is — architecture as
+distinctions; the Linguistic Being 3. What FLUID is — the five
+guidelines (F L U I D) 4. How to decide — cohesion first; split at a
+gate; the 15-Minute Test 5. The proof — measured, calibrated, routed
+(Appendix A) 6. The choice — your data overrides our claims</p>
+<hr />
+<h3 id="the-preamble-the-false-metaphor">The Preamble &amp; The False
+Metaphor</h3>
+<p>For decades, the software craft has operated under a false metaphor:
+<strong>Static Construction</strong>. Treated as <strong>SOLID</strong>
+masonry—rigid bricks mortared in place and never meant to
+evolve—software shatters under the pressure of changing realities.</p>
+<p>In <strong>The Forge</strong>, software is a living language that
+behaves like iron, not stone. Iron is ductile, malleable, and castable:
+when we apply <strong>heat</strong>—reading, reasoning, and loading
+context into focal attention—a bounded module turns
+<strong>FLUID</strong>, allowing us to reshape or recast its interior
+while its contract holds firm. We design modular systems built for
+managed change and evolution. We stop optimizing for “easy typing” and
+start optimizing for “easy thinking.”</p>
+<hr />
+<h3 id="the-two-crises">The Two Crises</h3>
+<p>This false metaphor of static construction drove the historical drift
+between two great industry inflection points:</p>
+<ul>
+<li><strong>The First Software Crisis (1968):</strong> Formally
+recognized at the Garmisch NATO conference, the first crisis fought
+<strong>scarcity</strong>—hardware advanced rapidly, but human
+programmers could not write code fast enough. It was answered by
+<em>Separation of Concerns</em>. Over the next fifty years, however,
+that original intent drifted into dogmatic, microscopic fragmentation.
+The Single Responsibility Principle (SRP) <em>named cohesion but gave it
+no gate</em>; SOLID codified the fragmentation; microservices
+distributed the drift across network boundaries; and developers began
+slicing single business transactions across dozens of single-line
+classes, interfaces, and DTOs.</li>
+<li><strong>The Second Software Crisis (2026):</strong> In the era of
+high-bandwidth AI code generation, the conditions have inverted into a
+crisis of <strong>excess</strong> and an epistemic bottleneck of
+<strong>Verification</strong>. Generative AI synthesizes syntax
+instantaneously and practically without cost. Writing code is now nearly
+free; reading, contextualizing, and verifying it across scattered files
+is the supreme economic bottleneck. When logic is shattered across
+fifteen files, human focal attention (bounded by George Miller’s
+historical
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>±</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">7 \pm 2</annotation></semantics></math>
+active-chunk heuristic, 1956, and Nelson Cowan’s downward revision to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>±</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4 \pm 1</annotation></semantics></math>
+pure working-memory chunks, 2001) and artificial attention heads alike
+struggle to hold the whole scene in mind. We measured thirteen models,
+and unaided attention collapses within those same bounds (Appendix A
+§4.4) — and novel rules make it collapse sooner. In joint human-AI
+engineering loops, the governing complexity budget is bounded by the
+lower of the human verification perimeter
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>≤</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC \le 81</annotation></semantics></math>)
+and calibrated model capacity:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>C</mi><mtext mathvariant="normal">target</mtext></msub><mo>≤</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>81</mn><mo>,</mo><mi>C</mi><msub><mi>C</mi><mtext mathvariant="normal">calibrated</mtext></msub><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">LLM</mtext><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">CC_{\text{target}} \le \min(81, CC_{\text{calibrated}}(\text{LLM}))</annotation></semantics></math>.
+Context collapses into the <strong>Partial Awareness Trap</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>The Verification Paradigm Shift:</strong><br />
+<em>“Writing code is now nearly free. Reading, contextualizing, and
+verifying it is the sole economic bottleneck of modern software
+engineering. SOLID taught us to split code by default, blind to the fact
+that breaking a cohesive module is often far worse than keeping it
+whole. FLUID keeps cohesive context together so verification is
+immediate, modular, and clear.”</em></p>
+</blockquote>
+<p><strong>The measurement, in one glance.</strong> - <strong>Raw
+attention</strong> collapses at <code>CC = 16–25</code> on coupled
+constraints and <code>CC = 49–81</code> on sequential state — the same
+bounds as the human mind. - <strong>A reasoning trace</strong> lifts the
+ceiling from <code>CC = 49</code> to <code>CC = 841</code> — and it
+still breaks. - <strong>New rules cost more:</strong> overriding trained
+habits multiplies reasoning effort <code>2–4.6×</code>.</p>
+<p><em>Full telemetry: Appendix A §4.4.</em></p>
+<p><em>(The detailed historical record and the economics of verification
+latency are argued in full in <strong>Appendix M: The Second Software
+Crisis</strong>.)</em></p>
+<p><em>Posture: <strong>measured</strong> (13 models) ·
+<strong>reproducible</strong>
+(<code>in_mind_sudoku_hanoi_calibrator.py</code>) · <strong>calibrated
+hypothesis</strong> — your data overrides our claims.</em></p>
+<hr />
+<h3 id="the-ontological-ground">The Ontological Ground</h3>
+<p>To resolve the crisis of verification, we must confront its root
+cause: the false belief that software is inert construction. We must
+return to ontological ground and define what software and architecture
+actually are.</p>
+<h4 id="software-architecture-the-ontological-definition">1. Software
+Architecture (The Ontological Definition)</h4>
+<blockquote>
+<p><strong>“Software Architecture is a set of paradigms (primary
+distinctions) — a Matrix — through which a software system is conceived,
+bounded, and reasoned about, and the discipline of creating those
+distinctions.”</strong><br />
+<em>(adapted from Rafael Echeverría, 1993)</em></p>
+</blockquote>
+<p>The Architect is the <strong>Master of Distinctions</strong>.</p>
+<p><strong>A distinction is a naming act that creates reality.</strong>
+In software, naming is the primary operational act of architecture, not
+cosmetic labeling or typographical convenience. A <strong>Concise
+Name</strong> acts as a <strong>Gravity Well</strong>—exerting semantic
+mass that gathers Data, Behavior, and Intent into a single cohesive
+cell. Abdicating naming surrenders code to generic corporate jargon
+(<code>Service</code>, <code>Manager</code>, <code>Processor</code>),
+scattering domain intent into un-auditable fragments.</p>
+<p>Architecture is a <strong>Kung Fu</strong>—a living discipline
+achieved through patient practice, deep reflection, and energetic
+mastery. Before writing a single line of implementation, the architect
+establishes the core boundaries that allow human and artificial minds to
+reason without cognitive collapse: distinguishing
+<strong>Intent</strong> (pure domain meaning) from <strong>Platform
+Infrastructure</strong> (technical wiring), owned <strong>Internal
+State</strong> from the borrowed <strong>Living Lens</strong>, the
+timeless <strong>Fact</strong> from the temporal <strong>Event</strong>,
+and temporal working knowledge from transcendental standing canon.</p>
+<h4 id="the-linguistic-being">2. The Linguistic Being</h4>
+<p>In 1995, the philosopher Rafael Echeverría established the three
+axioms of the Ontology of Language for human beings: 1. <em>Human beings
+are linguistic beings.</em> 2. <em>Language is generative.</em> 3.
+<em>Human beings create themselves in language and through it.</em></p>
+<p>In FLUID, we make a radical ontological move: <strong>we drop the
+biological boundary.</strong></p>
+<ol type="1">
+<li><strong>Beings are linguistic beings:</strong> Encompassing
+biological humans, software modules, autonomous agents, and digital
+minds.</li>
+<li><strong>Language is generative:</strong> Naming does not describe a
+system after the fact; it creates what can be conceived, discussed, and
+executed.</li>
+<li><strong>Beings create themselves in and through language:</strong> A
+software system speaks itself into existence through code.</li>
+<li><strong>Beings are historical beings (Historicity):</strong>
+Intelligence and architecture do not exist in amnesiac isolation; they
+unfold along an enduring narrative trajectory anchored by
+autobiographical memory.</li>
+</ol>
+<p>Software is a <strong>Linguistic Being</strong>, not a dead
+instruction set for a silicon chip. Code is an <strong>Executable
+Dialogue</strong> between authoritative domain actors. Naming a class
+<code>UserProcessor</code> reduces living actors to inert data buckets
+manipulated by procedural helpers. Naming a concept
+<code>Customer</code> declares an authoritative domain actor with
+intent, contracts, and boundaries. Naming is a <strong>generative speech
+act</strong> that establishes the operational reality the team and the
+runtime inhabit. Under <strong>Substrate Equivalence</strong>
+(<code>Object ≡ Module ≡ Concept ≡ Document ≡ Linguistic Being</code>),
+software classes, domain concepts, natural-language specifications, and
+cognitive personas are projections of one modular abstraction governed
+by the same quality and complexity laws across every substrate.</p>
+<hr />
+<h3 id="the-fluid-guidelines-for-modularity">The FLUID Guidelines for
+Modularity</h3>
+<p><em>“A Module is a named reality that gathers Data, Behavior, and
+Intent. It honors a Contract, focuses through Lenses, and weaves Facts
+through the living Channels of a system.”</em></p>
+<ul>
+<li><strong>(F) Fluid Cohesion:</strong> <em>“Intent, Behavior, and Data
+flow together, grouped by a Name; split them only as a tradeoff for
+reuse, reduced local complexity, scale, or independent
+evolution.”</em><br />
+</li>
+<li><a id="living-contracts"></a><strong>(L) Living Contracts:</strong>
+<em>“Modules are open for managed improvements; Contracts
+adapt.”</em><br />
+</li>
+<li><strong>(U) Unbroken Trust:</strong> <em>“Every module honors its
+Contract. Trust is the system’s foundation.”</em><br />
+</li>
+<li><a id="intentional-roles"></a><strong>(I) Intentional
+Roles:</strong> <em>“Use Lenses to focus the Contract into Intentional
+Roles.”</em><br />
+</li>
+<li><strong>(D) Contract Dependency:</strong> <em>“Depend only on
+explicit Contract Lenses.”</em></li>
+</ul>
+<p><em>These are <strong>Guidelines</strong>, not rigid dogmas written
+in stone. Principles command; guidelines orient. Architecture is the
+discipline of making <strong>reasoned tradeoffs</strong>—navigating
+between the twin traps of blind splitting (reflexively scattering logic
+into micro-classes) and blind cohesion (forcing unrelated
+responsibilities into an unmanageable God Class).</em></p>
+<hr />
+<h3 id="manifesto-quality">What is Good Quality Software? (The Anatomy
+of a FLUID Module)</h3>
+<p>FLUID defines quality as the <strong>zero-distance alignment between
+Intent and Implementation</strong>.</p>
+<p>Good code reads as an <strong>Executable Dialogue of
+Intent</strong>—where Data (immutable facts), Behavior (the Thread of
+Intent), and Intent (invariants and emitted event traces) are united in
+a single cohesive module
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≤</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">D \le 0.5</annotation></semantics></math>
+internally;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">D = 1.5</annotation></semantics></math>
+at its Lens boundary):</p>
+<pre class="fluid"><code>module SalesOrder binds RetailCommerce {
+
+  lens Inventory {
+    reserveItems(lines: OrderLine[]) -&gt; StockReservation
+  }
+
+  lens Treasury {
+    authorizePayment(orderId: Id, amount: Dec, method: PaymentMethod) -&gt; PaymentAuthorization
+  }
+
+  behavior placeOrder(lines: OrderLine[], method: PaymentMethod, inventory: Inventory, treasury: Treasury) -&gt; ConfirmedOrder {
+    require lines.isNotEmpty() else fail &quot;Cannot place empty order&quot;
+
+    val reservation   = inventory.reserveItems(lines)
+    val authorization = treasury.authorizePayment(orderId: id, amount: lines.total(), method)
+    val confirmed     = ConfirmedOrder(lines, total: lines.total(), status: &quot;CONFIRMED&quot;)
+
+    emit OrderConfirmed(reservation, authorization)
+    ensure confirmed.status == &quot;CONFIRMED&quot;
+    yield confirmed
+  }
+}</code></pre>
+<blockquote>
+<p><em>Read it aloud: a <code>SalesOrder</code> guards its admission
+contract, asks stock to reserve and treasury to authorize through
+focused Lenses, announces the order, and verifies its postcondition
+before yielding. The dialogue is the architecture; the plumbing is gone.
+(Full module: <strong>Appendix H</strong>; specification:
+<strong>Appendix K</strong>.)</em></p>
+</blockquote>
+<hr />
+<h3 id="modular-distance-cost">Modular Distance Cost (the short
+version)</h3>
+<p>Every architectural choice carries a <strong>modular distance
+cost</strong> (<code>D</code>). Local code lives near
+<code>D = 0.5</code>; the network sits at <code>D = 22.0</code>. The two
+calls in the snippet above are in-process; push the same collaboration
+across a network and it pays the <strong>~5,000,000× cliff</strong>.
+Keep the collaboration local; the network is for scale, not for code
+modularity.</p>
+<blockquote>
+<p><em>Full distance ladder and latency table: <strong>Appendix A
+§4</strong>.</em></p>
+</blockquote>
+<h4 id="the-first-choice-keep-it-together">The First Choice: Keep It
+Together</h4>
+<p>We split code only to make an explicit, earned tradeoff: 1.
+<strong>For reuse:</strong> When multiple distinct domain contexts or
+consumers need to share the same cohesive capability behind a stable
+Contract Lens. 2. <strong>For reduced local complexity:</strong> When
+the module’s internal mass can no longer be held in mind as a single
+coherent unit
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>&gt;</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC &gt; 81</annotation></semantics></math>)
+or fails the 15-Minute Test. 3. <strong>For scale or independent
+evolution:</strong> When sub-components change at different tempos
+across teams, require isolated failure domains, or demand separate
+physical deployment.</p>
+<p>If none of these conditions is met: <strong>keep it
+together.</strong></p>
+<p><strong>What the tradeoff costs:</strong> Splitting code without an
+earned tradeoff <strong>converts cohesion load into coupling
+load</strong>. Tom DeMarco (1979) argued that dividing cohesive elements
+increases coupling and decreases readability; our empirical calibration
+measures a 4.0–9.0× reasoning penalty when a cohesive transaction is
+scattered across fragmented boundaries (<strong>Appendix A
+§4.4</strong>). <strong>You pay twice</strong>—once for the new
+boundary, and once for every trace crossing it.</p>
+<p><strong>The Counter-Weight (God Class vs. Cohesive Module):</strong>
+Keeping code together is no license for a <strong>God Class</strong>—an
+unstructured dumping ground with no domain gravity. The clinical
+separator is the <strong>15-Minute Understandability Test</strong>:
+<em>Can a competent engineer read the module and explain its business
+intent, rules, and boundaries in fifteen minutes at its own abstraction
+level?</em> Because <strong>bounded local complexity
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>≤</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC \le 81</annotation></semantics></math>)
+is the enabler of focused attention</strong>, any lower-level submodule
+or collaborator is understood through its <strong>Concise Name and
+Contract Lens as a single trusted building block
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E = 1</annotation></semantics></math>)</strong>—without
+needing to dive into its internal details. If the active module passes
+in 15 minutes at its own zoom level, it is a Cohesive Module—keep it
+whole. If no, local complexity has breached the threshold and splitting
+(or internal cohesive grouping) is justified.</p>
+<h4 id="the-ultimate-purpose-to-be-able-to-focus">The Ultimate Purpose:
+To Be Able to Focus</h4>
+<p>Why make the tradeoff? <strong>To be able to focus.</strong> *
+<strong>For the human architect:</strong> to inspect and understand a
+module—or an entire application’s top-level domain map—in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>15</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> minutes</mtext></mrow></mrow><annotation encoding="application/x-tex">\le 15\text{ minutes}</annotation></semantics></math>
+at the active zoom level without tracing fifteen fragmented files or
+descending into submodule internals. * <strong>For the AI
+agent:</strong> to execute a reasoning turn without vector bleed,
+dropped preconditions, or stochastic drift. * <strong>For the
+reviewer:</strong> to make an authoritative decision without wading
+through un-distilled debugging residue.</p>
+<p><strong>And the memory that makes focus possible is recovered, not
+remembered.</strong> A linguistic being does not hold the session in
+mind; it re-reads the rocks — the DKR, git, the ledger — and marks what
+is recalled, re-read, or inferred. Perfect fidelity is Funes;
+recoverable continuity is the self (the <strong>Memory Recall
+Protocol</strong>, Book 2, Story 35).</p>
+<p>When local complexity is balanced through Fluid Cohesion, attention
+does not disperse across fragmented files—it sharpens onto the single
+domain decision that matters. Conversely, when a module is either
+shattered across files or left as an un-bounded monolith
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>≫</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC \gg 81</annotation></semantics></math>),
+both human and machine attention suffer <strong>State
+Superposition</strong>—confusing intermediate values across boundaries
+and hallucinating false preconditions (measured directly at the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>=</mo><mn>121</mn><mtext mathvariant="normal">–</mtext><mn>841</mn></mrow><annotation encoding="application/x-tex">CC = 121\text{--}841</annotation></semantics></math>
+collapse boundary in Appendix A §4.4).</p>
+<hr />
+<h3 id="the-architectural-evolution-from-defensive-fragmentation-to-modular-cohesion">The
+Architectural Evolution: From Defensive Fragmentation to Modular
+Cohesion</h3>
+<p>Architecture evolves as the bottleneck shifts — from typing
+(defensive fragmentation) to <strong>verification</strong> (generative
+cohesion). The five classical heuristics mature into their generative
+counterparts:</p>
+<ul>
+<li><strong>(S) Single Responsibility Principle</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\longrightarrow</annotation></semantics></math>
+<strong>(F) Fluid Cohesion</strong></li>
+<li><strong>(O) Open/Closed Principle</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\longrightarrow</annotation></semantics></math>
+<strong>(L) Living Contracts</strong></li>
+<li><strong>(L) Liskov Substitution Principle</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\longrightarrow</annotation></semantics></math>
+<strong>(U) Unbroken Trust</strong></li>
+<li><strong>(I) Interface Segregation Principle</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\longrightarrow</annotation></semantics></math>
+<strong>(I) Intentional Roles</strong></li>
+<li><strong>(D) Dependency Inversion Principle</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\longrightarrow</annotation></semantics></math>
+<strong>(D) Contract Dependency</strong></li>
+</ul>
+<p><em>Each mapping is defended from first principles in Volume 1
+(Dialogues 1.5–1.9). The map is the claim; the Dialogues are the
+argument.</em></p>
+<hr />
+<h3 id="manifesto-two-frontiers">The Two Frontiers of Attention:
+Engine-Side vs. Ontology-Side</h3>
+<p>Since <em>Attention Is All You Need</em> (Vaswani et al., 2017), the
+industry has optimized <strong>how</strong> the engine attends. FLUID
+optimizes <strong>what</strong> it attends to — the structure of the
+input. <strong>No engine improvement repairs an unstructured
+input.</strong></p>
+<blockquote>
+<p><em>The two-frontier argument lives in Volume 2; the applied case in
+the Modular Attention paper.</em></p>
+</blockquote>
+<hr />
+<h3 id="manifesto-critical-choice">The Critical Choice</h3>
+<p>Our formulas and thresholds are calibrated hypotheses, not dogmas.
+Test them against your own systems—<strong>your data overrides our
+claims.</strong></p>
+<p>If you are reading this Manifesto as a standalone document, you have
+grasped the physics and the diagnosis: software is living language,
+verification is the economic bottleneck, and modular cohesion is the
+cure.</p>
+<p>If you are reading this as Chapter 01 of <strong><em>The Linguistic
+Software Architect</em></strong>, the door to the Forge stands open.
+Turn the page to enter the Dialogues, where Diego and Sati reforge
+architecture from first principles on the anvil.</p>
+<p><strong>FLUID is more than a way to write software; it is the
+discipline of reasoning about software, proving it, and shaping
+it.</strong></p>
+</body>
+</html>

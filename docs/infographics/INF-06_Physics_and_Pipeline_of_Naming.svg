@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .title { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+      .subtitle { font-size: 15.5px; fill: #94a3b8; font-weight: 500; }
+      .badge { font-size: 13.5px; font-weight: 800; fill: #0f172a; }
+      .h-card { font-size: 17.5px; font-weight: 700; }
+      .b-card { font-size: 14px; fill: #cbd5e1; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .footer { font-size: 12.5px; fill: #94a3b8; font-weight: 500; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect x="24" y="20" width="1552" height="860" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="48" y="38" width="110" height="34" rx="6" fill="#f59e0b"/>
+  <text x="103" y="60" text-anchor="middle" class="badge">INF-06</text>
+  <text x="176" y="61" class="title">THE PHYSICS &amp; PIPELINE OF NAMING — GRAVITY WELLS &amp; DEFERRED NAMING</text>
+  <text x="176" y="87" class="subtitle">Detail Plate 6: How Concise Names Bound Reality, Evict Black Holes, and Prevent Premature Naming Bias Across T1–T6</text>
+  <line x1="48" y1="104" x2="1552" y2="104" stroke="#334155" stroke-width="1.5"/>
+  
+  <!-- Top Left: Cognitive Black Hole (w=710) -->
+  <rect x="60" y="122" width="710" height="275" rx="10" fill="#1d1322" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="195" cy="260" r="84" fill="#4c1d95" fill-opacity="0.35" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <circle cx="195" cy="260" r="38" fill="#09050f" stroke="#f87171" stroke-width="2"/>
+  <text x="195" y="256" text-anchor="middle" class="small" fill="#fca5a5">ZERO</text>
+  <text x="195" y="274" text-anchor="middle" class="small" fill="#fca5a5">BOUNDARY</text>
+  <text x="305" y="156" class="h-card" fill="#f87171">✗ Cognitive Black Hole (Zero Semantic Mass)</text>
+  <text x="305" y="186" class="b-card">A name so vague and safe it fits everywhere —</text>
+  <text x="305" y="208" class="b-card">so it holds everything and reveals nothing:</text>
+  <text x="305" y="240" class="mono b-card" fill="#fecaca">*Manager · *Service · *Processor · *Helper</text>
+  <text x="305" y="266" class="mono b-card" fill="#fecaca">*Util · *Handler · Misc · General · FINAL_v2</text>
+  <text x="305" y="302" class="b-card">• No membership filter → entropy pulls stray</text>
+  <text x="319" y="324" class="b-card">methods &amp; unrelated rules into its horizon.</text>
+  <text x="305" y="354" class="h-card" fill="#fca5a5">• Tier-1 Purge Rule: Evict on sight at Gate T5!</text>
+
+  <!-- Top Right: Gravity Well (w=710) -->
+  <rect x="830" y="122" width="710" height="275" rx="10" fill="#181a14" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="965" cy="260" r="84" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="965" cy="260" r="42" fill="#f59e0b"/>
+  <text x="965" y="256" text-anchor="middle" class="badge">CONCISE</text>
+  <text x="965" y="274" text-anchor="middle" class="badge">NAME</text>
+  <text x="1075" y="156" class="h-card" fill="#fbbf24">★ Gravity Well (High Semantic Mass · E = 1)</text>
+  <text x="1075" y="186" class="b-card">An authoritative domain noun that pulls Data,</text>
+  <text x="1075" y="208" class="b-card">Behavior &amp; Intent into one cohesive cell:</text>
+  <text x="1075" y="240" class="mono b-card" fill="#fde68a">SalesOrder · Treasury · Inventory · Admissions</text>
+  <text x="1075" y="268" class="b-card">• Enforces the Intent Membership Filter:</text>
+  <text x="1090" y="294" class="mono small" fill="#fef08a">∀x,  x ∈ M  ⟺  x directly serves Goal(M)</text>
+  <text x="1075" y="326" class="b-card">• Routes LLM MoE experts into coherent domain</text>
+  <text x="1089" y="348" class="b-card">circuits &amp; bends tools (`UserInbox`, not `Kafka`).</text>
+
+  <!-- Middle: Deferred Naming Pipeline -->
+  <text x="60" y="436" class="h-card" fill="#38bdf8">The Deferred Naming Pipeline (Form Before Name: Why Behavior &amp; Grouping Must Precede Naming)</text>
+  <rect x="60" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#38bdf8" stroke-width="2"/><rect x="60" y="455" width="232" height="32" rx="8" fill="#38bdf8"/><text x="176" y="477" text-anchor="middle" class="badge">T1 · STORY BRIEF</text><text x="74" y="512" class="b-card">Capture Goal &amp; stories;</text><text x="74" y="533" class="b-card">bind every REQ to an</text><text x="74" y="554" class="b-card">observable Event (E1..En).</text><text x="301" y="535" text-anchor="middle" class="h-card" fill="#38bdf8">→</text><rect x="310" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#10b981" stroke-width="2"/><rect x="310" y="455" width="232" height="32" rx="8" fill="#10b981"/><text x="426" y="477" text-anchor="middle" class="badge">T2 · GLOSSARY SEEDS</text><text x="324" y="512" class="b-card">Preserve native domain</text><text x="324" y="533" class="b-card">words before IT jargon</text><text x="324" y="554" class="b-card">pollutes them.</text><text x="551" y="535" text-anchor="middle" class="h-card" fill="#10b981">→</text><rect x="560" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#a855f7" stroke-width="2"/><rect x="560" y="455" width="232" height="32" rx="8" fill="#a855f7"/><text x="676" y="477" text-anchor="middle" class="badge">T3 · ANON EVENTS</text><text x="574" y="512" class="b-card">Map timeline &amp; failure</text><text x="574" y="533" class="b-card">pivots using neutral</text><text x="574" y="554" class="b-card">tokens [A-01], [A-02].</text><text x="801" y="535" text-anchor="middle" class="h-card" fill="#a855f7">→</text><rect x="810" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#f59e0b" stroke-width="2"/><rect x="810" y="455" width="232" height="32" rx="8" fill="#f59e0b"/><text x="926" y="477" text-anchor="middle" class="badge">T4 · COHESIVE GROUP</text><text x="824" y="512" class="b-card">Group into 15-min modules</text><text x="824" y="533" class="b-card">(CC ≤ 81) using neutral</text><text x="824" y="554" class="b-card">tokens M01, M02.</text><text x="1051" y="535" text-anchor="middle" class="h-card" fill="#f59e0b">→</text><rect x="1060" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#eab308" stroke-width="2"/><rect x="1060" y="455" width="232" height="32" rx="8" fill="#eab308"/><text x="1176" y="477" text-anchor="middle" class="badge">T5 · CONCISE NAME</text><text x="1074" y="512" class="b-card">Purge Black Holes; extract</text><text x="1074" y="533" class="b-card">true Gravity-Well Noun</text><text x="1074" y="554" class="b-card">(Rungs 1→4).</text><text x="1301" y="535" text-anchor="middle" class="h-card" fill="#eab308">→</text><rect x="1310" y="455" width="232" height="155" rx="10" fill="#111c2d" stroke="#ec4899" stroke-width="2"/><rect x="1310" y="455" width="232" height="32" rx="8" fill="#ec4899"/><text x="1426" y="477" text-anchor="middle" class="badge">T6 · HOMONYM CHECK</text><text x="1324" y="512" class="b-card">Write 1D script &amp; read</text><text x="1324" y="533" class="b-card">aloud: 1 word = 1 meaning</text><text x="1324" y="554" class="b-card">across all scenes.</text>
+
+  <!-- Bottom: 4-Rung Ladder (w=710) + Typographical & Suffix Ontology (w=710) -->
+  <rect x="60" y="632" width="710" height="185" rx="10" fill="#1a1812" stroke="#eab308" stroke-width="2"/>
+  <text x="82" y="664" class="h-card" fill="#fde047">The 4-Rung Name Origination Ladder (Extraction, Not Manufacture)</text>
+  <text x="82" y="694" class="b-card">1. Native Domain (First Choice): Extract verbatim from the domain glossary.</text>
+  <text x="82" y="720" class="b-card">2. Borrow: Real-world noun from an adjacent domain (`Treasury`, `Ledger`).</text>
+  <text x="82" y="746" class="b-card">3. Compose: Combine two crisp domain nouns (`StockReservation`, `SalesOrder`).</text>
+  <text x="82" y="772" class="b-card">4. Invent from Void (Last Resort): Coin a new word only when Rungs 1–3 fail.</text>
+  <text x="82" y="800" class="small" fill="#fbbf24">“Roles are scaffolds (`The Augment`, `Payer`); Names are homes (`Sati`, `Customer`).”</text>
+
+  <rect x="830" y="632" width="710" height="185" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
+  <text x="852" y="664" class="h-card" fill="#34d399">Typographical Ontology &amp; Suffix Lenses (Structural Duck Typing)</text>
+  <text x="852" y="694" class="b-card">• Uppercase Folder / Identifier = Authoritative Concept (`Fulfillment/`, `Book1/`).</text>
+  <text x="852" y="720" class="b-card">• lowercase folder = Taxonomy or aggregation (`temporals/`, `issues/`, `scripts/`).</text>
+  <text x="852" y="746" class="b-card">• Suffix = The Role Lens a Concept plays (`&lt;Identity&gt;-&lt;lens&gt;.md`):</text>
+  <text x="868" y="772" class="mono small" fill="#a7f3d0">-concept.md (2D Canon) · -commitment.md (3D Work) · -project.md · -nutshell-concept.md</text>
+  <text x="852" y="800" class="small" fill="#6ee7b7">Good tools BEND to domain names; bad tools BREAK and force framework jargon.</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="836" x2="1552" y2="836" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="860" class="footer">Sources: Volume 1 Dialogues 1.1, 1.2 &amp; 1.5.2 · Volume 7 (&#x27;The Safety Rail &amp; Deferred Naming Pipeline&#x27;) · Appendix D (&#x27;Lexicon &amp; Glossary&#x27;)</text>
+  <text x="1552" y="860" text-anchor="end" class="footer">The Forge · FLUID Visual Atlas (1D Owner: Infographics-concept.md)</text>
+</svg>
