@@ -6,7 +6,7 @@ Public distribution mirror of curated deliverables from **The Forge (FLUID Softw
 - **Direct Files (`docs/`):** [`docs/index.html`](docs/index.html) · [`docs/MANIFEST.md`](docs/MANIFEST.md) · [`docs/SHA256SUMS`](docs/SHA256SUMS)
 - **Download Everything:** Click **Code → Download ZIP** on [https://github.com/demcho/The_Forge_Public](https://github.com/demcho/The_Forge_Public) or `git clone https://github.com/demcho/The_Forge_Public.git`
 
-## What Is Included in This Public Release (`f6ae6e6a`)
+## What Is Included in This Public Release (`cd6111fe`)
 
 - **The FLUID Manifesto** (`docs/manifesto/`): Standalone `.md`, `.epub`, `.pdf`, `.html`
 - **FLUID in a Nutshell + Agent Skills** (`docs/nutshells/`): the cohesive FLUID primer — Engineering & Knowledge lenses (`.md`, `.epub`, `.pdf`, `.html`), `SKILL-fluid.md`, and the Architect Reference Card

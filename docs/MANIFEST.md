@@ -1,7 +1,7 @@
 # FLUID Deliverables Manifest (Public Progressive Mirror — The_Forge_Public/docs/)
 
-- **Generated:** 2026-12-12 18:18 UTC
-- **Source Commit:** `main@f6ae6e6a`
+- **Generated:** 2026-12-12 20:11 UTC
+- **Source Commit:** `main@cd6111fe`
 - **Packaging:** Unpacked direct-access deliverables (zero `.zip` bundles)
 - **Tracked Files:** 51 (verified via `SHA256SUMS`)
 - **Public Pages URL:** https://demcho.github.io/The_Forge_Public/
