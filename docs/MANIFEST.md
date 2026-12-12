@@ -1,7 +1,7 @@
 # FLUID Deliverables Manifest (Public Progressive Mirror — The_Forge_Public/docs/)
 
-- **Generated:** 2026-12-12 20:11 UTC
-- **Source Commit:** `main@cd6111fe`
+- **Generated:** 2026-12-12 20:47 UTC
+- **Source Commit:** `main@c397282e`
 - **Packaging:** Unpacked direct-access deliverables (zero `.zip` bundles)
 - **Tracked Files:** 51 (verified via `SHA256SUMS`)
 - **Public Pages URL:** https://demcho.github.io/The_Forge_Public/
@@ -65,9 +65,9 @@
 ## Rebuild & Publish Commands (from `The_Forge/`)
 
 ```bash
-python3 scripts/publish_builds.py --check-env
-python3 scripts/publish_builds.py --build --updateDocs
-python3 scripts/publish_builds.py --publish --dry-run
-python3 scripts/publish_builds.py --publish
+python3 scripts/meta/publish_builds.py --check-env
+python3 scripts/meta/publish_builds.py --build --updateDocs
+python3 scripts/meta/publish_builds.py --publish --dry-run
+python3 scripts/meta/publish_builds.py --publish
 (cd docs && sha256sum -c SHA256SUMS)
 ```
