@@ -1,7 +1,7 @@
 # FLUID Deliverables Manifest (Public Progressive Mirror — The_Forge_Public/docs/)
 
-- **Generated:** 2026-12-12 20:47 UTC
-- **Source Commit:** `main@c397282e`
+- **Generated:** 2026-12-12 23:25 UTC
+- **Source Commit:** `main@520da18a`
 - **Packaging:** Unpacked direct-access deliverables (zero `.zip` bundles)
 - **Tracked Files:** 51 (verified via `SHA256SUMS`)
 - **Public Pages URL:** https://demcho.github.io/The_Forge_Public/
@@ -50,17 +50,17 @@
 | [`infographics/INF-08_Modular_Abstractions_Fractal_Scale.html`](infographics/INF-08_Modular_Abstractions_Fractal_Scale.html) | 10.7 KB | `5f956cf17fa7` |
 | [`infographics/INF-08_Modular_Abstractions_Fractal_Scale.pdf`](infographics/INF-08_Modular_Abstractions_Fractal_Scale.pdf) | 91.9 KB | `64c78f572aba` |
 | [`infographics/INF-08_Modular_Abstractions_Fractal_Scale.svg`](infographics/INF-08_Modular_Abstractions_Fractal_Scale.svg) | 10.2 KB | `c8f522611684` |
-| [`manifesto/The_FLUID_Manifesto.epub`](manifesto/The_FLUID_Manifesto.epub) | 222.9 KB | `7f454fefdcfb` |
+| [`manifesto/The_FLUID_Manifesto.epub`](manifesto/The_FLUID_Manifesto.epub) | 222.9 KB | `c2be09e55c59` |
 | [`manifesto/The_FLUID_Manifesto.html`](manifesto/The_FLUID_Manifesto.html) | 28.0 KB | `d83e6f912e63` |
 | [`manifesto/The_FLUID_Manifesto.md`](manifesto/The_FLUID_Manifesto.md) | 18.7 KB | `ae8dd84441ab` |
-| [`manifesto/The_FLUID_Manifesto.pdf`](manifesto/The_FLUID_Manifesto.pdf) | 205.0 KB | `aea2ec133e70` |
-| [`nutshells/FLUID-Architect-Reference-Card.html`](nutshells/FLUID-Architect-Reference-Card.html) | 1.08 MB | `8b9f4270d48c` |
-| [`nutshells/FLUID-Architect-Reference-Card.pdf`](nutshells/FLUID-Architect-Reference-Card.pdf) | 1.16 MB | `ef72597ea098` |
-| [`nutshells/FLUID_in_a_Nutshell.epub`](nutshells/FLUID_in_a_Nutshell.epub) | 257.4 KB | `d2e52dffd14b` |
-| [`nutshells/FLUID_in_a_Nutshell.html`](nutshells/FLUID_in_a_Nutshell.html) | 87.8 KB | `d5d0c93eead8` |
-| [`nutshells/FLUID_in_a_Nutshell.md`](nutshells/FLUID_in_a_Nutshell.md) | 62.5 KB | `bcd56127fa93` |
-| [`nutshells/FLUID_in_a_Nutshell.pdf`](nutshells/FLUID_in_a_Nutshell.pdf) | 684.9 KB | `409d43d0b593` |
-| [`nutshells/SKILL-fluid.md`](nutshells/SKILL-fluid.md) | 63.1 KB | `ba5a30b71d13` |
+| [`manifesto/The_FLUID_Manifesto.pdf`](manifesto/The_FLUID_Manifesto.pdf) | 205.0 KB | `d4477df33b53` |
+| [`nutshells/FLUID-Architect-Reference-Card.html`](nutshells/FLUID-Architect-Reference-Card.html) | 1.08 MB | `1318fc57b4f6` |
+| [`nutshells/FLUID-Architect-Reference-Card.pdf`](nutshells/FLUID-Architect-Reference-Card.pdf) | 1.16 MB | `38a62bcce918` |
+| [`nutshells/FLUID_in_a_Nutshell.epub`](nutshells/FLUID_in_a_Nutshell.epub) | 257.5 KB | `b66c87208491` |
+| [`nutshells/FLUID_in_a_Nutshell.html`](nutshells/FLUID_in_a_Nutshell.html) | 87.9 KB | `98767c22f265` |
+| [`nutshells/FLUID_in_a_Nutshell.md`](nutshells/FLUID_in_a_Nutshell.md) | 62.5 KB | `63e77b1164c3` |
+| [`nutshells/FLUID_in_a_Nutshell.pdf`](nutshells/FLUID_in_a_Nutshell.pdf) | 682.7 KB | `dec4668076c1` |
+| [`nutshells/SKILL-fluid.md`](nutshells/SKILL-fluid.md) | 63.2 KB | `8c73df98a3f5` |
 
 ## Rebuild & Publish Commands (from `The_Forge/`)
 

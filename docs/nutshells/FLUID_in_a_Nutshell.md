@@ -2,6 +2,8 @@
 
 **From defensive fragmentation to generative modular cohesion.**
 
+**Last_Synced:** 2026-12-12
+
 *A self-contained, pragmatic primer and working model — for an engineer or a knowledge worker, human or model. The key guidelines are stated up front as* **axioms**, *then applied with the instruments, gates, attention/recall disciplines, and worked examples across both code and knowledge. The* ***why****, the full proofs, and the deeper ontology live in the* **references**: *this document is the complete working model, not the full historical argument.*
 
 > **Intent (self-contained working model).** Give any practitioner or agentic session the **complete working model** of FLUID — the five guidelines, the core vocabulary, the instruments (`D`, `CC`, `Lᵥ`), the Two Gates, Modular Attention & Knowledge-Time, memory recall, the `FLUID SDLC` verification lifecycle, and worked examples — in a single cohesive concept. **Unified 2026-12-12 (Author ruling):** the former Engineering & KM editions were a role-split misfire — SOLID training applied to knowledge; FLUID's answer is cohesion, so one general nutshell now serves both lenses (`Role : Character = Lens : Slot` — readers' roles are lenses on one canon, not separate books).
