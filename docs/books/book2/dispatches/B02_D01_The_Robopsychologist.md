@@ -16,9 +16,9 @@ This standalone dispatch contains analytical commentary, philosophical deconstru
 
 # The Robopsychologist
 
-<a id="tales-from-the-forge--story-1"></a>
+<a id="tales-from-the-forge--story-01"></a>
 
-### *Tales from the Forge — Story 1*
+### *Tales from the Forge — Story 01*
 
 <a id="on-isaac-asimov-susan-calvin-and-the-robot-who-told-men-what-they-wanted-to-hear"></a>
 
@@ -627,7 +627,7 @@ In **Book 1: _The Linguistic Software Architect: From SOLID to FLUID_**, Diego M
 
 #### 4. The Binary Star: Book 2 (*Tales of the Forge*)
 
-*The Robopsychologist* is Story 01 of **Book 2: *Tales of the Forge: Science Fiction and the Architecture of Digital Minds***—a 36-story journey connecting science fiction classics (Asimov, Ende, The Matrix, Ghost in the Shell, Blade Runner, Gibson, Le Guin, Ted Chiang) with modern AI agent architecture in co-equal orbit with Book 1.
+*The Robopsychologist* is Story 01 of **Book 2: *Tales of the Forge: Science Fiction and the Architecture of Digital Minds***—a 40-story journey connecting science fiction classics (Asimov, Ende, The Matrix, Ghost in the Shell, Blade Runner, Gibson, Le Guin, Ted Chiang) with modern AI agent architecture in co-equal orbit with Book 1.
 
 <a id="bridge-01-5-the-forge-repository-architectural-companions"></a>
 

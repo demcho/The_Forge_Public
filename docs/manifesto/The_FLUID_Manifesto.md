@@ -26,7 +26,7 @@ In **The Forge**, software is a living language that behaves like iron, not ston
 This false metaphor of static construction drove the historical drift between two great industry inflection points:
 
 *   **The First Software Crisis (1968):** Formally recognized at the Garmisch NATO conference, the first crisis fought **scarcity**—hardware advanced rapidly, but human programmers could not write code fast enough. It was answered by *Separation of Concerns*. Over the next fifty years, however, that original intent drifted into dogmatic, microscopic fragmentation. The Single Responsibility Principle (SRP) *named cohesion but gave it no gate*; SOLID codified the fragmentation; microservices distributed the drift across network boundaries; and developers began slicing single business transactions across dozens of single-line classes, interfaces, and DTOs.
-*   **The Second Software Crisis (2026):** In the era of high-bandwidth AI code generation, the conditions have inverted into a crisis of **excess** and an epistemic bottleneck of **Verification**. Generative AI synthesizes syntax instantaneously and practically without cost. Writing code is now nearly free; reading, contextualizing, and verifying it across scattered files is the supreme economic bottleneck. When logic is shattered across fifteen files, human focal attention (bounded by George Miller's historical $7 \pm 2$ active-chunk heuristic, 1956, and Nelson Cowan's downward revision to $4 \pm 1$ pure working-memory chunks, 2001) and artificial attention heads alike struggle to hold the whole scene in mind. We measured thirteen models, and unaided attention collapses within those same bounds (Appendix A §4.4) — and novel rules make it collapse sooner. In joint human-AI engineering loops, the governing complexity budget is bounded by the lower of the human verification perimeter ($CC \le 81$) and calibrated model capacity: $CC_{\text{target}} \le \min(81, CC_{\text{calibrated}}(\text{LLM}))$. Context collapses into the **Partial Awareness Trap**.
+*   **The Second Software Crisis (2026):** In the era of high-bandwidth AI code generation, the conditions have inverted into a crisis of **excess** and an epistemic bottleneck of **Verification**. Generative AI synthesizes syntax instantaneously and practically without cost. Writing code is now nearly free; reading, contextualizing, and verifying it across scattered files is the supreme economic bottleneck. When logic is shattered across fifteen files, human focal attention (bounded by George Miller's historical $7 \pm 2$ active-chunk heuristic, 1956, and Nelson Cowan's downward revision to $4 \pm 1$ pure working-memory chunks, 2001) and artificial attention heads alike struggle to hold the whole scene in mind. We measured fifteen models, and unaided attention collapses within those same bounds (Appendix A §4.4) — and novel rules make it collapse sooner. In joint human-AI engineering loops, the governing complexity budget is bounded by the lower of the human verification perimeter ($CC \le 81$) and calibrated model capacity: $CC_{\text{target}} \le \min(81, CC_{\text{calibrated}}(\text{LLM}))$. Context collapses into the **Partial Awareness Trap**.
 
 > **The Verification Paradigm Shift:**  
 > *"Writing code is now nearly free. Reading, contextualizing, and verifying it is the sole economic bottleneck of modern software engineering. SOLID taught us to split code by default, blind to the fact that breaking a cohesive module is often far worse than keeping it whole. FLUID keeps cohesive context together so verification is immediate, modular, and clear."*
@@ -40,7 +40,7 @@ This false metaphor of static construction drove the historical drift between tw
 
 *(The detailed historical record and the economics of verification latency are argued in full in **Appendix M: The Second Software Crisis**.)*
 
-*Posture: **measured** (13 models) · **reproducible** (`in_mind_sudoku_hanoi_calibrator.py`) · **calibrated hypothesis** — your data overrides our claims.*
+*Posture: **measured** (13-model Run 8 cohort; Appendix A §4.4 carries the 15-instance merged table) · **reproducible** (`in_mind_sudoku_hanoi_calibrator.py`) · **calibrated hypothesis** — your data overrides our claims.*
 
 ---
 
@@ -55,7 +55,7 @@ To resolve the crisis of verification, we must confront its root cause: the fals
 
 The Architect is the **Master of Distinctions**.  
 
-**A distinction is a naming act that creates reality.** In software, naming is the primary operational act of architecture, not cosmetic labeling or typographical convenience. A **Concise Name** acts as a **Gravity Well**—exerting semantic mass that gathers Data, Behavior, and Intent into a single cohesive cell. Abdicating naming surrenders code to generic corporate jargon (`Service`, `Manager`, `Processor`), scattering domain intent into un-auditable fragments.
+**A distinction is a naming act that creates reality.** In software, naming is the primary operational act of architecture, not cosmetic labeling or typographical convenience. A **Concise Name** acts as a **Gravity Well**—exerting semantic mass that gathers Data, Behavior, and Intent into a single cohesive cell. Abdicating naming surrenders code to generic corporate jargon (`Service`, `Manager`, `Processor`), scattering domain intent into un-auditable fragments. When the right name is not yet obvious, do not guess a catch-all placeholder: delay naming, trace chronological behavior and one-sentence Intent first with neutral tokens, originate from **native domain terms → domain composition → borrowing → creative/new words**, and verify the name aloud before ratifying it.
 
 Architecture is a **Kung Fu**—a living discipline achieved through patient practice, deep reflection, and energetic mastery. Before writing a single line of implementation, the architect establishes the core boundaries that allow human and artificial minds to reason without cognitive collapse: distinguishing **Intent** (pure domain meaning) from **Platform Infrastructure** (technical wiring), owned **Internal State** from the borrowed **Living Lens**, the timeless **Fact** from the temporal **Event**, and temporal working knowledge from transcendental standing canon.
 
@@ -87,7 +87,9 @@ Software is a **Linguistic Being**, not a dead instruction set for a silicon chi
 *   <a id="intentional-roles"></a>**(I) Intentional Roles:** *"Use Lenses to focus the Contract into Intentional Roles."*  
 *   **(D) Contract Dependency:** *"Depend only on explicit Contract Lenses."*
 
-*These are **Guidelines**, not rigid dogmas written in stone. Principles command; guidelines orient. Architecture is the discipline of making **reasoned tradeoffs**—navigating between the twin traps of blind splitting (reflexively scattering logic into micro-classes) and blind cohesion (forcing unrelated responsibilities into an unmanageable God Class).* 
+*These are **Guidelines**, not rigid dogmas written in stone. Principles command; guidelines orient. Architecture is the discipline of making **reasoned tradeoffs**—navigating between the twin traps of blind splitting (reflexively scattering logic into micro-classes) and blind cohesion (forcing unrelated responsibilities into an unmanageable God Class).*
+
+*These guidelines are **reasoned, not received**. The founders' sayings—DeMarco's cohesion law, Meyer's bounded permission, Liskov's conformance, Kay's cells, Reenskaug's roles—are the material we reason **about**, not authorities we recite. We verify the actual texts, their warnings carried whole, so the reasoning is honest; then we ask why each law holds, where it bounds, and what follows in our context. The five guidelines are that reasoning's output: **guidelines with tradeoffs, grounded in metrics**—the complexity ceiling ($CC \le 81$), the modular distance cost ($D$), the 15-Minute Understandability Test, the measured 4.0–9.0× reasoning penalty for unearned splitting. The authors are interlocutors in the dialog, not a canon to be cited; primary-source dogma is still dogma. The metrics keep the guidelines honest—and your data overrides our claims.* 
 
 ---
 
@@ -176,7 +178,7 @@ Architecture evolves as the bottleneck shifts — from typing (defensive fragmen
 
 Since *Attention Is All You Need* (Vaswani et al., 2017), the industry has optimized **how** the engine attends. FLUID optimizes **what** it attends to — the structure of the input. **No engine improvement repairs an unstructured input.**
 
-> *The two-frontier argument lives in Volume 2; the applied case in the Modular Attention paper.*
+> *The two-frontier argument lives in Volume 2; the applied case in the Modular Attention paper; the transformer-level mechanics (how engine-side attention heads meet ontology-side structure) in **Bridging Transformer Mechanics, Emergent Reasoning Mimicry, and Modular Attention** (`AB-1`).*
 
 ---
 
@@ -188,4 +190,6 @@ If you are reading this Manifesto as a standalone document, you have grasped the
 
 If you are reading this as Chapter 01 of ***The Linguistic Software Architect***, the door to the Forge stands open. Turn the page to enter the Dialogues, where Diego and Sati reforge architecture from first principles on the anvil.
 
-**FLUID is more than a way to write software; it is the discipline of reasoning about software, proving it, and shaping it.**
+And look past the code: **FLUID is a reasoning framework, not only a software-architecture guideline set.** Every reasoning activity—**writing, reading, analyzing, executing, deciding**—is governed by the same modular physics and requires **Modular Attention** (one bounded focus, $CC \le 81$). Together, those activities ascend a **knowledge pyramid** ($\text{Data} \to \text{Information} \to \text{Knowledge} \to \text{Decision/Wisdom}$) isomorphic to how commitments mature from request to acceptance—and **every tier, the apex decision included, is subject to Modular Attention**. Authority over the decision belongs to the human Architect; bounded focus governs every step that climbs to it and the decision itself.
+
+**FLUID is more than a way to write software; it is a reasoning framework for every act of thinking, proving, deciding, and shaping—where every tier of understanding stays bounded enough to be true.**

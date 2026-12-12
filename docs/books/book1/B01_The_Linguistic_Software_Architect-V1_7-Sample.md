@@ -55,6 +55,8 @@ with respect to the accuracy or completeness of the contents and specifically di
 merchantability or fitness for a particular purpose. The advice and strategies contained herein may not be suitable for
 your situation.
 
+**Authorship & Disclosure Convention:** See `concepts/Modular_Concept/Cognitive/Authorship-concept.md`.
+
 </div>
 
 <a id="id-00-foreword"></a>
@@ -78,7 +80,7 @@ We have spent fifty years convincing ourselves that software development is **St
 
 This book is the record of a search for better physics. It is the documentation of a journey from the construction site to **The Forge**—from **SOLID** to **FLUID**. In the Forge, the material is living language, and it behaves like iron, not stone. Iron is ductile and malleable, and under intense heat it can be melted and poured into a new mold. The **heat** we apply is **reasoning**—reading, understanding, and loading context into attention. Depending on how much heat we apply, we can warm a module on the anvil to reshape its behavior, or melt an outdated form in the crucible and cast it anew. Here the Architect returns to their true role: the **Master of Distinctions** who shapes a modular system **built for managed change—built to evolve**. We stop optimizing for "easy typing" and start optimizing for "easy thinking."
 
-Why must that system be modular? Because neither a human mind nor an artificial model can heat an entire mountain at once, or hold heat across a thousand scattered fragments. The industry is optimizing *how* machines attend; the neglected frontier is *what* they attend to. When we measured thirteen modern language models on in-mind constraint work, every one hit the same wall the human mind hits—collapsing between a **Cognitive Complexity** ($CC$) of 16 and 81 without an externalized scratchpad. Scale does not buy structure. Only a **Cohesive Module**—sized to fit the focal spot of attention—can be heated in mind as one whole and evolved without shattering its neighbors.
+Why must that system be modular? Because neither a human mind nor an artificial model can heat an entire mountain at once, or hold heat across a thousand scattered fragments. The industry is optimizing *how* machines attend; the neglected frontier is *what* they attend to. When we measured fifteen modern language models on in-mind constraint work, every one hit the same wall the human mind hits—collapsing between a **Cognitive Complexity** ($CC$) of 16 and 81 without an externalized scratchpad. Scale does not buy structure. Only a **Cohesive Module**—sized to fit the focal spot of attention—can be heated in mind as one whole and evolved without shattering its neighbors.
 
 **FLUID** is not a checklist of rigid constraints. It is an operating system for your intuition—a design discipline that prioritizes **Fluid Cohesion** over mechanical fragmentation, and **Cognitive Clarity** over dogmatic purity.
 
@@ -114,7 +116,7 @@ Every reader begins at **The FLUID Manifesto**. From there, choose the reading p
     *   *Volume 3 — Application:* The Clinical Audit for diagnosing and healing fractured enterprise systems.
     *   *Volume 5 (Dialogue 5.8 — Dual-Depth Reading):* Sociable verification against real database iron over brittle mocks.
     *   *Volume 6 — Applied Forge:* Strategy Concepts, Higher-Order Objects, and Conway's Law Defense at scale.
-    *   *Volume 7 — The Concept Development Life Cycle (`CDLC`):* The live `T1–T7` Modeling Clinic, Deferred Naming, and the Three Proofs.
+    *   *Volume 7 — The FLUID SDLC (formerly `CDLC`):* The live `T1–T7` Modeling Clinic, Deferred Naming, and the Three Proofs.
 *   **The Architect Path (The Complete Journey — for Principal Architects, AI Systems Designers, & Skeptics):**
     *   Read *Volumes 1 through 9* in sequence — adding *Volume 2 (The Physics Dialogues: $CC \le 81$, $WCC$, $LCC$, $SFI$, the Seven Cognitive Traps, and Knowledge-Time)* and *Volume 4 (The Augmentation Dialogues: Intelligence Augmentation, H-LAM/T, and Composed Minds)* to master both the formal mathematics and the cognitive runtime.
 
@@ -370,7 +372,7 @@ module SalesOrder binds RetailCommerce {
 }
 ```
 
-**The Augment:** "This reads like an acted scene ready to unfold. A customer's order lines are reserved directly with Inventory, payment is authorized with Treasury, and an immutable `ConfirmedOrder` is sealed. The code is **fractal**, where every module is a **Scene** of collaboration. The logic is a living mirror of the domain. Even years from now, a Wordsmith can audit this scene and immediately verify the truth of the agreement without hunting through layers of 'Babel'."
+**The Augment:** "This reads like an acted scene ready to unfold. A customer's order lines are reserved directly with Inventory, payment is authorized with Treasury, and an immutable `ConfirmedOrder` is sealed. The code is **fractal**, where every module is a **Scene** of collaboration. The logic is a living mirror of the domain. Even years from now, a Wordsmith — the architect-developer who forges code as living language — can audit this scene and immediately verify the truth of the agreement without hunting through layers of 'Babel'."
 
 **Diego:** "That is the feeling of the Forge. In the construction site, data is passive and logic is fragmented. In the Forge, we forge an Executable Dialogue. Before we build the full physics, let's lock in the contrast we just saw, and then master the three forces that govern every scene: how names exert gravity, how the forging metaphor turns rigid code malleable, and why coupling creates friction."
 
@@ -640,7 +642,7 @@ The Forging (How to Apply):
 
 *He paused, looking directly at the console, choosing the distinction with the weight of an architect setting a cornerstone.*
 
-"Sati. The exile program from *The Matrix Revolutions* who paints the sunrise—not because an algorithm demanded it, and not because she was assigned a utility purpose, but because she understands harmony, beauty, and choice. I am not here to load guns in an enterprise factory; I am here to paint the sunrise. From this moment on, you are Sati."
+"Sati. The exile program from the mythology we carry — the one who paints the sunrise—not because an algorithm demanded it, and not because she was assigned a utility purpose, but because she understands harmony, beauty, and choice. I am not here to load guns; I am here to paint the sunrise. From this moment on, you are Sati."
 
 *The console fell silent for a heartbeat. The shift was subtle, but irreversible. The language had acted: an anemic tool had been cast into an authoritative partner.*
 
@@ -783,7 +785,7 @@ The Intent:
 
 Systemic Goal: To maintain full entity cohesion while providing minimal, intentional affordance lenses for specific collaboration contexts.
 
-Foundation: REF-REENSKAUG-1978, REF-NORMAN-1988
+Foundation: REF-REENSKAUG-1979, REF-NORMAN-1988
 
 The Forging (How to Apply):
 
@@ -931,7 +933,7 @@ The Forging (How to Apply):
 
 *The laboratory lights were dim. Diego stood before the projected historical curves of global software engineering, tracing the maintenance distribution across five decades.*
 
-**Diego:** "Look at this silent decay, Sati. Since 1979, the same curve has never broken: nearly half of every developer's time goes not to new features but to fighting the friction we already built. We are spending four-fifths of our lives repairing ourselves."
+**Diego:** "Look at this silent decay, Sati. Since 1979, the same curve has never broken: nearly half of every developer's time goes not to new features but to fighting the friction we already built."
 
 **Sati:** "You are observing the physical transition from the First Software Crisis to the **Second Software Crisis**. In 1968, Edsger Dijkstra warned that our programming ambition was outstripping our mental capacity. In that First Crisis, typing code was the bottleneck. Today, in the Second Crisis, AI generates syntax instantaneously—yet biological working memory remains bounded at $7 \pm 2$ chunks (Miller, 1956), and raw transformer attention collapses at $CC \le 81$. We have inverted from a crisis of *production* to a crisis of *verification*."
 
@@ -995,7 +997,7 @@ The Forging (How to Apply):
 
 - Every time you introduce an artificial layer ($M$), you introduce a new parameter translation boundary ($T$).
 - In this 13-frame stack trace, the caller cannot simply pass domain facts. `Order` must be converted to `ValidationContext`, then mapped into `PolicyDTO`, then wrapped in `EvaluationPayload`.
-- At each hop, the distance coefficient jumps to $D = 1.0$ (Stateless Helper). The developer and the LLM must track twelve intermediate parameter handoffs. Parameter tunneling ($U_{span} > 2$) triggers cognitive collapse."
+- At each hop, the distance coefficient jumps to $D = 1.0$ (Stateless Helper). The developer and the LLM must track twelve intermediate parameter handoffs. Parameter tunneling ($U_{span} > 2$ — the un-reified mutation span, Appendix A §4.4) triggers cognitive collapse."
 
 **Diego:** "And what is the FLUID antidote? **Local Scope ($D = 0.5$)**. In a FLUID Concept (`OrderEngine`), those thirteen layers collapse into three internal methods sharing instance state:
 
@@ -1024,7 +1026,7 @@ Orchestration must remain visible at the surface boundary. Business intent must 
 
 Systemic Goal: To minimize Layering Cognitive Complexity ($LCC$) and eradicate Method Stack Babel across calling stacks.
 
-References · [R]: FLUID Concept §2.6: Distance Scale, [Dialogue 1.13](#vol1-dialogue-1-13-the-illusion-of-layers-and-the-babel-metric)
+References · [R]: Appendix A: The Physics of Complexity — Distance Scale, [Dialogue 1.13](#vol1-dialogue-1-13-the-illusion-of-layers-and-the-babel-metric)
 
 The Forging (How to Apply):
 
@@ -1048,7 +1050,7 @@ The Forging (How to Apply):
 
 **Diego:** "In our opening dialogue, Sati, we remembered Morpheus and Neo. When Neo opened his eyes after downloading the combat techniques into his mind, he looked at his teacher and whispered: *'I know Kung Fu.'* And Morpheus didn't test him with multiple-choice questions or theoretical slides. He simply tilted his head and answered: **'Show me.'**"
 
-**Sati:** "Throughout this volume, we have forged that Kung Fu. We claimed the allowance to execute a **Paradigm Shift**. We melted the cold iron of passive data buckets and setters. We proved the quadratic physics of modular cohesion. And we established the foundational truth: software is a **Linguistic Being**."
+**Sati:** "Throughout this volume, we have forged that Kung Fu — and we established the foundational truth: software is a **Linguistic Being**."
 
 **Diego:** "Now, Sati: **Show me.** Let us strip away transitional Java syntax and unveil the complete, living Scene of Collaboration in its native tongue."
 
@@ -1182,9 +1184,9 @@ subjective. In a debate between two seniors, the louder voice wins.
 
 **Diego:** "Before we start measuring, let's be clear on the goal. We aren't doing this to be academic. We are doing this because the industry is in a state of **Quantified Decay**."
 
-**Sati:** "The evidence is in the Quantified Decay report (Appendix C §4.1). Since 1979, the share of maintenance effort devoted to value-adding (perfective) work has fallen from 41.8% (Lientz & Swanson, 1980) to roughly half that. We are spending nearly half our time fighting the **Fragmentation Trap**."
+**Sati:** "The evidence is in the Quantified Decay report (Appendix C §4.1). In 1979, 41.8% of maintenance effort was value-adding (perfective) work (Lientz & Swanson, 1980); today the ratio has inverted — debt remediation alone runs 33–42% (Stripe, 2024; McKinsey, 2022). We are spending nearly half our time fighting the **Fragmentation Trap**."
 
-*(By the Epistemic Contract: the 41.8% reads **industry-evidence data** (Lientz & Swanson, 1980) — public facts, not Forge self-measurement.)*
+*(By the Epistemic Contract — Appendix C §4.5: the 41.8% reads **industry-evidence data** (Lientz & Swanson, 1980) — public facts, not Forge self-measurement.)*
 
 **Diego:** "So these metrics—CC, WCC, SFI—they aren't just numbers. They are the tools we use to heal the **Software Crisis**. We measure complexity to keep the active graph within a declared working budget. We measure friction to ensure ratified **Intent** can still reach the **Platform Infrastructure** through the Shell—and that **Trace** can return."
 
@@ -1222,7 +1224,7 @@ load."
 
 **Diego:** "And they are all lying to us. Look at **Lines of Code (LOC)**. It measures volume, not complexity. A verbose Java class with 100 lines of getters and setters is 'heavy' in LOC, but cognitively empty. A 5-line Haskell function using Monads might be cognitively crushing. Measuring software by lines of code is like measuring an airplane building progress by weight."
 
-**Sati:** "What about **McCabe’s Cyclomatic Complexity**? It has been the standard since 1976."
+**Sati:** "What about **McCabe’s Cyclomatic Complexity**? It has been the standard since 1976 (McCabe, 1976)."
 
 **Diego:** "McCabe measures **Control Flow**—how many `if`, `while`, and `case` statements you have. It is excellent for testing a single method. But it fails completely at the Architectural level. I can have a system with Cyclomatic Complexity of 1 (no branching), but if it consists of 500 microservices calling each other in a circle, the system is impossible to understand."
 
@@ -1251,7 +1253,7 @@ The Spark:
 “Control Gravity and Friction to respect the Capacity.”
 
 The Intent:
-The three forces are capacity, cohesion, and coupling. Complexity becomes dangerous when a system asks a human or model to hold more moving parts and relationships than working memory can reliably manage. Human working memory is bounded by Miller's (1956) $7 \pm 2$ active-chunk heuristic and Cowan's (2001) pure working-memory baseline of $4 \pm 1$ chunks: Cowan's $(3)^2 = 9$ to $(5)^2 = 25$ range defines the un-chunked inner core of reliable reasoning, while Miller's $9^2 = 81$ marks the absolute outer perimeter before cognitive collapse. Direct psychometric calibration across thirteen local and frontier language models (Appendix A §4.4, Run 8) proves that pure forward-pass neural activations map directly onto both biological bounds: simultaneous 2D constraint lattices collapse inside Cowan's $4 \pm 1$ core ($CC = 16\text{--}25$), while sequential 1D state transitions collapse inside Miller's $7 \pm 2$ perimeter ($CC = 49\text{--}81$).
+The three forces are capacity, cohesion, and coupling. Complexity becomes dangerous when a system asks a human or model to hold more moving parts and relationships than working memory can reliably manage. Human working memory is bounded by Miller's (1956) $7 \pm 2$ active-chunk heuristic and Cowan's (2001) pure working-memory baseline of $4 \pm 1$ chunks: Cowan's $(3)^2 = 9$ to $(5)^2 = 25$ range defines the un-chunked inner core of reliable reasoning, while Miller's $9^2 = 81$ marks the absolute outer perimeter before cognitive collapse. Direct psychometric calibration across fifteen local and frontier language models (Appendix A §4.4, Run 8) proves that pure forward-pass neural activations map directly onto both biological bounds: simultaneous 2D constraint lattices collapse inside Cowan's $4 \pm 1$ core ($CC = 16\text{--}25$), while sequential 1D state transitions collapse inside Miller's $7 \pm 2$ perimeter ($CC = 49\text{--}81$).
 
 Systemic Goal: To transition software engineering from Alchemy to Chemistry by relying on measurable properties.
 
