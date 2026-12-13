@@ -1,7 +1,7 @@
 # FLUID Deliverables Manifest (Public Progressive Mirror — The_Forge_Public/docs/)
 
-- **Generated:** 2026-12-13 01:42 UTC
-- **Source Commit:** `main@a233dc72`
+- **Generated:** 2026-12-13 02:02 UTC
+- **Source Commit:** `main@f2bdb559`
 - **Packaging:** Unpacked direct-access deliverables (zero `.zip` bundles)
 - **Tracked Files:** 51 (verified via `SHA256SUMS`)
 - **Public Pages URL:** https://demcho.github.io/The_Forge_Public/
@@ -18,9 +18,9 @@
 | [`books/book1/artwork/Physics-The_Cliff_of_Latency.jpg`](books/book1/artwork/Physics-The_Cliff_of_Latency.jpg) | 98.6 KB | `e3220512cdde` |
 | [`books/book1/artwork/The_Forge-Tempering_the_Code.jpg`](books/book1/artwork/The_Forge-Tempering_the_Code.jpg) | 129.5 KB | `e39f09f4ff29` |
 | [`books/book1/artwork/The_Proof-Order_from_Chaos.jpg`](books/book1/artwork/The_Proof-Order_from_Chaos.jpg) | 155.3 KB | `a500739f2bb3` |
-| [`books/book2/dispatches/B02_D01_The_Robopsychologist.epub`](books/book2/dispatches/B02_D01_The_Robopsychologist.epub) | 674.6 KB | `61825777e7a0` |
+| [`books/book2/dispatches/B02_D01_The_Robopsychologist.epub`](books/book2/dispatches/B02_D01_The_Robopsychologist.epub) | 674.6 KB | `216e52dc1da9` |
 | [`books/book2/dispatches/B02_D01_The_Robopsychologist.md`](books/book2/dispatches/B02_D01_The_Robopsychologist.md) | 39.9 KB | `b37c4ff0ef12` |
-| [`books/book2/dispatches/B02_D01_The_Robopsychologist.pdf`](books/book2/dispatches/B02_D01_The_Robopsychologist.pdf) | 270.4 KB | `6f2c61d80c3c` |
+| [`books/book2/dispatches/B02_D01_The_Robopsychologist.pdf`](books/book2/dispatches/B02_D01_The_Robopsychologist.pdf) | 270.5 KB | `2d73f554c2e7` |
 | [`infographics/FLUID_Infographics_Atlas.html`](infographics/FLUID_Infographics_Atlas.html) | 87.2 KB | `d7e44819102f` |
 | [`infographics/FLUID_Infographics_Atlas.pdf`](infographics/FLUID_Infographics_Atlas.pdf) | 402.2 KB | `fa04098c8c1a` |
 | [`infographics/INF-00_Modular_Attention_Master_Overview.html`](infographics/INF-00_Modular_Attention_Master_Overview.html) | 10.9 KB | `869a65cb18b4` |
