@@ -79,7 +79,7 @@ overflow-x: auto;
 <h1 id="fluid-in-a-nutshell">FLUID in a Nutshell</h1>
 <p><strong>From defensive fragmentation to generative modular
 cohesion.</strong></p>
-<p><strong>Last_Synced:</strong> 2026-12-12</p>
+<p><strong>Last_Synced:</strong> 2026-12-13</p>
 <p><em>A self-contained, pragmatic primer and working model — for an
 engineer or a knowledge worker, human or model. The key guidelines are
 stated up front as</em> <strong>axioms</strong>, <em>then applied with
@@ -124,7 +124,18 @@ papers, and <code>FLUID-concept.md</code>);
 <code>scripts/nutshell/project_nutshell_appendix.py</code> compiles this
 single owner into standalone <code>md</code>, <code>html</code>,
 <code>epub</code>, <code>pdf</code>, and <code>SKILL.md</code>
-deliverables.</p>
+deliverables. <strong>The document map — each companion does one
+job.</strong> <em>First impression</em> is the
+<strong>Manifesto</strong>, <strong>Book 1</strong>, and the
+<strong>Back Cover</strong> (the Second Software Crisis story). <em>This
+Nutshell</em> is the <strong>complete working practice</strong> —
+essence plus actionable instruments, with no full argument. <em>Full
+proofs</em> live in the <strong>Papers</strong> (<code>[F-CALIB]</code>
+P04 · <code>[F-MOD-ATTN]</code> P07a · DKR P05 · AB-1 bridge) and the
+<strong>Books</strong>; <em>canon definitions</em> in
+<code>FLUID-concept.md</code>, <code>Modular_Concept-concept.md</code>,
+<code>FLUID-glossary.md</code>. Every section’s “Deeper reading” pointer
+is the door into those.</p>
 </blockquote>
 <hr />
 <h2 id="the-fundamentals-from-solid-stone-to-fluid-iron">0. The
@@ -458,6 +469,17 @@ the Cognitive Black Hole. - <strong>Blind cohesion</strong> (the God
 Class / <strong>Modility</strong>) → fails the 15-Minute
 Understandability Test; split only when licensed by the Two Gates
 (§5).</p>
+<p><strong>Where this comes from (a lineage, not a doctrine).</strong>
+The DKR descends from Douglas Engelbart’s <em>Augmenting Human
+Intellect</em> (1962) and his <strong>Open Hyperdocument System</strong>
+— fine-grained addressability and view control over shared knowledge —
+from <strong>Spivak &amp; Kent’s Ologs</strong> (knowledge as a typed
+category), and from <strong>Beck &amp; Cunningham’s CRC cards</strong>
+as the working unit. The one deliberate break with the Semantic Web: the
+<strong>OWL/RDF tax</strong> — forcing humans to write machine-code to
+state relationships — is rejected; Markdown + Git delivers the same
+typed graph at human-readable density. <em>(Full lineage &amp; the
+OWL-tax argument: the DKR paper §2.)</em></p>
 <blockquote>
 <p><strong>Deeper reading:</strong> the FLUID Manifesto, <em>The Anatomy
 of a FLUID Module</em> (the <code>fluid</code> pseudocode);
@@ -671,39 +693,49 @@ outer perimeter of reliable reasoning). Operational bands:
 <strong><code>CC ≤ 25</code></strong> (<code>E + C ≤ 5</code>, reliable
 zone) · <strong><code>CC ≤ 49</code></strong> (<code>E + C ≤ 7</code>,
 counter-prior dense) · <strong><code>CC ≤ 81</code></strong>
-(<code>E + C ≤ 9</code>, human perimeter). Benchmarks across the
-13-model Run 8 cohort confirm the same law for AI Shells. In joint
-human-AI work, <strong>the human is the lower bound</strong>:
+(<code>E + C ≤ 9</code>, human perimeter). The same law is
+<em>measured</em>, not assumed. In a reproducible 13-model calibration
+(Run 8 — 24 MDS-verified brackets, deterministic scoring at
+<code>temp=0</code> with zero external tools), unaided attention
+collapses at <strong><code>CC = 16–25</code></strong> on coupled
+constraints (Cowan’s band) and <strong><code>CC = 49–81</code></strong>
+on sequential state (Miller’s band) — the human bounds, mirrored in
+silicon. A reasoning trace lifts the ceiling from
+<strong><code>CC = 49</code> to <code>841</code> — and it still
+breaks.</strong> Fragmentation is what it costs: at identical
+<code>CC</code>, fragmented SOLID-style code burns
+<strong><code>4.0–9.0×</code></strong> the reasoning tokens and runs
+<code>2.5–4.8×</code> slower than a cohesive module. New rules cost more
+still: counter-prior rules tax reasoning effort
+<strong><code>2.0–4.6×</code></strong>. (Cohort: 13-model Run 8,
+extended to fifteen model instances across twelve evaluation tiers —
+reproducible probes, not the Forge’s own n=1 self-measurements graded in
+§11.) In joint human-AI work, <strong>the human is the lower
+bound</strong>:
 <strong><code>CC_target ≤ min(81, CC_calibrated(LLM))</code></strong> —
 the model’s higher ceiling never raises the human’s 81. When a document
 or project forces a reader to juggle 15 interacting pieces at once, both
 humans and AI suffer <strong>context collapse</strong> — forgetting
 constraints, contradicting earlier rules, or hallucinating.</p>
 <p><strong>Why <code>CC_calibrated(LLM)</code> is orthogonal to public
-intelligence indexes (<code>K · P · R</code> Triad &amp; Ghost-to-Shell
-Mapping).</strong> Public leaderboards (<code>AAII</code>) mostly
-measure <strong>Declarative Knowledge (<code>K</code>,
-facts/trivia)</strong> and <strong>Domain Pattern Templates
-(<code>P</code>, pre-trained expert idioms at
-<code>Δ_prior = 1.0</code>)</strong> — both of which a deterministic
-repository (RAG/RAC + canonical templates) supplies externally. What
-retrieval cannot supply is <strong>Structural Reasoning
-(<code>R</code>)</strong>: holding coupled <code>E + C</code> elements
-under counter-prior domain rules (<code>Δ_prior ∈ [2.0, 4.6]</code>)
-without state superposition. In FLUID’s ontology, reasoning structure
-lives in the <strong>Ghost (the Language Construct)</strong> and routes
-the <strong>Shell’s (the LLM’s)</strong> hardware within its
-<code>CC_calibrated</code> ceiling: a <strong>Concise Domain
-Name</strong> routes MoE experts into coherent domain sub-circuits;
-<strong>(F) Fluid Cohesion &amp; (I)/(D) Lenses</strong> bound active
-<code>K/V</code> attention keys within <code>CC ≤ 81</code>; and
-<strong>named <code>step</code> blocks + emitted <code>Trace</code>
-(<code>C@t_k</code>)</strong> reify intermediate state into tokens,
-resetting the model’s fixed layer-depth budget every step.</p>
+intelligence indexes (<code>K · P · R</code>).</strong> Public
+leaderboards measure mostly Declarative Knowledge (<code>K</code> —
+trivia) and Pattern Templates (<code>P</code> — pre-trained idioms); a
+deterministic repository supplies both externally. What retrieval cannot
+supply is <strong>Structural Reasoning (<code>R</code>)</strong> —
+holding coupled <code>E + C</code> elements under counter-prior rules
+without state superposition — which is exactly what <code>CC</code>
+measures and why a model’s raw score never substitutes for
+<code>CC_calibrated(LLM)</code>. <em>(The Ghost-to-Shell mechanism — how
+named modules bound attention keys and reset the layer-depth budget — is
+deeper ontology: <code>FLUID-concept.md §2.4.1</code>,
+<code>Modular_Attention-paper §3.3</code>.)</em></p>
 <blockquote>
 <p><strong>Deeper reading:</strong>
-<code>FLUID-concept.md §1.5, §2.4.1</code>; the FLUID Manifesto, <em>The
-Two Crises</em>; <code>Appendix A §4.4</code>;
+<code>FLUID-concept.md §1.5, §2.4.1</code>;
+<code>Empirical_Evaluation_of_CC-paper</code> (<code>[F-CALIB]</code>,
+P04); the FLUID Manifesto, <em>The Two Crises</em>;
+<code>Appendix A §4.4</code>;
 <code>Vol_2 — Physics Dialogues</code>.</p>
 </blockquote>
 <h3 id="verification-latency-lᵥ-knowledge-density">4.3 Verification
@@ -981,6 +1013,10 @@ Lenses inside one <code>-concept.md</code></strong>:
 </tr>
 </tbody>
 </table>
+<p>Where the system of record is a proprietary system (ERP, CRM), FLUID
+governs the knowledge layer; the system of record is met at an explicit
+<strong>Contract Lens</strong> boundary — an adapter concern, not a
+FLUID violation.</p>
 <h3 id="modular-attention-all-reasoning-activities-the-knowledge-pyramid-apex-0d-focus">6.2
 Modular Attention — all reasoning activities &amp; the knowledge-pyramid
 apex (<code>0D</code> Focus)</h3>
@@ -1005,6 +1041,28 @@ Attention</strong> (<code>WIP_focus = 1</code>, <code>CC ≤ 81</code>).
 Authority over the apex belongs solely to the accountable human
 <strong>Architect</strong>; bounded focus governs every tier and the
 <code>0D</code> ratification instant alike.</li>
+<li><strong>The reader-side criterion (Author-ratified
+2026-12-13).</strong> Good code allows you to easily read and reason
+about it, exercising modular attention — the ability to focus on a part
+and understand it. A module’s total complexity is a measurement, not a
+verdict; the question that decides quality is whether attention can
+actually enter and be exercised. The reader begins from the whole — an
+awareness surface where every part announces its name, its intent, and
+its contract — then settles into an intentional role and exercises
+attention along the Trace of Intent, part by part, the way one reads a
+book. But a module is a graph, not a line, and for a human reader or an
+AI host alike the graph is navigable by contract: when a method’s name,
+request, and response parameters carry enough signal to infer what it
+does, the reader may skip it and land on the next part of focus; when
+the signal is thin, the reader descends, and the contract opens.
+Execution leaves traces — logs, events, and state that record every
+mutation — so exercised attention can follow what changed without
+re-reading what did not, and the system remains comprehensible across
+time as well as across space. That is the criterion, and it is also the
+promise: complexity may be high, but attention is never trapped — every
+part can be entered, every part can be safely skipped, and every
+mutation can be followed, because the code was written for the reader,
+not only for the machine.</li>
 </ul>
 <h3 id="memory-recall-the-linguistic-beings-discipline">6.3 Memory
 Recall — the linguistic being’s discipline</h3>
@@ -1045,15 +1103,31 @@ by reviewing what needs to be focused; the DKR is the memory bedrock
 to distinguish <strong>re-read</strong> vs. <strong>recalled</strong>
 vs. <strong>inferred</strong>. Silent guessing presented as fact is
 forbidden.</li>
-<li><strong>Generative seeds &amp; the Speech-Act Loop:</strong> treat
-concise human prompts as <strong>seeds</strong>
-(<code>Seed → Elaboration → Realignment</code>): let the AI draft
-structured options and tradeoffs, realign cheaply through numbered
-<code>{T.S.A}</code> choices, and validate major edits via an
-independent <strong>Cross-Review Gate</strong> (second model or separate
-pass; distinguish real defects from <strong>legitimate
-variation</strong>; effort balanced across
-<code>Cost × Passes × Redundancy</code>).</li>
+<li><strong>Who — Composed Intelligence:</strong> Human + LLM + code,
+one loop. We say <strong>“We forged this,”</strong> not “the AI built
+this” (Shared Agency — <code>Persona-concept.md §9</code>). The human
+contributes intent, excavation, curation; the LLM contributes lexical
+precision, combinatorial breadth, and <strong>structural
+pushback</strong>; the DKR supplies the shared register. Neither alone
+is sufficient — the union is the unit of agency.</li>
+<li><strong>The loop —
+<code>Seed → Elaboration → Realignment</code>:</strong> treat concise
+human prompts as <strong>seeds</strong>; let the AI draft structured
+options and tradeoffs; each elaboration resolves into <strong>Aligned
+Solidification</strong> (keep) / <strong>Emergent Discovery</strong>
+(promote) / <strong>Dogma Drift</strong> (realign to first principles) —
+the rest is noise; realign cheaply through numbered <code>{T.S.A}</code>
+choices.</li>
+<li><strong>The review gate — where LLMs earn their keep:</strong> major
+edit passes are reviewed by a <strong>second, higher-capability
+shell</strong> (<em>Cross-Shell Review Gate</em>: review-only, never
+edits; a per-criterion verdict gates the next pass; effort balanced by
+<code>Cost × Passes × Redundancy</code>). The review must distinguish
+<strong>real defects from legitimate variation</strong> — a documented,
+recorded outcome, not a change request. <em>Measured ROI: one review
+pass + one remediation pass closed 4/4 findings, including one HIGH the
+author’s own pass had missed</em>
+(<code>202612061338-Pass1_Review-report.md</code>).</li>
 <li><strong>Track commitments explicitly:</strong> each carries an
 <strong>Intent + Continuation surface</strong>; collapse when parking,
 rehydrate from the deterministic ledger when resuming
@@ -1066,12 +1140,27 @@ still in Preparation or Negotiation, and keep the decision act itself as
 focused (<code>0D</code>) as the work beneath it. Authority at the apex
 belongs solely to the accountable human leader
 (<strong>Architect</strong> / Product Leader).</li>
+<li><strong>Org scale — the 4-stage workflow:</strong> <strong>Bounded
+Proposal</strong> (author + LLM draft on a branch) → <strong>Assisted
+Audit</strong> (models + validators check links, duplicates,
+contradictions) → <strong>Human Ratification</strong> (PR; the exact
+diff approved by the accountable leader) → <strong>Automatic
+Publication</strong> (read-only projections to Confluence/SharePoint).
+Guardrail: <strong>Zero Un-Ratified AI Writes</strong> — no LLM merges
+into standing truth; ratification always stays human (External-Gate
+Law). This is what makes the gate scale: the work beneath the decision
+is pre-verified, so human ratification stays a fast <code>0D</code> act.
+<em>(The 4-stage workflow is proposed in the Document Management
+Strategy research and mirrored by The Forge’s own delivery
+flow.)</em></li>
 </ul>
 <blockquote>
 <p><strong>Deeper reading:</strong>
 <code>Modular_Concept-concept.md §8.5</code> (Memory Recall Protocol
 &amp; Conversation for Action); <code>Modular_Attention-paper</code>;
-<code>Persona-concept.md</code> (Composed Intelligence).</p>
+<code>Persona-concept.md</code> (Composed Intelligence);
+<code>OpenCode_Subagents-concept.md §5</code> (Cross-Shell Review Gate);
+<code>Human_IA_Interaction-guideline.md</code> (Shared Agency).</p>
 </blockquote>
 <hr />
 <h2 id="module-kinds-roles-ownership">7. Module kinds, roles &amp;
@@ -1399,9 +1488,23 @@ over mocks that verify hollow shells. A Cohesive Module keeps exclusive
 authority over the <em>writes</em> and exposes unlimited read
 projections; tests assert the real state delta and the emitted event
 traces, not a simulated double.</p>
+<p>Where real iron is impractical, the <strong>Collaborator Fidelity
+Hierarchy</strong> prices the substitute: (1) integral execution with
+<strong>real components</strong> (live DB, real services); (2)
+<strong>deterministic, contract-locked fakes at cold boundaries</strong>
+(<code>D = 22</code>) — contract-locked, not scriptable substitutes; (3)
+<strong>mocks &amp; stubs, strictly last resort</strong>, with the
+resulting proof boundary reported honestly. A cognitive PASS at
+<code>VG-6</code> never substitutes for mechanical proof at
+<code>VG-7</code> (Non-Substitution Law). <em>(Modular_Attention-paper
+§10; <code>Modular_Concept-concept.md §7.1</code>,
+<code>INV-MCC-018</code>.)</em></p>
 <blockquote>
-<p><strong>Deeper reading:</strong> <code>Modular_Attention-paper</code>
-(Iron Proof / the Modular Test — real collaborators, no mocks);
+<p><strong>Deeper reading:</strong>
+<code>Modular_Attention-paper §10</code> (Iron Proof / the Modular Test
+— real collaborators, no mocks);
+<code>Modular_Concept-concept.md §7.1</code> (Collaborator Fidelity
+Hierarchy, <code>INV-MCC-018</code>);
 <code>FLUID_Pseudocode-protocol.md</code>.</p>
 </blockquote>
 <hr />

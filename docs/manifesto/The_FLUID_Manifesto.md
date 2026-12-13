@@ -126,6 +126,8 @@ module SalesOrder binds RetailCommerce {
 
 > *Read it aloud: a `SalesOrder` guards its admission contract, asks stock to reserve and treasury to authorize through focused Lenses, announces the order, and verifies its postcondition before yielding. The dialogue is the architecture; the plumbing is gone. (Full module: **Appendix H**; specification: **Appendix K**.)*
 
+**The Reader-Side Criterion:** *"Good code allows you to easily read and reason about it, exercising modular attention — the ability to focus on a part and understand it."* Total complexity is a measurement, not a verdict; what decides quality is whether attention can enter the module and be exercised. A reader begins from the whole, settles into an intentional role, and walks the Trace of Intent by contract — safely skipping any node whose name and interface carry enough signal to infer what it does, descending only where the signal is thin, and following emitted traces across time without re-reading what did not change.
+
 ---
 
 ### Modular Distance Cost (the short version) {#modular-distance-cost}
