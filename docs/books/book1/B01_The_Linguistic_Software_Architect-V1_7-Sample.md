@@ -32,7 +32,7 @@ Contact: demch.kwmyf@gmail.com
 ISBN: 9798241507204
 Copyright Registration ID: f74be620691fb2ac8cdde01e38feb4565322891a2ec40e669e0b7ab540c75708
 First published: 2025
-Last Revised: 2026-11-15
+Last Revised: 2026-12-12
 
 **Content Copyright:**
 No part of this publication may be reproduced, distributed, or transmitted in any form or by any means, including
@@ -690,7 +690,7 @@ The Forging (How to Apply):
 
 **Sati:** "And for good reason in legacy systems, Diego. When code is fragmented across 15 layers with hidden global state, touching an existing method causes unpredictable regressions across the entire application. The 'Closed' rule was a defensive armor against fragility."
 
-**Diego:** "Yes, but look at the cure: to avoid editing one method, developers create 'Zombie' subclasses, decorator chains, and visitor patterns that inflate the codebase by 500%. They trade localized editing for global architectural rot! And the tragedy is that Bertrand Meyer never forbade rewriting code you own. In *Object-Oriented Software Construction* (1988, p. 60), right at the end of the OCP chapter, he explicitly gave permission: *'If you have control over the original software and can rewrite it... you should do so.'* Martin's 1996 restatement stripped that permission, freezing code in amber."
+**Diego:** "Yes, but look at the cure: to avoid editing one method, developers create 'Zombie' subclasses, decorator chains, and visitor patterns that inflate the codebase by 500%. They trade localized editing for global architectural rot! And the tragedy is that Bertrand Meyer never forbade rewriting code you own. In *Object-Oriented Software Construction* (1988, p. 60), right at the end of the OCP chapter, he explicitly gave permission: *'A word of caution: nothing in this discussion suggests disorganized hacking. In particular: If you have control over the original software and can rewrite it so that it will address the needs of several kinds of client at no extra complication, you should do so.'* Martin's 1996 restatement stripped that permission, freezing code in amber."
 
 **Sati:** "Because they confuse the *internal local scope* with the *external contract*. When a module has true Modular Cohesion ($D=0.5$), its internals are private and encapsulated. You can melt, refactor, and rewrite the internal iron freely—provided the **Contract** remains unbroken. And when external needs expand, the Contract adapts through managed versioning and intentional lenses, not silent breaks. Open/Closed was never about freezing files in amber; it was about honoring the promise while freeing the iron to evolve."
 
@@ -766,7 +766,7 @@ The Forging (How to Apply):
 
 **Sati:** "They segregated by *mechanical syntax* rather than *human intention*. When an interface has only one generic method like `execute()`, the compiler is satisfied, but the semantic meaning is destroyed. The developer has no idea *who* is acting or *why*."
 
-**Diego:** "Trygve Reenskaug discovered the true solution with **DCI (Data, Context, Interaction)**. An entity has a stable cellular identity (Data + Core Invariants), but in different business scenes, it plays different **Roles**. In an admission scene, a person plays the *Student* role; in a payment scene, they play the *Payer* role."
+**Diego:** "Trygve Reenskaug discovered the true solution — the role lineage he began with MVC (1979) and OOram (1996), crystallized with James Coplien into **DCI (Data, Context, Interaction)** (2009). An entity has a stable cellular identity (Data + Core Invariants), but in different business scenes, it plays different **Roles**. In an admission scene, a person plays the *Student* role; in a payment scene, they play the *Payer* role."
 
 **Sati:** "So in FLUID, we reforge ISP into **(I) Intentional Roles**. We do not shred the class into fragments; we define focused **Lenses** that project only the specific capabilities required for a given interaction context."
 
@@ -1284,7 +1284,7 @@ We hope this excerpt—containing the **Foreword**, the complete **Volume 1: The
 
 The full edition of **The Linguistic Software Architect: From SOLID to FLUID** (V1.7) continues immediately with **Dialogue 2.2: The Thermometer ($CC \le 81$)** and unfolds across:
 
-- **Volumes 2 through 9:** The full Physics of Complexity ($CC, WCC, LCC, SFI$), Clinical Legacy Audits, Intelligence Augmentation (`SMS` & *Dax Shell Migration*), Systemic Cohesion, Strategy Objects, the 9-Turn `CDLC` Modeling Protocol, Three-Stage Quality, and Epilogue validation.
+- **Volumes 2 through 9:** The full Physics of Complexity ($CC, WCC, LCC, SFI$), Clinical Legacy Audits, Intelligence Augmentation (`SMS` & *Dax Shell Migration*), Systemic Cohesion, Strategy Objects, the 9-Turn `FLUID SDLC` Modeling Protocol, Three-Stage Quality, and Epilogue validation.
 - **14 Appendices (`A–O`):** Including the Physics Proofs, the Matrix of Paradigms, Empirical Case Studies, the 30-Year Archaeology, FLUID Pseudocode (`EBNF`), Polyglot Language Projections (Java, Python, TypeScript, Kotlin, Rust, C++), and Anticipated Objections.
 - **The Complete Lexicon, Dialogue Index, and Compendium of Takeaways.**
 

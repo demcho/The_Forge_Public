@@ -1,7 +1,7 @@
 # FLUID Deliverables Manifest (Public Progressive Mirror — The_Forge_Public/docs/)
 
-- **Generated:** 2026-12-12 23:25 UTC
-- **Source Commit:** `main@520da18a`
+- **Generated:** 2026-12-13 01:42 UTC
+- **Source Commit:** `main@a233dc72`
 - **Packaging:** Unpacked direct-access deliverables (zero `.zip` bundles)
 - **Tracked Files:** 51 (verified via `SHA256SUMS`)
 - **Public Pages URL:** https://demcho.github.io/The_Forge_Public/
@@ -10,9 +10,9 @@
 
 | Path | Size | SHA-256 (prefix) |
 | :--- | ---: | :--- |
-| [`books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.epub`](books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.epub) | 1.32 MB | `77c22a5091f7` |
-| [`books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.md`](books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.md) | 93.1 KB | `1808fc040593` |
-| [`books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.pdf`](books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.pdf) | 1.54 MB | `6d7ab169accc` |
+| [`books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.epub`](books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.epub) | 1.32 MB | `3fbb2ddc8e24` |
+| [`books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.md`](books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.md) | 93.3 KB | `fae957e41f93` |
+| [`books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.pdf`](books/book1/B01_The_Linguistic_Software_Architect-V1_7-Sample.pdf) | 1.54 MB | `f8599f9852c6` |
 | [`books/book1/artwork/Back_Cover_Generated.jpg`](books/book1/artwork/Back_Cover_Generated.jpg) | 431.3 KB | `6517c79b6e3c` |
 | [`books/book1/artwork/Book_Cover_Generated.jpg`](books/book1/artwork/Book_Cover_Generated.jpg) | 492.6 KB | `8ed44b6a551d` |
 | [`books/book1/artwork/Physics-The_Cliff_of_Latency.jpg`](books/book1/artwork/Physics-The_Cliff_of_Latency.jpg) | 98.6 KB | `e3220512cdde` |
