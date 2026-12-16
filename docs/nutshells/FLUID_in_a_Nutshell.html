@@ -73,13 +73,33 @@ border-radius: 4px;
 padding: 10px 12px;
 overflow-x: auto;
 }
+nav#TOC {
+background: #fafafa;
+border: 1px solid #ddd;
+border-radius: 4px;
+padding: 0.75em 1.25em;
+margin: 1.5em 0;
+font-size: 9.5pt;
+line-height: 1.4;
+}
+nav#TOC ul { margin: 0.25em 0; padding-left: 1.4em; list-style: none; }
+nav#TOC li { margin: 0.12em 0; }
+nav#TOC a { color: #1a1a1a; text-decoration: none; }
+nav#TOC::before {
+content: "Table of Contents";
+display: block;
+font-weight: 700;
+font-size: 11pt;
+margin-bottom: 0.5em;
+}
+@media print { nav#TOC { page-break-after: always; } }
 </style>
 </head>
 <body>
 <h1 id="fluid-in-a-nutshell">FLUID in a Nutshell</h1>
 <p><strong>From defensive fragmentation to generative modular
 cohesion.</strong></p>
-<p><strong>Last_Synced:</strong> 2026-12-13</p>
+<p><strong>Last_Synced:</strong> 2026-12-15</p>
 <p><em>A self-contained, pragmatic primer and working model — for an
 engineer or a knowledge worker, human or model. The key guidelines are
 stated up front as</em> <strong>axioms</strong>, <em>then applied with
@@ -114,28 +134,38 @@ distinctions and operational rules are defined in-place so the document
 works when external references are unreachable. Code depth lives in
 §8–§9 (engineering lens); the zero-code organizational math lives in
 §4–§7 (knowledge lens). <strong>Portability &amp; Non-goals:</strong>
-copy <code>FLUID-nutshell-concept.md</code> into any environment — a
-repo, a colleague’s checkout, a team workspace, or an agent workspace —
-and it stands alone without the Forge loader, DKR hydration, or book
-assembler. When the FLUID canon is reachable, the <em>“Deeper
-reading”</em> pointers route to the full proofs
-(<code>01-FLUID_Manifesto.md</code>, <code>Appendix A</code>, the
-papers, and <code>FLUID-concept.md</code>);
-<code>scripts/nutshell/project_nutshell_appendix.py</code> compiles this
-single owner into standalone <code>md</code>, <code>html</code>,
-<code>epub</code>, <code>pdf</code>, and <code>SKILL.md</code>
-deliverables. <strong>The document map — each companion does one
-job.</strong> <em>First impression</em> is the
-<strong>Manifesto</strong>, <strong>Book 1</strong>, and the
-<strong>Back Cover</strong> (the Second Software Crisis story). <em>This
-Nutshell</em> is the <strong>complete working practice</strong> —
-essence plus actionable instruments, with no full argument. <em>Full
-proofs</em> live in the <strong>Papers</strong> (<code>[F-CALIB]</code>
-P04 · <code>[F-MOD-ATTN]</code> P07a · DKR P05 · AB-1 bridge) and the
-<strong>Books</strong>; <em>canon definitions</em> in
-<code>FLUID-concept.md</code>, <code>Modular_Concept-concept.md</code>,
-<code>FLUID-glossary.md</code>. Every section’s “Deeper reading” pointer
-is the door into those.</p>
+FLUID promotes <strong><code>Modular_Concept</code>s</strong> (not the
+<code>SKILL.md</code> format); <code>SKILL.md</code> is strictly a
+compiled, disposable host-adapter projection
+(<code>Document-concept.md §1</code> <code>INV-DOC-010</code>) so
+external environments that do not boot The Forge can still leverage
+FLUID. <code>scripts/nutshell/project_nutshell_appendix.py</code>
+compiles this owner and its transcluded core definitions
+(<code>concepts/FLUID/FLUID-primer.md</code>) into <strong>two
+specialized standalone projections</strong> with zero Forge-loader
+coupling: <strong>(1) the Human Working Model</strong>
+(<code>build/FLUID_in_a_Nutshell.{md,html,epub,pdf}</code>) and
+<strong>(2) the external LLM host-adapter bundle</strong>
+(<code>build/skills/fluid/SKILL.md</code> + <code>references/</code>,
+compiled from <code>FLUID-primer.md</code> + Nutshell + referenced
+coding modules). Drop the adapter into any external non-Forge repo
+(<code>&lt;external-repo&gt;/.opencode/skills/fluid/</code>,
+<code>~/.claude/skills/fluid/</code>, or
+<code>~/.agents/skills/fluid/</code>) and it stands alone. When the
+FLUID canon is reachable, the <em>“Deeper reading”</em> pointers route
+to the full proofs (<code>01-FLUID_Manifesto.md</code>,
+<code>Appendix A</code>, the papers, and <code>FLUID-concept.md</code>).
+<strong>The document map — each companion does one job.</strong>
+<em>First impression</em> is the <strong>Manifesto</strong>,
+<strong>Book 1</strong>, and the <strong>Back Cover</strong> (the Second
+Software Crisis story). <em>This Nutshell</em> is the <strong>complete
+working practice</strong> — essence plus actionable instruments, with no
+full argument. <em>Full proofs</em> live in the <strong>Papers</strong>
+(<code>[F-CALIB]</code> P04 · <code>[F-MOD-ATTN]</code> P07a · DKR P05 ·
+AB-1 bridge) and the <strong>Books</strong>; <em>canon definitions</em>
+in <code>FLUID-concept.md</code>,
+<code>Modular_Concept-concept.md</code>, <code>FLUID-glossary.md</code>.
+Every section’s “Deeper reading” pointer is the door into those.</p>
 </blockquote>
 <hr />
 <h2 id="the-fundamentals-from-solid-stone-to-fluid-iron">0. The
@@ -466,9 +496,10 @@ the twin failure modes: - <strong>Blind splitting</strong> (reflexive
 micro-classes, <code>*Service</code>, <code>*Manager</code>,
 <code>*Util</code>, <code>*Helper</code>) → Fragmentation, Babel, and
 the Cognitive Black Hole. - <strong>Blind cohesion</strong> (the God
-Class / <strong>Modility</strong>) → fails the 15-Minute
-Understandability Test; split only when licensed by the Two Gates
-(§5).</p>
+Class / <strong>Modility</strong>) → breaches <code>CC_focus ≤ 81</code>
+/ <code>CC_map ≤ 81</code> or fails the <strong>Focal Reasonability
+Check</strong> (un-skippable without opening internals); split only when
+licensed by the Two Gates (§5).</p>
 <p><strong>Where this comes from (a lineage, not a doctrine).</strong>
 The DKR descends from Douglas Engelbart’s <em>Augmenting Human
 Intellect</em> (1962) and his <strong>Open Hyperdocument System</strong>
@@ -741,11 +772,15 @@ P04); the FLUID Manifesto, <em>The Two Crises</em>;
 <h3 id="verification-latency-lᵥ-knowledge-density">4.3 Verification
 Latency (<code>Lᵥ</code>) &amp; Knowledge Density</h3>
 <ul>
-<li><strong>Verification Latency (<code>Lᵥ</code>)</strong> is the total
-time and cognitive friction to prove a change preserves every contract
-and invariant — for a reviewer, manager, or partner: is the proposed
-change complete, accurate, and free of broken agreements? It is the
-metric that matters. We benchmark the speed of proof.</li>
+<li><strong>Verification Latency (<code>Lᵥ</code>)</strong> is the
+<strong>comparative</strong> time and cognitive friction to prove a
+change preserves every contract and invariant — for a reviewer, manager,
+or partner: is the proposed change complete, accurate, and free of
+broken agreements? Because understanding time depends on each concept
+and reader, <strong><code>Lᵥ</code> has no universal fixed-minute
+target</strong> — we compare candidate designs of the same scenario
+(<code>lower Lᵥ wins</code>), driven down by structural
+<code>CC ≤ 81</code> and Two-Axis Collapse.</li>
 <li><strong>Knowledge Density</strong> is the ratio of <em>clear,
 actionable, verifiable meaning</em> to <em>total weight</em>. A 3-page
 specification where every sentence states a real rule has
@@ -773,13 +808,16 @@ raise <code>D</code>. <strong>The first choice is always: Keep It
 Together (<code>D = 0.5</code>).</strong></p>
 <ol type="1">
 <li><strong>Cohesion / Focus Gate</strong> — has the mass exceeded focal
-limits? Can it no longer be held as one coherent unit? Operationally:
-has local <code>CC</code> breached the ceiling
-(<code>E + C &gt; 9</code>), or does the unit fail the 15-Minute
-Understandability Test? <em>Breach ⟹ extract a well-named companion in
-the same folder (<code>D = 1.5</code>) and leave a 1–2 line summary link
-in the parent; do not let a Concept fatten past one bounded
-scene.</em></li>
+limits? Can it no longer be reasoned about as one coherent unit?
+Operationally: has <strong><code>Focal CC</code>
+(<code>CC_focus</code>)</strong> or <strong><code>Map CC</code>
+(<code>CC_map</code>)</strong> breached <code>81</code>
+(<code>E + C &gt; 9</code> combined modular concepts + connections —
+bounding focused attention, never module size), or does the unit fail
+the <strong>Focal Reasonability Check</strong> below? <em>Breach ⟹
+extract a well-named companion in the same folder (<code>D = 1.5</code>)
+and leave a 1–2 line summary link in the parent; do not let a Concept
+fatten past one bounded scene.</em></li>
 <li><strong>Lifecycle / Reuse Gate</strong> — does a part demand
 <strong>independent evolution, a different mutation cadence or
 ownership, or scale</strong> (independent deployment, its own lifecycle,
@@ -802,31 +840,51 @@ holds for documents: splitting cohesive material never removes
 complexity — it only converts reading clarity into cross-document
 jumping. An extraction no gate justifies is not cleanliness; it is
 <em>Accidental Complexity</em>.</p>
-<p><strong>The counter-weight &amp; submodule abstraction
-(<code>E = 1</code>).</strong> “Default to embedding” is not a license
-for a God Class (Modility). The clinical separator is the
-<strong>15-Minute Understandability Test</strong>: <em>can a competent
-reader — human or AI, who knows the domain but not this specific
-document — read the unit and explain its purpose, rules, and boundaries
-in fifteen minutes at its own abstraction level?</em> - <strong>Why 15
-minutes works at any scale (Local Complexity as the Enabler of Focused
-Attention):</strong> Neither a human mind nor an AI model holds every
-raw detail of an entire enterprise application in focal attention at
-once. Bounded <strong>local complexity</strong> (<code>E + C ≤ 9</code>,
-<code>CC ≤ 81</code>) is the enabler of <strong>focused attention
-(<code>Modular Attention</code>)</strong> at the active zoom level
-because under the <strong>Fractal Accounting Law</strong>, every trusted
-submodule, companion document, or collaborator collapses behind its
-<strong>Concise Name and Contract Lens into a single active element
-(<code>E = 1</code>)</strong> — represented by its name and a 1–2 line
-Contract summary (what it promises, not how it works internally). You
-<strong>never</strong> need to open a submodule’s internals to
-understand the unit in front of you, or to understand the whole system
-map in 15 minutes at the top zoom. Yes → Cohesive, keep it whole. No →
-the Cohesion Gate is open. <em>(Consequence Protocol:
-<code>CC ≤ 81</code>, the 15-minute perimeter, and file sizes are
-measured consequences of attention physics, never numeric goals — let
-intent govern effort and measure.)</em></p>
+<p><strong>The counter-weight — Focal Reasonability Check &amp; Two-Axis
+Collapse (no timer).</strong> “Default to embedding” is not a license
+for a God Class (Modility). Reading fast proves nothing — you can skim a
+messy paragraph in one minute and understand nothing. Instead of a
+clock, test <strong>Focal Reasonability</strong>: <em>(1)</em> both
+<strong><code>CC_focus(k) ≤ 81</code></strong> (live step load) and
+<strong><code>CC_map ≤ 81</code></strong> (outline load); <em>(2)</em>
+<strong>Reader-Side Law &amp; <code>E = 1</code> skippability</strong> —
+can attention enter at the needed block, skip unrelated trusted blocks
+safely by Concise Name + Contract Lens, and <em>reason</em> about state
+mutations and invariants under change; and <em>(3)</em> <strong>Five
+Guidelines</strong> applied to the real tradeoff context (writing
+language, target audience, team, cadence — metrics inform judgment,
+never decide). - <strong>Why Two-Axis Collapse works at any scale
+(Pseudocode · Code · Text):</strong> Neither a human mind nor an AI
+holds an entire application at once. When focusing on
+<code>Current</code>, attention collapses along two orthogonal axes:
+<strong>(a) Vertical Collapse (<code>E = 1</code>):</strong> every
+trusted named submodule, step, or section collapses behind its Concise
+Name + Contract Lens; <strong>(b) Horizontal Collapse:</strong> along a
+<code>1D</code> Thread of Intent, prior steps collapse to
+<strong><code>Entry Cut</code></strong> (only the
+<code>Fact</code>s/<code>require</code> guards <code>Current</code>
+reads) and downstream steps to <strong><code>Exit Cut</code></strong>
+(only the promised
+<code>Fact</code>/<code>Event</code>/<code>ensure</code> handoff), while
+across a <code>2D</code> table/map only coupled siblings enter
+<strong><code>Neighbor Cut</code></strong> (unrelated blocks skip at
+<code>C = 0</code>). - <em>Code example (Clean Cut vs. Leaky Cut):</em>
+A 13-line method mutating <code>total</code> and <code>discount</code>
+across nested branches reads in 30 seconds yet hits
+<strong><code>CC_focus = 144 &gt; 81</code></strong> because live flags
+leak through every cut; reifying <code>Fact</code> handoffs or named
+sub-calls collapses <code>Entry/Exit Cut</code> cleanly to
+<strong><code>CC_focus = 49 ≤ 81</code></strong>. - <em>Text
+example:</em> An 80-word policy sentence packing 6 conditional
+exceptions + 5 mandatory Confluence/ERP/acronym hops reads in 25 seconds
+yet sits at <strong><code>CC_focus = 121 &gt; 81</code></strong>; a
+500-line cohesive <code>-concept.md</code> with 5 clearly headed
+sections lets you skip <code>§1–§3</code> and enter directly at
+<code>§4</code> at <strong><code>CC_map = 36 ≤ 49</code></strong>.
+<em>(Consequence Protocol: <code>CC ≤ 81</code>, comparative
+<code>Lᵥ</code>, and file/boot bytes are measured consequences of
+attention physics and genuine need, never numeric goals — let intent
+govern effort and measure.)</em></p>
 <p><strong>When the gate opens for scale, don’t shatter the
 truth.</strong> A Cohesive Module keeps exclusive authority over the
 <em>writes</em> — the one place a Fact is written — and scales by
@@ -911,9 +969,10 @@ wished it were: a <strong>Concept Specification
 <strong>Operations Runbook</strong> — plus code modules, contracts, and
 invariants that govern the current thread</td>
 <td style="text-align: left;"><strong>Standing &amp; Always
-Current</strong> (zero to-do lists or dated ticket chatter; readable in
-<code>≤ 15 min</code>). Heated and updated in place whenever a
-<code>3D</code> Commitment melts into it.</td>
+Current</strong> (zero to-do lists or dated ticket chatter;
+<code>CC_focus ≤ 81</code>, <code>CC_map ≤ 81</code>, skippable
+sections). Heated and updated in place whenever a <code>3D</code>
+Commitment melts into it.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong><code>1D</code> — Active Thread
@@ -942,10 +1001,10 @@ Concept</strong> (replacing stale Confluence pages) and the
 <strong><code>1D</code> Code/Process</strong> in
 <strong><code>Git</code></strong>, updating both together. 4. When
 verified and accepted, the new truth lives permanently in the
-<strong><code>2D</code> Concept</strong> (<code>≤ 15 minutes</code> to
-read), while the <strong><code>0D</code> Git Commit</strong> links the
-exact history of <em>why</em> it changed. Nobody ever has to dig through
-100 closed tickets again!</p>
+<strong><code>2D</code> Concept</strong> (<code>CC ≤ 81</code>,
+section-skippable), while the <strong><code>0D</code> Git
+Commit</strong> links the exact history of <em>why</em> it changed.
+Nobody ever has to dig through 100 closed tickets again!</p>
 </blockquote>
 <h4 id="living-documents-mutable-present-vs.-sealed-records-immutable-history-cohesive-reader-lenses">6.1.1
 Living Documents (<em>Mutable Present</em>) vs. Sealed Records
@@ -979,11 +1038,12 @@ Concept (<code>-concept.md</code>,
 Present</em>)</strong></td>
 <td style="text-align: left;"><strong>DAMA Working Document / FLUID
 <code>Entity</code>:</strong> always reflects <em>how the domain works
-today</em> in <code>≤ 15 min</code>. Updated in-place <em>only</em> when
-an authorized <code>3D</code> Commitment melts into it.
-<strong>GitHub</strong> is the Single Source of Truth (SSOT);
-<strong>Confluence</strong> and <strong>SharePoint</strong> receive
-automated, read-only projections stamped with the commit version.</td>
+today</em> within <code>CC_focus ≤ 81</code> / <code>CC_map ≤ 81</code>.
+Updated in-place <em>only</em> when an authorized <code>3D</code>
+Commitment melts into it. <strong>GitHub</strong> is the Single Source
+of Truth (SSOT); <strong>Confluence</strong> and
+<strong>SharePoint</strong> receive automated, read-only projections
+stamped with the commit version.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>2. <code>3D</code> Closed
@@ -1024,12 +1084,13 @@ apex (<code>0D</code> Focus)</h3>
 <li><strong>All five reasoning activities require Modular
 Attention:</strong> FLUID applies equally to <strong>writing</strong>
 (declare Intent upfront, keep Data/Behavior/Intent together, seal the
-decision trace), <strong>reading</strong> (JIT recall + 15-Minute gate),
-<strong>analyzing</strong> (classify the Language Act, enforce the Phase
-Guard, record ledgers over impressions), <strong>executing</strong> (one
-primary Task per turn, verify before closure), and
-<strong>deciding</strong> (ratification). Practice proof: every session
-turn begins by reviewing what needs to be focused before acting.</li>
+decision trace), <strong>reading</strong> (JIT recall + Focal
+Reasonability Check), <strong>analyzing</strong> (classify the Language
+Act, enforce the Phase Guard, record ledgers over impressions),
+<strong>executing</strong> (one primary Task per turn, verify before
+closure), and <strong>deciding</strong> (ratification). Practice proof:
+every session turn begins by reviewing what needs to be focused before
+acting.</li>
 <li><strong>The knowledge-pyramid apex (<code>0D</code> Focus) ≡ the
 commitment ladder:</strong> the activities ascend <strong>Data →
 Information → Knowledge → Decision/Wisdom</strong>, isomorphic to the
@@ -1358,7 +1419,7 @@ test.</td>
 <tr>
 <td style="text-align: left;"><strong>3. Small Change</strong></td>
 <td style="text-align: left;">Clear, bounded tweak to an existing rule
-(<code>≤ 15 min</code> scope)</td>
+(single focal unit, <code>CC ≤ 81</code>)</td>
 <td style="text-align: left;"><strong>1 Task / Commitment</strong> —
 update the standing <code>-concept.md</code> + verify.</td>
 </tr>
@@ -1368,17 +1429,18 @@ Refactor</strong></td>
 <td style="text-align: left;">Cleaning up a messy document or workflow
 without changing external rules</td>
 <td style="text-align: left;"><strong>1 Commitment</strong> —
-reorganize/simplify so it passes the 15-Minute Test.</td>
+reorganize/simplify so it passes <code>CC_focus ≤ 81</code>,
+<code>CC_map ≤ 81</code>, and the Focal Reasonability Check.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>5. Innovation / New
-Capability</strong></td>
-<td style="text-align: left;">New idea whose value, scope, or design
-needs evaluation</td>
-<td style="text-align: left;"><strong><code>Research</code></strong>
-(isolates exploration noise) → <strong>Proposal</strong> (options +
-tradeoffs) → <strong>Agree</strong> → <strong>Commitment</strong> →
-<strong>Concept</strong>.</td>
+<td style="text-align: left;"><strong>5. Innovation /
+Architecture</strong></td>
+<td style="text-align: left;">New policy, product capability, or domain
+restructuring</td>
+<td style="text-align: left;"><strong>Research → Proposal →
+Commitment</strong> — explore options, verify tradeoffs
+(<code>Need → Tradeoff → Consequence</code>), ratify, build, and
+melt.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>6. Full Project</strong></td>
@@ -1387,8 +1449,9 @@ multiple roles/teams</td>
 <td style="text-align: left;"><strong>1 Cohesive Project Document
 (<code>-project.md</code>)</strong> holding Vision, Roles, Architecture
 Overview, Milestone Kanban Board, and Release Sign-off in one file by
-default (companions <em>only</em> when a section exceeds the 15-Minute
-Rule).</td>
+default (companions <em>only</em> when a section breaches
+<code>CC ≤ 81</code> / Focal Reasonability or differs in
+lifecycle).</td>
 </tr>
 </tbody>
 </table>
@@ -1432,11 +1495,12 @@ step ask: <strong>“What if this fails, and how do we recover?”</strong>
 Use temporary neutral actor tokens (<code>[A-01]</code>,
 <code>Actor A/B</code>) so no one argues about department turf or system
 names too early. <em>(Prevents Premature Bias.)</em></li>
-<li><strong>Step 4 — Group What Changes Together into 15-Minute Units
+<li><strong>Step 4 — Group What Changes Together into Bounded Units
 (<code>T4</code>):</strong> Group the steps, rules, and information that
 serve the <strong>same single goal</strong> into candidate modules with
 neutral module tokens (<code>M01</code>, <code>M02</code>), checking
-that each group can be understood in <strong>15 minutes</strong>, and
+that each group holds <code>CC_focus ≤ 81</code> &amp;
+<code>CC_map ≤ 81</code> with clean <code>Entry/Exit Cuts</code>, and
 write each unit’s <strong>1-sentence Intent</strong> before naming.
 <em>(Prevents Fragmentation.)</em></li>
 <li><strong>Step 5 — Give Each Unit a Concise Name (<code>T5</code> —
@@ -1471,13 +1535,65 @@ invariants — before declaring the work accepted (<code>VG-7</code> Iron
 Proof), over mocks that verify hollow shells. <em>(Guarantees Unbroken
 Trust.)</em></li>
 </ol>
+<h3 id="a-naming-escalation-naming-protocol.md-tier-0-alongside-the-five-guidelines">1.a
+Naming &amp; Escalation (<code>Naming-protocol.md</code> — Tier-0
+alongside the Five Guidelines)</h3>
 <blockquote>
-<p><strong>Naming escalation (canonical form):</strong> the full
-Black-Hole / Babel enumeration and the 3-Tier Purge Filter are owned by
-<code>concepts/FLUID/Naming-protocol.md</code>
-(<code>INV-NAM-001/002</code>, <code>T2–T6</code>); Step 5 routes to it
-whenever a name is not obvious.</p>
+<p><strong>A distinction is a naming act that creates reality.</strong>
+Naming is the primary operational act of architecture, not cosmetic
+labeling.</p>
 </blockquote>
+<ul>
+<li><strong>Concise Name = Gravity Well:</strong> Semantic mass
+gathering Data, Behavior, and Intent into one cohesive cell. Lenses
+carry bare <strong>Naked Nouns</strong> (<code>lens Buyer</code>, never
+<code>BuyerLens</code>, <code>BuyerService</code>, or
+<code>IBuyer</code> — Hungarian suffixes and <code>I</code>-prefixes are
+ontological category errors); sole concrete implementations need no
+suffix; multi-implementation siblings use
+<code>&lt;LensPrefix&gt;&lt;DistinctionSuffix&gt;</code>; topic slices
+under one parent use <code>&lt;parent&gt;__NN_&lt;topic_name&gt;</code>.
+<strong>Abbreviation Discipline:</strong> spell out full domain terms
+before abbreviating (<code>Document-concept.md §1.2</code>).</li>
+<li><strong>Five-Tripwire Escalation
+(<code>INV-NAM-002</code>):</strong> Stop guessing whenever
+<strong>(1)</strong> no clean domain word fits or candidates collide,
+<strong>(2)</strong> you reach for a Black Hole / Babel word or
+metaphor, <strong>(3)</strong> creating a new durable identity,
+<strong>(4)</strong> homonym or <code>L0–L5</code> scale clash appears,
+or <strong>(5)</strong> the aloud/Intent test fails.</li>
+<li><strong>Event-Storming Deferred Naming (<code>T2–T6</code>,
+<code>INV-MCC-012</code>, <code>INV-NAM-001</code>):</strong> Storm
+glossary seeds (<code>domain → product → org → FLUID</code>), trace
+chronological domain Events (<code>E1..En</code>) + failure pivots using
+<code>[A-01]</code>/<code>[A-02]</code> neutral actor tokens, group
+cohesive units under <code>M01</code>/<code>M02</code>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>≤</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC \le 81</annotation></semantics></math>),
+and write each unit’s 1-sentence Intent <strong>before naming</strong>.
+Then run the <strong>3-Tier Purge Filter</strong>:
+<ul>
+<li><strong>Tier 1 — Black Holes (strictly purge):</strong>
+<code>Manager</code>, <code>Service</code>, <code>Impl</code>,
+<code>Processor</code>, <code>Util</code>, <code>Helper</code>,
+<code>Handler</code>, <code>Executive</code> (plus catch-all
+<code>Misc</code>, <code>General</code>, <code>FINAL_v2</code>).</li>
+<li><strong>Tier 2 — Babel Leaks (transmute to domain/FLUID
+terms):</strong> <code>Controller → Lens</code>,
+<code>DTO → Fact</code>, <code>Client → Socket</code>.</li>
+<li><strong>Tier 3 — Outer-Edge Only:</strong> <code>Repository</code>,
+<code>Config</code>, <code>Filter</code> (permitted only at actual
+system outer edges, never as domain-core buckets). Run the
+<strong>4-Rung Origination Ladder</strong> in strict order: <strong>1.
+Native Domain → 2. Compose [primary evolutionary engine] → 3. Borrow →
+4. Creative / Figurative / New Words</strong> (crystallized on
+promotion). Verify at three moments: <code>T4</code> Intent before
+naming · <code>T5</code> neutral numbered alternatives with tradeoffs,
+<code>[RECOMMENDED]</code>, <code>Combined Recommendation</code>, and
+<code>Architect decision: pending</code> (unratified names stay
+provisional) · <code>T6</code> Aloud Homonym Check + Focal Reasonability
+Check (<code>E = 1</code> skippability).</li>
+</ul></li>
+</ul>
 <h3 id="dual-substrate-verification-vg-6-vg-7">8.3 Dual-Substrate
 Verification (<code>VG-6</code> + <code>VG-7</code>)</h3>
 <p>Group behavior with neutral tokens before Deferred Concise Naming
@@ -1488,6 +1604,33 @@ over mocks that verify hollow shells. A Cohesive Module keeps exclusive
 authority over the <em>writes</em> and exposes unlimited read
 projections; tests assert the real state delta and the emitted event
 traces, not a simulated double.</p>
+<ul>
+<li><strong>Unified Module Ontology
+(<code>Modular_Concept §1–§4</code>):</strong> Every module declaration
+introduces a definition face (<code>PascalCase</code>) and default
+singleton cell (<code>lowerCamelCase</code>, <code>INV-UMO-001</code>).
+<strong>Structural Dyad:</strong> <code>refines</code> governs single
+lineage; <code>binds</code> governs composition and scope conduit
+(prohibit <code>implements</code>/<code>plays</code>). <strong>State /
+Fact / Event Triad:</strong>
+<ul>
+<li><code>entity</code> = owned mutable state (local scope
+encapsulation, no public setter leaks, mutable-by-default working
+collections <code>INV-LLP-007/008</code>, Fact snapshots at Contract
+boundaries);</li>
+<li><code>fact</code> = immutable value record with zero affordances
+(written once, read many, never mutates in transit);</li>
+<li><code>event</code> = temporal transition signal
+(<code>Outcome</code> on <code>outbox</code>, <code>Milestone</code> on
+<code>telemetry</code>; <code>INH</code> inherent meaning vs
+<code>ACC</code> accidental tradeoff anchored to <code>INH</code>; an
+Event is never a Fact). Never assert <code>invariant</code> on borrowed
+state (<code>INV-SFE-006</code>). <code>shared</code> members exist once
+on the declaring singleton cell. Classify parts and tasks by the
+<strong>Partition Test</strong>: wholly algorithmic → Mechanical script
+(zero tokens); inference-bearing → Cognitive core.</li>
+</ul></li>
+</ul>
 <p>Where real iron is impractical, the <strong>Collaborator Fidelity
 Hierarchy</strong> prices the substitute: (1) integral execution with
 <strong>real components</strong> (live DB, real services); (2)
@@ -1771,10 +1914,12 @@ not independent. Write the cost as one function:</p>
 term.</li>
 <li><strong>Minimal comments</strong> minimizes the <em>drift</em>
 term.</li>
-<li><strong>Understanding</strong> is not a third cost — it is the
-<strong>success predicate</strong>: the state where the verifier’s
-mental model matches the unit’s behavior. It is both the <em>output</em>
-the other two produce and the <em>check</em> (the 15-minute test).</li>
+<li><strong>Understanding &amp; Reasoning</strong> is not a third cost —
+it is the <strong>success predicate</strong>: the state where the
+verifier’s mental model can enter, skip unrelated trusted blocks by
+Contract, and reason safely about the unit under change (<strong>Focal
+Reasonability Check</strong>, no clock). It is both the <em>output</em>
+the other two produce and the <em>check</em>.</li>
 </ul>
 <p>The chain: <strong>balanced local complexity + code (or prose) that
 speaks → understanding → verification.</strong></p>
@@ -1797,9 +1942,10 @@ when a unit <strong>earns its name</strong>. - <em>Readable, minimal
 comments</em> — comment <strong>WHY / Intent / non-obvious
 constraints</strong>, never WHAT. Before writing one, ask: <em>would
 deleting it force the reader to re-derive or guess?</em> Yes → keep. No
-→ name it or drop it. - <em>Understanding</em> — the unit passes the
-15-minute test at its own abstraction level and its contract fits in one
-sentence.</p>
+→ name it or drop it. - <em>Understanding &amp; Reasoning</em> — the
+unit passes <code>CC_focus ≤ 81</code> / <code>CC_map ≤ 81</code>,
+satisfies the Reader-Side Law (<code>E = 1</code> skippability), and
+states its contract in one sentence.</p>
 <p><strong>The tensions to hold.</strong> - <strong>Minimal ≠
 zero.</strong> A one-line “why” on a genuinely non-obvious constraint
 lowers the reader’s derivation cost — a net win. - <strong>Judge
@@ -1811,8 +1957,9 @@ beats three tiny ones with indirection. - <strong>Over-splitting for
 cheap local read bought with an expensive boundary. - <strong>Guard
 Knowledge Density against the Density Inversion Trap (<em>Projection
 Usurpation</em>).</strong> Optimize Knowledge Density alongside
-Readability (<code>Lᵥ ≤ 15 min</code>) and Modularity (Meyer’s Five
-Criteria across the <code>Module ≡ Concept</code> bridge). Every
+Readability (<code>CC_focus ≤ 81</code>, <code>CC_map ≤ 81</code>,
+comparative <code>Lᵥ</code>, Reader-Side Law) and Modularity (Meyer’s
+Five Criteria across the <code>Module ≡ Concept</code> bridge). Every
 delivery format has high-leverage use cases as a <strong>subordinate
 delivery projection</strong> — but never let an un-parseable format or a
 derived projection replace the parseable, high-density 1D authoritative
@@ -1865,8 +2012,8 @@ one.</p>
 <p><strong>Deeper reading (the n = 1 ledger + the harness):</strong> the
 Forge companion papers — <em>Dynamic Knowledge Repository</em>,
 <em>Empirical Evaluation of CC</em> (<code>[F-CALIB]</code>), <em>LLM
-Hallucination → CC Management</em> — and the calibration entry point
-<code>forge_load.py --pulse</code>.</p>
+Hallucination → CC Management</em> — and the companion calibration
+harnesses.</p>
 </blockquote>
 <hr />
 <h2 id="everyday-practice">12. Everyday practice</h2>
@@ -1888,10 +2035,11 @@ is the Gravity Well; the tool serves the distinction.</li>
 Commitments manage changes (<code>3D</code>); melt verified deltas
 upward into the standing Concept (<code>2D</code>) so no one ever
 excavates closed tickets.</li>
-<li><strong>Protect the 15-minute focus budget</strong> —
-<code>≤ 7–9</code> interacting rules, <strong>one focused task at a time
-(<code>WIP = 1</code>)</strong>; split only when the Two Gates
-open.</li>
+<li><strong>Protect the active focal ceiling</strong> —
+<code>≤ 7–9</code> combined modular concepts + connections
+(<code>CC_focus ≤ 81</code>, <code>CC_map ≤ 81</code>), <strong>one
+focused task at a time (<code>WIP = 1</code>)</strong>; split only when
+the Two Gates open.</li>
 <li><strong>Verify against reality, not replicas</strong> — strike real
 iron, not mocks; specifications are verified against real outcomes.</li>
 <li><strong>Re-read the bedrock; humans ratify</strong> — begin every
@@ -1911,20 +2059,5 @@ framework across writing, reading, analyzing, executing, and deciding —
 keeping every tier of understanding bounded enough to be true, for
 humans and AI thinking, agreeing, and evolving knowledge
 together.</em></p>
-<hr />
-<h2 id="scripts">Scripts</h2>
-<p>Non-inlined behaviors are declared here by method signature — the
-script’s docstring (Fold 2) is the contract’s prose home; inlined
-behaviors carry their body in the concept as FLUID pseudocode (§5
-pattern). Folder: <code>scripts/nutshell/</code>
-(<code>INV-SCR-007</code>; doctrine:
-<code>The_Forge-concept-dkr.md §4.1</code>).</p>
-<ul>
-<li><code>project_nutshell_appendix.py</code> —
-<code>main() -&gt; int</code> · CLI
-<code>[--build-all] [--primers] [--papers &lt;slug&gt;] [--infographics] [--export-skill &lt;path&gt;] [--updateDocs]</code>
-(compiles standalone deliverables) · §10 · [no test mirror
-declared]</li>
-</ul>
 </body>
 </html>

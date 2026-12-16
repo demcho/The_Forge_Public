@@ -72,7 +72,7 @@
   <rect x="854" y="598" width="662" height="192" rx="10" fill="#0c241d" stroke="#10b981" stroke-width="2"/>
   <text x="874" y="628" class="h-card" fill="#34d399">C. The Quality Bridge (Meyer 1988 Across Code &amp; DKR Documents)</text>
   <text x="874" y="654" class="b-card">1. Modularity (Meyer&#x27;s 5 Criteria): Decomposability · Composability ·</text><text x="874" y="673" class="b-card">Understandability (in isolation) · Continuity (1 change = 1 module) · Protection.</text>
-  <text x="874" y="696" class="b-card">2. Readability: Passes the 15-Minute Understandability Test (Lv ≤ 15 min, CC ≤</text><text x="874" y="715" class="b-card">81).</text>
+  <text x="874" y="696" class="b-card">2. Readability: Passes Focal Reasonability (CC_focus ≤ 81, comparative Lv, E=1</text><text x="874" y="715" class="b-card">skip).</text>
   <text x="874" y="720" class="b-card" fill="#a7f3d0">3. Knowledge Density: High ratio of verifiable meaning to size; subordinate</text><text x="874" y="739" class="b-card" fill="#a7f3d0">projections (diagrams, slides, views) never usurp the 1D sovereign model.</text>
 
   <!-- Footer -->

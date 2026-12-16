@@ -73,6 +73,26 @@ border-radius: 4px;
 padding: 10px 12px;
 overflow-x: auto;
 }
+nav#TOC {
+background: #fafafa;
+border: 1px solid #ddd;
+border-radius: 4px;
+padding: 0.75em 1.25em;
+margin: 1.5em 0;
+font-size: 9.5pt;
+line-height: 1.4;
+}
+nav#TOC ul { margin: 0.25em 0; padding-left: 1.4em; list-style: none; }
+nav#TOC li { margin: 0.12em 0; }
+nav#TOC a { color: #1a1a1a; text-decoration: none; }
+nav#TOC::before {
+content: "Table of Contents";
+display: block;
+font-weight: 700;
+font-size: 11pt;
+margin-bottom: 0.5em;
+}
+@media print { nav#TOC { page-break-after: always; } }
 </style>
 </head>
 <body>
@@ -89,8 +109,8 @@ mathematical proofs in the volumes and appendices.</p>
 verification is the bottleneck 2. What software is — architecture as
 distinctions; the Linguistic Being 3. What FLUID is — the five
 guidelines (F L U I D) 4. How to decide — cohesion first; split at a
-gate; the 15-Minute Test 5. The proof — measured, calibrated, routed
-(Appendix A) 6. The choice — your data overrides our claims</p>
+gate; the Focal Reasonability Check 5. The proof — measured, calibrated,
+routed (Appendix A) 6. The choice — your data overrides our claims</p>
 <hr />
 <h3 id="the-preamble-the-false-metaphor">The Preamble &amp; The False
 Metaphor</h3>
@@ -283,15 +303,16 @@ actual texts, their warnings carried whole, so the reasoning is honest;
 then we ask why each law holds, where it bounds, and what follows in our
 context. The five guidelines are that reasoning’s output:
 <strong>guidelines with tradeoffs, grounded in metrics</strong>—the
-complexity ceiling
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>≤</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC \le 81</annotation></semantics></math>),
+focal complexity ceiling
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>C</mi><mtext mathvariant="normal">focus</mtext></msub><mo>≤</mo><mn>81</mn><mo>,</mo><mi>C</mi><msub><mi>C</mi><mtext mathvariant="normal">map</mtext></msub><mo>≤</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC_{\text{focus}} \le 81, CC_{\text{map}} \le 81</annotation></semantics></math>),
 the modular distance cost
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>),
-the 15-Minute Understandability Test, the measured 4.0–9.0× reasoning
-penalty for unearned splitting. The authors are interlocutors in the
-dialog, not a canon to be cited; primary-source dogma is still dogma.
-The metrics keep the guidelines honest—and your data overrides our
-claims.</em></p>
+Focal Reasonability (<code>E = 1</code> skippability + comparative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>v</mi></msub><annotation encoding="application/x-tex">L_v</annotation></semantics></math>),
+the measured 4.0–9.0× reasoning penalty for unearned splitting. The
+authors are interlocutors in the dialog, not a canon to be cited;
+primary-source dogma is still dogma. The metrics keep the guidelines
+honest—and your data overrides our claims.</em></p>
 <hr />
 <h3 id="manifesto-quality">What is Good Quality Software? (The Anatomy
 of a FLUID Module)</h3>
@@ -365,13 +386,15 @@ Together</h4>
 <strong>For reuse:</strong> When multiple distinct domain contexts or
 consumers need to share the same cohesive capability behind a stable
 Contract Lens. 2. <strong>For reduced local complexity:</strong> When
-the module’s internal mass can no longer be held in mind as a single
-coherent unit
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>&gt;</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC &gt; 81</annotation></semantics></math>)
-or fails the 15-Minute Test. 3. <strong>For scale or independent
-evolution:</strong> When sub-components change at different tempos
-across teams, require isolated failure domains, or demand separate
-physical deployment.</p>
+the module’s internal load breaches focused attention
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>C</mi><mtext mathvariant="normal">focus</mtext></msub><mo>&gt;</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC_{\text{focus}} &gt; 81</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>C</mi><mtext mathvariant="normal">map</mtext></msub><mo>&gt;</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC_{\text{map}} &gt; 81</annotation></semantics></math>)
+or fails the <strong>Focal Reasonability Check</strong> (cannot read,
+skip safely, and reason without diving into internals). 3. <strong>For
+scale or independent evolution:</strong> When sub-components change at
+different tempos across teams, require isolated failure domains, or
+demand separate physical deployment.</p>
 <p>If none of these conditions is met: <strong>keep it
 together.</strong></p>
 <p><strong>What the tradeoff costs:</strong> Splitting code without an
@@ -384,32 +407,36 @@ scattered across fragmented boundaries (<strong>Appendix A
 boundary, and once for every trace crossing it.</p>
 <p><strong>The Counter-Weight (God Class vs. Cohesive Module):</strong>
 Keeping code together is no license for a <strong>God Class</strong>—an
-unstructured dumping ground with no domain gravity. The clinical
-separator is the <strong>15-Minute Understandability Test</strong>:
-<em>Can a competent engineer read the module and explain its business
-intent, rules, and boundaries in fifteen minutes at its own abstraction
-level?</em> Because <strong>bounded local complexity
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>≤</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC \le 81</annotation></semantics></math>)
-is the enabler of focused attention</strong>, any lower-level submodule
-or collaborator is understood through its <strong>Concise Name and
-Contract Lens as a single trusted building block
+unstructured dumping ground with no domain gravity. The discriminator is
+<strong>Focal Reasonability</strong> (<code>CC_focus ≤ 81</code>,
+<code>CC_map ≤ 81</code>, Reader-Side Law &amp; <code>E = 1</code>
+skippability — no timer, since reading fast proves nothing if you cannot
+reason about change): <em>Can a competent engineer enter the needed
+unit, skip unrelated trusted blocks by Contract, and reason safely about
+state mutations and invariants at its own abstraction level?</em>
+Because <strong>bounded local complexity
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>C</mi><mo>≤</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">CC \le 81</annotation></semantics></math>
+over combined concepts + connections) is the enabler of focused
+attention</strong>, any lower-level submodule or collaborator is
+understood through its <strong>Concise Name and Contract Lens as a
+single trusted building block
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E = 1</annotation></semantics></math>)</strong>—without
-needing to dive into its internal details. If the active module passes
-in 15 minutes at its own zoom level, it is a Cohesive Module—keep it
-whole. If no, local complexity has breached the threshold and splitting
-(or internal cohesive grouping) is justified.</p>
+needing to dive into its internal details. If the active module
+satisfies Focal Reasonability at its own zoom level, it is a Cohesive
+Module—keep it whole. If no, local complexity has breached the threshold
+and splitting (or internal cohesive grouping) is justified.</p>
 <h4 id="the-ultimate-purpose-to-be-able-to-focus">The Ultimate Purpose:
 To Be Able to Focus</h4>
 <p>Why make the tradeoff? <strong>To be able to focus.</strong> *
-<strong>For the human architect:</strong> to inspect and understand a
-module—or an entire application’s top-level domain map—in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>15</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> minutes</mtext></mrow></mrow><annotation encoding="application/x-tex">\le 15\text{ minutes}</annotation></semantics></math>
-at the active zoom level without tracing fifteen fragmented files or
-descending into submodule internals. * <strong>For the AI
-agent:</strong> to execute a reasoning turn without vector bleed,
-dropped preconditions, or stochastic drift. * <strong>For the
-reviewer:</strong> to make an authoritative decision without wading
-through un-distilled debugging residue.</p>
+<strong>For the human architect:</strong> to inspect, skip safely, and
+reason about a module—or an entire application’s top-level domain map—at
+the active zoom level (minimizing comparative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>v</mi></msub><annotation encoding="application/x-tex">L_v</annotation></semantics></math>)
+without tracing fifteen fragmented files or descending into submodule
+internals. * <strong>For the AI agent:</strong> to execute a reasoning
+turn without vector bleed, dropped preconditions, or stochastic drift. *
+<strong>For the reviewer:</strong> to make an authoritative decision
+without wading through un-distilled debugging residue.</p>
 <p><strong>And the memory that makes focus possible is recovered, not
 remembered.</strong> A linguistic being does not hold the session in
 mind; it re-reads the rocks — the DKR, git, the ledger — and marks what

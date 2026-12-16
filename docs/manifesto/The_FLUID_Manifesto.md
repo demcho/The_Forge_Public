@@ -7,7 +7,7 @@
 1. Why now — the two crises; verification is the bottleneck
 2. What software is — architecture as distinctions; the Linguistic Being
 3. What FLUID is — the five guidelines (F L U I D)
-4. How to decide — cohesion first; split at a gate; the 15-Minute Test
+4. How to decide — cohesion first; split at a gate; the Focal Reasonability Check
 5. The proof — measured, calibrated, routed (Appendix A)
 6. The choice — your data overrides our claims
 
@@ -89,7 +89,7 @@ Software is a **Linguistic Being**, not a dead instruction set for a silicon chi
 
 *These are **Guidelines**, not rigid dogmas written in stone. Principles command; guidelines orient. Architecture is the discipline of making **reasoned tradeoffs**—navigating between the twin traps of blind splitting (reflexively scattering logic into micro-classes) and blind cohesion (forcing unrelated responsibilities into an unmanageable God Class).*
 
-*These guidelines are **reasoned, not received**. The founders' sayings—DeMarco's cohesion law, Meyer's bounded permission, Liskov's conformance, Kay's cells, Reenskaug's roles—are the material we reason **about**, not authorities we recite. We verify the actual texts, their warnings carried whole, so the reasoning is honest; then we ask why each law holds, where it bounds, and what follows in our context. The five guidelines are that reasoning's output: **guidelines with tradeoffs, grounded in metrics**—the complexity ceiling ($CC \le 81$), the modular distance cost ($D$), the 15-Minute Understandability Test, the measured 4.0–9.0× reasoning penalty for unearned splitting. The authors are interlocutors in the dialog, not a canon to be cited; primary-source dogma is still dogma. The metrics keep the guidelines honest—and your data overrides our claims.* 
+*These guidelines are **reasoned, not received**. The founders' sayings—DeMarco's cohesion law, Meyer's bounded permission, Liskov's conformance, Kay's cells, Reenskaug's roles—are the material we reason **about**, not authorities we recite. We verify the actual texts, their warnings carried whole, so the reasoning is honest; then we ask why each law holds, where it bounds, and what follows in our context. The five guidelines are that reasoning's output: **guidelines with tradeoffs, grounded in metrics**—the focal complexity ceiling ($CC_{\text{focus}} \le 81, CC_{\text{map}} \le 81$), the modular distance cost ($D$), Focal Reasonability (`E = 1` skippability + comparative $L_v$), the measured 4.0–9.0× reasoning penalty for unearned splitting. The authors are interlocutors in the dialog, not a canon to be cited; primary-source dogma is still dogma. The metrics keep the guidelines honest—and your data overrides our claims.* 
 
 ---
 
@@ -140,19 +140,19 @@ Every architectural choice carries a **modular distance cost** (`D`). Local code
 
 We split code only to make an explicit, earned tradeoff:
 1. **For reuse:** When multiple distinct domain contexts or consumers need to share the same cohesive capability behind a stable Contract Lens.
-2. **For reduced local complexity:** When the module’s internal mass can no longer be held in mind as a single coherent unit ($CC > 81$) or fails the 15-Minute Test.
+2. **For reduced local complexity:** When the module’s internal load breaches focused attention ($CC_{\text{focus}} > 81$ or $CC_{\text{map}} > 81$) or fails the **Focal Reasonability Check** (cannot read, skip safely, and reason without diving into internals).
 3. **For scale or independent evolution:** When sub-components change at different tempos across teams, require isolated failure domains, or demand separate physical deployment.
 
 If none of these conditions is met: **keep it together.**
 
 **What the tradeoff costs:** Splitting code without an earned tradeoff **converts cohesion load into coupling load**. Tom DeMarco (1979) argued that dividing cohesive elements increases coupling and decreases readability; our empirical calibration measures a 4.0–9.0× reasoning penalty when a cohesive transaction is scattered across fragmented boundaries (**Appendix A §4.4**). **You pay twice**—once for the new boundary, and once for every trace crossing it.
 
-**The Counter-Weight (God Class vs. Cohesive Module):** Keeping code together is no license for a **God Class**—an unstructured dumping ground with no domain gravity. The clinical separator is the **15-Minute Understandability Test**: *Can a competent engineer read the module and explain its business intent, rules, and boundaries in fifteen minutes at its own abstraction level?* Because **bounded local complexity ($CC \le 81$) is the enabler of focused attention**, any lower-level submodule or collaborator is understood through its **Concise Name and Contract Lens as a single trusted building block ($E = 1$)**—without needing to dive into its internal details. If the active module passes in 15 minutes at its own zoom level, it is a Cohesive Module—keep it whole. If no, local complexity has breached the threshold and splitting (or internal cohesive grouping) is justified.
+**The Counter-Weight (God Class vs. Cohesive Module):** Keeping code together is no license for a **God Class**—an unstructured dumping ground with no domain gravity. The discriminator is **Focal Reasonability** (`CC_focus ≤ 81`, `CC_map ≤ 81`, Reader-Side Law & `E = 1` skippability — no timer, since reading fast proves nothing if you cannot reason about change): *Can a competent engineer enter the needed unit, skip unrelated trusted blocks by Contract, and reason safely about state mutations and invariants at its own abstraction level?* Because **bounded local complexity ($CC \le 81$ over combined concepts + connections) is the enabler of focused attention**, any lower-level submodule or collaborator is understood through its **Concise Name and Contract Lens as a single trusted building block ($E = 1$)**—without needing to dive into its internal details. If the active module satisfies Focal Reasonability at its own zoom level, it is a Cohesive Module—keep it whole. If no, local complexity has breached the threshold and splitting (or internal cohesive grouping) is justified.
 
 #### The Ultimate Purpose: To Be Able to Focus
 
 Why make the tradeoff? **To be able to focus.**
-* **For the human architect:** to inspect and understand a module—or an entire application's top-level domain map—in $\le 15\text{ minutes}$ at the active zoom level without tracing fifteen fragmented files or descending into submodule internals.
+* **For the human architect:** to inspect, skip safely, and reason about a module—or an entire application's top-level domain map—at the active zoom level (minimizing comparative $L_v$) without tracing fifteen fragmented files or descending into submodule internals.
 * **For the AI agent:** to execute a reasoning turn without vector bleed, dropped preconditions, or stochastic drift.
 * **For the reviewer:** to make an authoritative decision without wading through un-distilled debugging residue.
 
