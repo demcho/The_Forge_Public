@@ -128,7 +128,7 @@ file-count preference. Private modules remain valid embedded parts.
 | Immutable owned boundary Fact | Struct/enum with private fields and validating constructor | Immutable binding is insufficient if fields use interior mutability. |
 | Semantic scalar identity | Tuple/newtype struct with owned admission | `type` alias is not nominal identity. |
 | Invariant / admission / postcondition | Typed `Result<T, DomainError>` at the Contract Interface | Panic is not recoverable domain control flow. |
-| Use/Test Case | Correlated unit/contract test in the mirrored Concept scope | Test Contract outcomes, ownership, cancellation, and terminal Facts. |
+| Test Case | Correlated unit/contract test in the mirrored Concept scope | Test Contract outcomes, ownership, cancellation, and terminal Facts. |
 | Accidental mechanical part | Private or `pub(super)`/`pub(crate)` item in the Concept module | Expose publicly only when another crate/Concept depends on its Contract. |
 
 ### 3.1 First-Choice Shape
@@ -372,7 +372,7 @@ and runtime accidentals are governed by §§1–5.
 
 ### 7.1 Test Correlation
 
-- Correlate unit/integration tests to Concept Use/Test Cases (`test Name binds Module`).
+- Correlate unit/integration tests to Concept Test Cases (`test Name binds Module`).
 - Keep private invariant tests in the Concept module; place public Contract tests
   under mirrored `tests/` coordinates.
 - Test positive, falsifiable postconditions, typed failures, ownership/drop,

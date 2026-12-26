@@ -131,7 +131,7 @@ package merely because Java can express it as a separate type.
 | Role implementation sibling | `<LensPrefix><DistinctionSuffix>` | Distinction names the defining characteristic, provider identity, or physical backing; never generic `Impl`. |
 | Immutable owned boundary Fact | Java `record` | Do not force borrowed models, JPA entities, mutable actors, or unsupported runtimes into records. |
 | Invariant / admission / postcondition | Explicit validation at the Concept interface | Preserve positive domain meaning; do not scatter defensive checks through unrelated layers. |
-| Use/Test Case | Correlated Java test in the mirrored Concept test scope | Test the Contract and postcondition, not incidental private structure. |
+| Test Case | Correlated Java test in the mirrored Concept test scope | Test the Contract and postcondition, not incidental private structure. |
 | Accidental mechanical part | Package-private type or private behavior inside the Concept cell | Promote visibility or a new package only when a Contract requires it. |
 
 ### 3.1 First-Choice Shape
@@ -265,7 +265,7 @@ naming, and Spring accidentals are governed by §§1–5 above.
 
 ### 7.1 Test Correlation
 
-- Correlate Java tests to Concept Use/Test Cases (`test Name binds Module`) and mirror the Concept package coordinate under `src/test/java`.
+- Correlate Java tests to Concept Test Cases (`test Name binds Module`) and mirror the Concept package coordinate under `src/test/java`.
 - Test positive, falsifiable postconditions, state deltas, and terminal Events/Facts (`Verification = Execution + Assertions`, `Modular_Concept-concept.md §7`).
 - Enforce the **Collaborator Fidelity Hierarchy (`Modular_Concept-concept.md §7.1`)**:
   1. **First choice:** Integral execution with real components, real owned collaborators, and real persistence/containers from the real entry point.

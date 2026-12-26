@@ -156,7 +156,7 @@ file-count or framework convention.
 | Immutable owned boundary Fact | `Readonly<{ ... }>` type admitted through a validating factory | `readonly` is compile-time and shallow; fields must be immutable/normalized. |
 | Semantic scalar identity | Branded type admitted through an owned validating factory | Use only for owned semantically distinct values; borrowed contracts remain verbatim. |
 | Invariant / admission / postcondition | Explicit runtime validation at the Concept interface | TypeScript types are erased and cannot validate untrusted runtime values. |
-| Use/Test Case | Correlated test in the mirrored Concept test scope | Test the Contract and postcondition, not incidental private structure. |
+| Test Case | Correlated test in the mirrored Concept test scope | Test the Contract and postcondition, not incidental private structure. |
 | Accidental mechanical part | Unexported symbol inside the Concept cell | Export or create a module only when another Concept depends on its Contract. |
 
 ### 3.1 First-Choice Shape
@@ -374,7 +374,7 @@ boundaries above are part of the deterministic projection, not optional cleanup.
 
 ### 7.1 Test Correlation
 
-- Correlate tests to Concept Use/Test Cases (`test Name binds Module`) and mirror the Concept coordinate.
+- Correlate tests to Concept Test Cases (`test Name binds Module`) and mirror the Concept coordinate.
 - Use the project's owned runner (`node:test`, Vitest, Jest, or equivalent)
   without allowing runner conventions to own production structure.
 - Test positive, falsifiable postconditions, terminal Events/Facts, and runtime parsers with unknown/malformed payloads (`Verification = Execution + Assertions`, `Modular_Concept-concept.md §7`).

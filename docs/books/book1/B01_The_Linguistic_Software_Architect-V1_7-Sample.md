@@ -116,7 +116,7 @@ Every reader begins at **The FLUID Manifesto**. From there, choose the reading p
     *   *Volume 3 — Application:* The Clinical Audit for diagnosing and healing fractured enterprise systems.
     *   *Volume 5 (Dialogue 5.8 — Dual-Depth Reading):* Sociable verification against real database iron over brittle mocks.
     *   *Volume 6 — Applied Forge:* Strategy Concepts, Higher-Order Objects, and Conway's Law Defense at scale.
-    *   *Volume 7 — The FLUID SDLC (formerly `CDLC`):* The live `T1–T7` Modeling Clinic, Deferred Naming, and the Three Proofs.
+    *   *Volume 7 — The FLUID SDLC:* The live `T1–T7` Modeling Clinic, Deferred Naming, and the Three Proofs.
 *   **The Architect Path (The Complete Journey — for Principal Architects, AI Systems Designers, & Skeptics):**
     *   Read *Volumes 1 through 9* in sequence — adding *Volume 2 (The Physics Dialogues: $CC \le 81$, $WCC$, $LCC$, $SFI$, the Seven Cognitive Traps, and Knowledge-Time)* and *Volume 4 (The Augmentation Dialogues: Intelligence Augmentation, H-LAM/T, and Composed Minds)* to master both the formal mathematics and the cognitive runtime.
 
@@ -534,7 +534,7 @@ We don't discard their original insights; we place those five cold-iron rules on
 
 **Diego:** "A Fortress?"
 
-**The Augment:** "Yes. A Cohesive Module is a bounded home where data and behaviors stand together to defend against entropy. As Tom DeMarco warned in 1979, dividing cohesive elements only increases coupling and decreases readability. A Cohesive Module is the opposite of a 'God Class'—which we call a **Modility**, an unstructured blob with leaky boundaries—because a Cohesive Module enforces strict, explicit boundaries."
+**The Augment:** "Yes. A Cohesive Module is a bounded home where data and behaviors stand together to defend against entropy. As Tom DeMarco warned in 1979, dividing cohesive elements only increases coupling and decreases readability. A Cohesive Module is the opposite of a 'God Class'—the colloquial name for **Forced Cohesion**, an unstructured blob with leaky boundaries—because a Cohesive Module enforces strict, explicit boundaries."
 
 **Diego:** "Ah — so a Cohesive Module isn't a Monolith. It's a fortress: a big, defended whole, not a scattered sprawl."
 
@@ -577,12 +577,12 @@ The Forging (How to Apply):
 
 - Keep state and the behavior that protects it inside the same module. Separate them only when the boundary is real and the tradeoff is explicit.
 - **The Clinical Distinction (Cohesive Module vs. God Class):**
-  * **The God Class (Modility):** An unstructured, un-encapsulated dumping ground lacking domain gravity. It fails the 15-Minute Understandability Test, leaks internal variables, and accumulates unbounded, disparate responsibilities.
-  * **The Cohesive Module:** An authoritative, bounded reality that encapsulates internal complexity behind clear Lenses, honors explicit invariant missions, and passes the 15-Minute Understandability Test at its declared abstraction level.
-  * *(The 15-Minute Test Heuristic & Submodule Abstraction: A 'competent engineer' is defined operationally as a developer familiar with the host programming language and domain vocabulary, but possessing zero prior exposure to this specific module's internal implementation. Because bounded local complexity [$CC \le 81$] is the enabler of focused attention, the 15-minute test evaluates the module at its own zoom level: trusted submodules, companion documents, and collaborators abstract behind their Concise Names and Contract Lenses as single active elements [$E = 1$], so the reader never needs to descend into submodule details to understand the active module—or the top-level application map).*
+  * **The God Class (Forced Cohesion):** An unstructured, un-encapsulated dumping ground lacking domain gravity. It fails the Focal Reasonability Check, leaks internal variables, and accumulates unbounded, disparate responsibilities.
+  * **The Cohesive Module:** An authoritative, bounded reality that encapsulates internal complexity behind clear Lenses, honors explicit invariant missions, and passes the Focal Reasonability Check at its declared abstraction level.
+  * *(The Focal Reasonability Check & Submodule Abstraction: A 'competent engineer' is defined operationally as a developer familiar with the host programming language and domain vocabulary, but possessing zero prior exposure to this specific module's internal implementation. Because bounded local complexity [$CC \le 81$] is the enabler of focused attention, the check evaluates the module at its own zoom level: trusted submodules, companion documents, and collaborators abstract behind their Concise Names and Contract Lenses as single active elements [$E = 1$], so the reader never needs to descend into submodule details to understand the active module—or the top-level application map).*
 - **When to Split (The Earned Tradeoff):**
 
-  Keeping it together is the first choice (Manifesto, §The First Choice). Split only as an explicit tradeoff for: (1) **reuse** across distinct domain contexts, (2) **reduced local complexity** ($CC > 81$ or failing the 15-Minute Test), or (3) **scale or independent evolution**.
+  Keeping it together is the first choice (Manifesto, §The First Choice). Split only as an explicit tradeoff for: (1) **reuse** across distinct domain contexts, (2) **reduced local complexity** ($CC > 81$ or failing the Focal Reasonability Check), or (3) **scale or independent evolution**.
 
 <a id="vol1-dialogue-1-5-1-the-gravity-of-the-contract-and-the-documentation-dogma"></a>
 
@@ -896,7 +896,7 @@ To verify a single business rule—say, applying a conditional discount before t
 - Local Cognitive Complexity:
 
   $$CC = (E + C)^2 = (1 + 5)^2 = 6^2 = \mathbf{36}$$
-The entire transaction reads linearly from top to bottom in a single file. Verification Latency ($L_v$): 15 minutes."
+The entire transaction reads linearly from top to bottom in a single file. Verification Latency ($L_v$): one bounded reading pass."
 
 **Diego:** "Look at the mathematics of that collapse: from $CC = 1{,}369$ down to $CC = 36$—a **97% reduction in cognitive load**! And why? Because of the quadratic law: $(E + C)^2$.
 When an engineer reflexively splits a class to satisfy a dogmatic 'single reason to change', they reduce $E$ locally by one, but they add three new collaborators $C$ to wire the fragments back together. Because connections square, every split compounds the cognitive burden. Fragmentation masquerades as cleanliness, but it is mathematically toxic."

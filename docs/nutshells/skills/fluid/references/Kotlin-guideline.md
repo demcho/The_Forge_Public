@@ -127,7 +127,7 @@ addressable ownership is not earned.
 | Immutable owned boundary Fact | `data class Name(val ...)` with immutable/normalized field types | `val` and `copy()` are shallow; mutable fields violate the Fact Contract. |
 | Semantic scalar identity | `@JvmInline value class` with owned admission | `typealias` is not a new semantic type. |
 | Invariant / admission / postcondition | Explicit checks in `init`, factory, or Concept interface | Null safety and static types do not validate platform/wire values. |
-| Use/Test Case | Correlated JVM test in the mirrored Concept test scope | Test the Contract and postcondition, not generated/data-class mechanics. |
+| Test Case | Correlated JVM test in the mirrored Concept test scope | Test the Contract and postcondition, not generated/data-class mechanics. |
 | Accidental mechanical part | `private`/`internal` declaration inside the Concept cell | Promote visibility or a package only when another Concept depends on its Contract. |
 
 ### 3.1 First-Choice Shape
@@ -340,7 +340,7 @@ ownership-bound naming, and framework accidentals are governed by §§1–5.
 
 ### 7.1 Test Correlation
 
-- Correlate Kotlin tests to Concept Use/Test Cases (`test Name binds Module`) and mirror the package coordinate.
+- Correlate Kotlin tests to Concept Test Cases (`test Name binds Module`) and mirror the package coordinate.
 - Test positive, falsifiable postconditions, state deltas, and terminal Events/Facts (`Verification = Execution + Assertions`, `Modular_Concept-concept.md §7`).
 - Use `runTest`/test dispatchers for suspending behavior; prove cancellation and
   virtual-time semantics where relevant.

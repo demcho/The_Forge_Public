@@ -157,7 +157,7 @@ decision, not a file-count preference.
 | Role implementation sibling | `<LensPrefix><DistinctionSuffix>` class | Distinction names the defining characteristic, provider identity, or physical backing; never generic `Impl`. |
 | Immutable owned boundary Fact | `@dataclass(frozen=True)`; Pydantic `BaseModel` only at a validation/serialization boundary | Do not force borrowed models, ORM entities, or mutable actors into frozen dataclasses. |
 | Invariant / admission / postcondition | Explicit runtime validation at the Concept interface (`__post_init__`, entry checks raising) | Type hints are advisory; the interface enforces. |
-| Use/Test Case | Correlated `pytest` test in the mirrored Concept test scope | Test the Contract and postcondition, not incidental private structure. |
+| Test Case | Correlated `pytest` test in the mirrored Concept test scope | Test the Contract and postcondition, not incidental private structure. |
 | Accidental mechanical part | Module-private (`_leading_underscore`) symbol inside the Concept cell | Promote visibility or a new module only when a Contract requires it. |
 
 ### 3.1 First-Choice Shape
@@ -365,7 +365,7 @@ not be replaced by structural fragmentation.
 
 ### 7.1 Test Correlation
 
-- Correlate `pytest` tests to Concept Use/Test Cases (`test Name binds Module`) and mirror the Concept coordinate under `tests/`.
+- Correlate `pytest` tests to Concept Test Cases (`test Name binds Module`) and mirror the Concept coordinate under `tests/`.
 - Test positive, falsifiable postconditions, state deltas, and terminal Events/Facts (`Verification = Execution + Assertions`, `Modular_Concept-concept.md §7`).
 - Enforce the **Collaborator Fidelity Hierarchy (`Modular_Concept-concept.md §7.1`)**:
   1. **First choice:** Integral execution with real components, real owned collaborators, and real persistence/containers from the real entry point.

@@ -132,7 +132,7 @@ template-instantiation, or compile-time preference.
 | Semantic scalar identity | Strong newtype/value class with explicit construction | `using`/`typedef` does not create nominal identity. |
 | Resource ownership | RAII value/member or `std::unique_ptr`; non-owning reference/view when lifetime is guaranteed | `std::shared_ptr` only for genuine shared lifetime. |
 | Invariant / admission / postcondition | `std::expected<T, E>` or qualified exception policy at the Concept interface | Recoverable failure policy is explicit. |
-| Use/Test Case | Correlated test in the mirrored Concept scope | Test Contract, lifetime, failure, cancellation, and terminal Facts. |
+| Test Case | Correlated test in the mirrored Concept scope | Test Contract, lifetime, failure, cancellation, and terminal Facts. |
 | Accidental mechanical part | Private/detail declaration inside the Concept cell | Expose/export only when another Concept depends on its Contract. |
 
 ### 3.1 First-Choice Shape
@@ -394,7 +394,7 @@ and framework/build accidentals are governed by §§1–5.
 
 ### 7.1 Test Correlation
 
-- Correlate tests to Concept Use/Test Cases (`test Name binds Module`) and mirror the Concept coordinate.
+- Correlate tests to Concept Test Cases (`test Name binds Module`) and mirror the Concept coordinate.
 - Test positive postconditions, typed failures/exceptions, ownership/lifetime,
   cancellation, allocation/resource settlement, and terminal Events/Facts (`Verification = Execution + Assertions`, `Modular_Concept-concept.md §7`).
 - Enforce the **Collaborator Fidelity Hierarchy (`Modular_Concept-concept.md §7.1`)**: (1) **first choice:** integral execution with real components, runtime/platform harness, sanitizers/fuzzers, and real persistence/containers; (2) **second choice:** deterministic contract-locked fakes / wire fixtures at cold boundaries ($D = 22.0$); (3) **last choice (only when no option exists):** mocks/stubs — never make fields public or introduce interfaces solely for mocking.
