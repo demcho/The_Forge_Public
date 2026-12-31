@@ -8,19 +8,11 @@
 
 ## §1 Authority and Boundary
 
-This guideline is a Rust host-language projection. It specializes:
-
-- `FLUID-concept.md` for cohesion, Contracts, Fractal Menu choices, and modular tradeoffs;
-- `Modular_Concept-concept.md` for Concepts, Roles, Facts, companion implementations, proof-substrate selection (§7); naming, placement, design, and bounded execution belong to `FLUID_SDLC-concept.md §4`;
-- `FLUID_Pseudocode-protocol.md` for the substrate-neutral grammar and construct spine.
-
-It does not redefine those authorities. When this guideline conflicts with a
-current governing Concept or protocol, the governing source wins and this
-guideline requires refinement.
+This guideline is a Rust host-language specialization (Specialized Concept, `INV-OWN-003/005`). Shared authority, boundary, twin-taxonomy core, and shared frames: `Design_Spine-guideline.md` §1–§11 (ruling F1 = A, `INV-FRAG-005`). Host specifics: §1.2 baseline, §2 path projection, §3–§5, §6 translation table, §7–§11.
 
 ### 1.1 Ownership Boundary
 
-FLUID naming authority stops at the ownership boundary.
+Boundary law: `Design_Spine-guideline.md` §1.1. Host application:
 
 - Apply this guideline to Rust identities we own and intentionally forge.
 - Preserve borrowed crates, FFI/ABI, generated clients, Serde wire fields,
@@ -28,11 +20,7 @@ FLUID naming authority stops at the ownership boundary.
   fidelity requires it.
 - Prefer direct use of an authoritative shared contract over a cosmetic local
   struct, trait, type alias, wrapper, or conversion chain.
-- Translate only when contracts materially differ, and localize that translation
-  at the boundary that owns the difference.
-
-The objective is Babel collapse: remove redundant translation, not foreign
-vocabulary that our system has promised to honor.
+- Translation boundary + Babel collapse: `Design_Spine-guideline.md` §1.1.
 
 ### 1.2 Supported Rust Baseline
 
@@ -43,14 +31,9 @@ select qualified mappings; it does not silently weaken this guideline.
 
 ## §2 Twin Taxonomy and Companion Structure
 
-Every sovereign FLUID Concept has aligned cognitive and mechanical substrates.
-The roots remain physically separate; their relative semantic coordinate mirrors
-exactly.
+Twin-taxonomy core: `Design_Spine-guideline.md` §2. Host mechanical projection:
 
 ```text
-Cognitive:
-<dkr>/concepts/<relativeScope>/<Concept>/<Concept>-concept.md
-
 Mechanical:
 src/<relativeScope>/<Concept>/mod.rs
 src/<relativeScope>/<Concept>/<OwnedPart>.rs
@@ -85,10 +68,7 @@ pub mod Concept;
 
 ### 2.2 Colocation Means One Semantic Cell
 
-The same Concept coordinate gathers the mechanical matter that changes and must
-be verified together:
-
-- cognitive behavior and intent remain in `<Concept>-concept.md`;
+Colocation core: `Design_Spine-guideline.md` §2.2. Host mechanical matter:
 - Rust state, behavior, Roles, Facts, errors, and adapters remain in the mirrored
   Concept module;
 - private unit tests remain with the module; public Contract tests and owned
@@ -291,7 +271,7 @@ independent lifecycle, translation, platform, or proof obligations earn it.
 
 ### 5.3 Persistence and Transactions
 
-- Persistence is delegated behavior behind an intentional Role.
+- Persistence is delegated behavior behind an intentional Role. (`Design_Spine-guideline.md` §1.1).
 - SQLx/Diesel models, rows, and generated schema may retain required forms/names.
 - Do not distribute query/transaction handles through the domain narrative.
 - Settle transactions at a declared boundary; do not hold database locks across
@@ -299,7 +279,7 @@ independent lifecycle, translation, platform, or proof obligations earn it.
 
 ### 5.4 Configuration and Secrets
 
-- Configuration values are Facts supplied through an owned Contract.
+- Configuration values are Facts supplied through an owned Contract. (`Design_Spine-guideline.md` §1.1).
 - Environment/files/CLI values are untrusted input; parse/validate once at startup
   or an explicit refresh boundary.
 - Keep secret material out of committed configuration, logs, Debug derives, and
@@ -363,10 +343,12 @@ and runtime accidentals are governed by §§1–5.
 | `step Name: { ... }` | inline statements in the enclosing function; keep the step name in the cognitive companion rather than a Rust scope/label that changes visibility/lifetimes |
 | `retry(P) { ... } trap (E e) { ... }` | bounded sync/async loop matching typed `Err(e)`, applying declared backoff through a bound runtime Role, then executing the terminal branch |
 | `emit Event(...) on ch` | `ch.emit(Event { ... })?` through the bound channel instance (`on ch` selects it; omitted = default routing); async channel Role uses `ch.send(Event { ... }).await?` |
-| `test S binds M { verify ... }` (`scenario S refines m`) | `#[cfg(test)] #[allow(non_snake_case)] mod STest { ... }`, binding `M` and correlated to behavior `m`; public Contract cases may live under `tests/` |
+| `test S binds M { verify ... }` (legacy `scenario S refines m`, transitional) | `#[cfg(test)] #[allow(non_snake_case)] mod STest { ... }`, binding `M` and correlated to behavior `m`; public Contract cases may live under `tests/` |
 | `aspect Name { ... }` | owned middleware/interceptor struct implementing the bound framework Role (for example a Tower `Layer`) |
 | `advice around b(...)` | typed middleware/service wrapper preserving behavior `b`'s input/output/error Contract |
 | `proceed(...)` | invoke the bound next/target exactly once (`next.call(args).await` for async middleware) |
+| `module Name uses [Aspect]` | middleware/interceptor registration at the owning lifecycle boundary (e.g. a Tower `Layer`) |
+| `pointcut P = Module.behavior(params) -> Type` / `grant view to [P]` | declared selector (pattern match on the call signature); a grant projects to an explicit view argument |
 
 ## §7 Tests and Resources
 
@@ -409,7 +391,7 @@ and runtime accidentals are governed by §§1–5.
 
 Before accepting Rust design:
 
-- [ ] The Concept companion contains runnable owned behavior and intent.
+- [ ] Shared core checklist (`Design_Spine-guideline.md` §9) satisfied.
 - [ ] The Rust module mirrors the Concept coordinate and exact Concept casing.
 - [ ] The same-named sovereign form owns cohesive state and behavior.
 - [ ] New traits, modules, generics, public items, newtypes, and shared synchronization passed a modular tradeoff.
@@ -458,8 +440,7 @@ The Architect ratified these Rust-specific refinements on 2026-09-19:
   `PascalCase` / `lowerCamelCase`; Rust-required and borrowed names remain
   verbatim, with scoped lint exceptions only.
 
-These decisions are integrated into §§1–5. This section preserves the
-ratification trace and does not duplicate the operative rules.
+These decisions integrate into this host guideline; this section preserves the ratification trace and does not duplicate operative rules (`Design_Spine-guideline.md` §10).
 
 ## §11 Provenance
 

@@ -7,19 +7,11 @@
 
 ## §1 Authority and Boundary
 
-This guideline is a TypeScript host-language projection. It specializes:
-
-- `FLUID-concept.md` for cohesion, Contracts, Fractal Menu choices, and modular tradeoffs;
-- `Modular_Concept-concept.md` for Concepts, Roles, Facts, companion implementations, proof-substrate selection (§7); naming, placement, design, and bounded execution belong to `FLUID_SDLC-concept.md §4`;
-- `FLUID_Pseudocode-protocol.md` for the substrate-neutral grammar and construct spine.
-
-It does not redefine those authorities. When this guideline conflicts with a
-current governing Concept or protocol, the governing source wins and this
-guideline requires refinement.
+This guideline is a TypeScript host-language specialization (Specialized Concept, `INV-OWN-003/005`). Shared authority, boundary, twin-taxonomy core, and shared frames: `Design_Spine-guideline.md` §1–§11 (ruling F1 = A, `INV-FRAG-005`). Host specifics: §1.2 baseline, §2 path projection, §3–§5, §6 translation table, §7–§11.
 
 ### 1.1 Ownership Boundary
 
-FLUID naming authority stops at the ownership boundary.
+Boundary law: `Design_Spine-guideline.md` §1.1. Host application:
 
 - Apply this guideline to TypeScript identities we own and intentionally forge.
 - Preserve borrowed JavaScript, library, generated client, JSON, GraphQL,
@@ -27,11 +19,7 @@ FLUID naming authority stops at the ownership boundary.
   fidelity requires it.
 - Prefer direct use of an authoritative shared contract over a cosmetic local
   interface, DTO, wrapper, or mapper.
-- Translate only when contracts materially differ, and localize that translation
-  at the boundary that owns the difference.
-
-The objective is Babel collapse: remove redundant translation, not foreign
-vocabulary that our system has promised to honor.
+- Translation boundary + Babel collapse: `Design_Spine-guideline.md` §1.1.
 
 ### 1.2 Supported TypeScript Baseline
 
@@ -45,14 +33,9 @@ guideline.
 
 ## §2 Twin Taxonomy and Companion Structure
 
-Every sovereign FLUID Concept has aligned cognitive and mechanical substrates.
-The roots remain physically separate; their relative semantic coordinate mirrors
-exactly at the Concept segment.
+Twin-taxonomy core: `Design_Spine-guideline.md` §2. Host mechanical projection:
 
 ```text
-Cognitive:
-<dkr>/concepts/<relativeScope>/<Concept>/<Concept>-concept.md
-
 Mechanical (atomic ES module-as-Concept):
 src/<organizationRoot>/<relativeScope>/<Concept>.ts
 
@@ -89,10 +72,7 @@ not at the file/folder arity.
 
 ### 2.2 Colocation Means One Semantic Cell
 
-The same Concept coordinate gathers the mechanical matter that changes and must
-be verified together:
-
-- cognitive behavior and intent remain in `<Concept>-concept.md`;
+Colocation core: `Design_Spine-guideline.md` §2.2. Host mechanical matter:
 - TypeScript behavior and state remain in the mirrored Concept module/package;
 - tests and owned fixtures remain in their mirrored roots;
 - external configuration, migrations, generated clients, and borrowed contracts
@@ -302,7 +282,7 @@ separate proof surface earns a boundary.
 
 ### 5.3 Persistence
 
-- Persistence is delegated behavior behind an intentional Role.
+- Persistence is delegated behavior behind an intentional Role. (`Design_Spine-guideline.md` §1.1).
 - ORM entities and generated database types may retain framework-required forms.
 - Do not distribute repository/client calls through the business narrative.
 - Transactions settle at a declared boundary; network and storage effects do not
@@ -310,7 +290,7 @@ separate proof surface earns a boundary.
 
 ### 5.4 Configuration and Secrets
 
-- Configuration values are Facts supplied through an owned Contract.
+- Configuration values are Facts supplied through an owned Contract. (`Design_Spine-guideline.md` §1.1).
 - Environment variables and configuration payloads are untrusted runtime input;
   validate once at startup or the refresh boundary.
 - Keep secret material outside committed configuration and browser bundles.
@@ -361,10 +341,12 @@ and framework accidentals are governed by §§1–5 above.
 | `step Name: { ... }` | inline statements in the enclosing function; keep the step name in the cognitive companion rather than a structural comment/scope |
 | `retry(P) { ... } trap (E e) { ... }` | bounded async loop using declared attempts/backoff, `await delay(...)`, typed catch narrowing, and terminal rethrow/branch |
 | `emit Event(...) on ch` | `ch.emit(Event)` through the bound channel instance (`on ch` selects it; omitted = default routing) |
-| `test S binds M { verify ... }` (`scenario S refines m`) | `test("S", async () => { ... })` in `<Concept>.test.ts`, binding `M` and correlated to behavior `m` |
+| `test S binds M { verify ... }` (legacy `scenario S refines m`, transitional) | `test("S", async () => { ... })` in `<Concept>.test.ts`, binding `M` and correlated to behavior `m` |
 | `aspect Name { ... }` | higher-order function `function Name(target) { return wrapped; }` or middleware object when lifecycle state is owned |
 | `advice around b(...)` | typed wrapper that receives behavior `b`, preserves its parameter/return Contract, and invokes it once |
 | `proceed(...)` | `return target(...args)` (or `await target(...args)` for an async behavior) |
+| `module Name uses [Aspect]` | higher-order wrapper / middleware registration at the boundary |
+| `pointcut P = Module.behavior(params) -> Type` / `grant view to [P]` | declared selector function; a grant projects to an explicit view argument |
 
 TypeScript has no portable compile-time `nameof`, structured stack API, or
 runtime type enforcement. The diagnostic/stable-identity distinction and runtime
@@ -414,7 +396,7 @@ or external schemas merely to make directory trees look identical.
 
 Before accepting TypeScript design:
 
-- [ ] The Concept companion contains runnable owned behavior and intent.
+- [ ] Shared core checklist (`Design_Spine-guideline.md` §9) satisfied.
 - [ ] The TypeScript module/package mirrors the Concept coordinate and casing.
 - [ ] The same-named sovereign unit owns cohesive state and behavior.
 - [ ] Atomic module-to-package promotion preserves one home and public imports.
@@ -453,8 +435,7 @@ The Architect ratified these TypeScript-specific refinements on 2026-09-19:
   precision Decimal Contract parsed from strings; scaled integers require a
   bounded domain-owned scale Contract; binary `number` is not `Dec`.
 
-These decisions are integrated into §§1–3. This section preserves the
-ratification trace and does not duplicate the operative rules.
+These decisions integrate into this host guideline; this section preserves the ratification trace and does not duplicate operative rules (`Design_Spine-guideline.md` §10).
 
 ## §11 Provenance
 

@@ -8,30 +8,18 @@
 
 ## §1 Authority and Boundary
 
-This guideline is a Kotlin host-language projection. It specializes:
-
-- `FLUID-concept.md` for cohesion, Contracts, Fractal Menu choices, and modular tradeoffs;
-- `Modular_Concept-concept.md` for Concepts, Roles, Facts, companion implementations, proof-substrate selection (§7); naming, placement, design, and bounded execution belong to `FLUID_SDLC-concept.md §4`;
-- `FLUID_Pseudocode-protocol.md` for the substrate-neutral grammar and construct spine.
-
-It does not redefine those authorities. When this guideline conflicts with a
-current governing Concept or protocol, the governing source wins and this
-guideline requires refinement.
+This guideline is a Kotlin host-language specialization (Specialized Concept, `INV-OWN-003/005`). Shared authority, boundary, twin-taxonomy core, and shared frames: `Design_Spine-guideline.md` §1–§11 (ruling F1 = A, `INV-FRAG-005`). Host specifics: §1.2 baseline, §2 path projection, §3–§5, §6 translation table, §7–§11.
 
 ### 1.1 Ownership Boundary
 
-FLUID naming authority stops at the ownership boundary.
+Boundary law: `Design_Spine-guideline.md` §1.1. Host application:
 
 - Apply this guideline to Kotlin identities we own and intentionally forge.
 - Preserve borrowed Java/Kotlin, library, generated client, JSON, database, REST,
   Android, and shared-model vocabulary exactly when contract fidelity requires it.
 - Prefer direct use of an authoritative shared contract over a cosmetic data
   class, wrapper, mapper, or typealias.
-- Translate only when contracts materially differ, and localize that translation
-  at the boundary that owns the difference.
-
-The objective is Babel collapse: remove redundant translation, not foreign
-vocabulary that our system has promised to honor.
+- Translation boundary + Babel collapse: `Design_Spine-guideline.md` §1.1.
 
 ### 1.2 Supported Kotlin Profile
 
@@ -46,14 +34,9 @@ mappings explicitly rather than silently treating them as universal Kotlin.
 
 ## §2 Twin Taxonomy and Companion Structure
 
-Every sovereign FLUID Concept has aligned cognitive and mechanical substrates.
-The roots remain physically separate; their relative semantic coordinate mirrors
-exactly.
+Twin-taxonomy core: `Design_Spine-guideline.md` §2. Host mechanical projection:
 
 ```text
-Cognitive:
-<dkr>/concepts/<relativeScope>/<Concept>/<Concept>-concept.md
-
 Mechanical:
 src/main/kotlin/<organizationRoot>/<relativeScope>/<Concept>/<Concept>.kt
 
@@ -84,10 +67,7 @@ same Concept cell; file count does not define modularity.
 
 ### 2.2 Colocation Means One Semantic Cell
 
-The same Concept coordinate gathers the mechanical matter that changes and must
-be verified together:
-
-- cognitive behavior and intent remain in `<Concept>-concept.md`;
+Colocation core: `Design_Spine-guideline.md` §2.2. Host mechanical matter:
 - Kotlin state, behavior, Roles, Facts, extensions, and owned adapters remain in
   the mirrored Concept package;
 - tests and owned fixtures remain in their mirrored roots;
@@ -270,7 +250,7 @@ translation, or a separate proof surface earns it.
 
 ### 5.3 Persistence and Serialization
 
-- Persistence is delegated behavior behind an intentional Role.
+- Persistence is delegated behavior behind an intentional Role. (`Design_Spine-guideline.md` §1.1).
 - JPA/ORM entities and serializers may retain framework-required forms, openness,
   constructors, annotations, and names.
 - Do not distribute repository/session calls through the business narrative.
@@ -278,7 +258,7 @@ translation, or a separate proof surface earns it.
 
 ### 5.4 Configuration and Secrets
 
-- Configuration values are Facts supplied through an owned Contract.
+- Configuration values are Facts supplied through an owned Contract. (`Design_Spine-guideline.md` §1.1).
 - Environment/configuration payloads and Java property bindings require boundary
   validation despite Kotlin nullability declarations.
 - Keep secrets outside committed configuration and fail closed for required
@@ -331,10 +311,12 @@ ownership-bound naming, and framework accidentals are governed by §§1–5.
 | `step Name: { ... }` | inline statements in the enclosing function; retain the step name in the cognitive companion rather than a structural scope/comment |
 | `retry(P) { ... } trap (E e) { ... }` | bounded suspend loop using declared attempts and `delay(...)`; immediately rethrow `CancellationException`; execute terminal trap/rethrow after exhaustion |
 | `emit Event(...) on ch` | `ch.emit(Event(...))` through the bound channel instance (`on ch` selects it; omitted = default routing); a suspending channel uses `ch.send(Event(...))` |
-| `test S binds M { verify ... }` (`scenario S refines m`) | JVM test `@Nested inner class STest` binding `M` and correlated to behavior `m` |
+| `test S binds M { verify ... }` (legacy `scenario S refines m`, transitional) | JVM test `@Nested inner class STest` binding `M` and correlated to behavior `m` |
 | `aspect Name { ... }` | JVM/Spring `@Aspect @Component class Name`; non-Spring profiles use an earned higher-order interceptor Role |
 | `advice around b(...)` | typed Around Advice/interceptor preserving behavior `b`'s signature |
 | `proceed(...)` | `joinPoint.proceed(args)` for AspectJ; otherwise invoke the bound target once |
+| `module Name uses [Aspect]` | Spring `@Aspect` wiring (AspectJ) or an earned interceptor Role |
+| `pointcut P = Module.behavior(params) -> Type` / `grant view to [P]` | AspectJ `@Pointcut` expression or a declared selector; a grant projects to an explicit view argument |
 
 ## §7 Tests and Resources
 
@@ -376,7 +358,7 @@ ownership-bound naming, and framework accidentals are governed by §§1–5.
 
 Before accepting Kotlin design:
 
-- [ ] The Concept companion contains runnable owned behavior and intent.
+- [ ] Shared core checklist (`Design_Spine-guideline.md` §9) satisfied.
 - [ ] The Kotlin package/file mirrors the Concept coordinate and casing.
 - [ ] The same-named sovereign unit owns cohesive state and behavior.
 - [ ] New Roles, packages, value classes, extensions, and public types passed a modular tradeoff.
@@ -415,8 +397,7 @@ The Architect ratified these Kotlin-specific refinements on 2026-09-19:
 - **`KG-D9` — Coroutine lifecycle:** structured concurrency, lifecycle-owned
   scope/dispatcher, cancellation preservation, and no `GlobalScope` for owned work.
 
-These decisions are integrated into §§1–5. This section preserves the
-ratification trace and does not duplicate the operative rules.
+These decisions integrate into this host guideline; this section preserves the ratification trace and does not duplicate operative rules (`Design_Spine-guideline.md` §10).
 
 ## §11 Provenance
 

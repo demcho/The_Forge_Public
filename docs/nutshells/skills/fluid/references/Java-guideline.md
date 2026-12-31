@@ -5,30 +5,18 @@
 
 ## §1 Authority and Boundary
 
-This guideline is a Java host-language projection. It specializes:
-
-- `FLUID-concept.md` for cohesion, Contracts, Fractal Menu choices, and modular tradeoffs;
-- `Modular_Concept-concept.md` for Concepts, Roles, Facts, companion implementations, proof-substrate selection (§7); naming, placement, design, and bounded execution belong to `FLUID_SDLC-concept.md §4`;
-- `FLUID_Pseudocode-protocol.md` for deterministic Java translation.
-
-It does not redefine those authorities. When this guideline conflicts with a
-current governing Concept or protocol, the governing source wins and this
-guideline requires refinement.
+This guideline is a Java host-language specialization (Specialized Concept, `INV-OWN-003/005`). Shared authority, boundary, twin-taxonomy core, and shared frames: `Design_Spine-guideline.md` §1–§11 (ruling F1 = A, `INV-FRAG-005`). Host specifics: §1.2 baseline, §2 path projection, §3–§5, §6 translation table, §7–§11.
 
 ### 1.1 Ownership Boundary
 
-FLUID naming authority stops at the ownership boundary.
+Boundary law: `Design_Spine-guideline.md` §1.1. Host application:
 
 - Apply this guideline to Java identities we own and intentionally forge.
 - Preserve borrowed Java, library, legacy, JSON, XML, database, REST, generated
   schema, and shared-model vocabulary exactly when contract fidelity requires it.
 - Prefer direct use of an authoritative shared contract over a cosmetic local
   DTO, wrapper, or mapper.
-- Translate only when contracts materially differ, and localize that translation
-  at the boundary that owns the difference.
-
-The objective is Babel collapse: remove redundant translation, not foreign
-vocabulary that our system has promised to honor.
+- Translation boundary + Babel collapse: `Design_Spine-guideline.md` §1.1.
 
 ### 1.2 Supported Java Baseline
 
@@ -40,14 +28,9 @@ it does not silently weaken this guideline.
 
 ## §2 Twin Taxonomy and Companion Structure
 
-Every sovereign FLUID Concept has aligned cognitive and mechanical substrates.
-The roots remain physically separate; their relative semantic coordinate
-mirrors exactly.
+Twin-taxonomy core: `Design_Spine-guideline.md` §2. Host mechanical projection:
 
 ```text
-Cognitive:
-<dkr>/concepts/<relativeScope>/<Concept>/<Concept>-concept.md
-
 Mechanical:
 src/main/java/<organizationRoot>/<relativeScope>/<Concept>/<Concept>.java
 
@@ -90,10 +73,7 @@ public final class Concept {
 
 ### 2.2 Colocation Means One Semantic Cell
 
-The same Concept coordinate gathers the mechanical matter that changes and must
-be verified together. Physical Markdown/Java adjacency is not required:
-
-- cognitive behavior and intent remain in `<Concept>-concept.md`;
+Colocation core: `Design_Spine-guideline.md` §2.2. Host mechanical matter:
 - Java behavior and state remain in the mirrored Concept package;
 - tests and owned fixtures remain in their mirrored roots;
 - external configuration, migrations, and borrowed contracts remain with their
@@ -208,7 +188,7 @@ create an annotation-free wrapper or adapter merely to satisfy layering style.
 
 ### 5.3 Persistence
 
-- Persistence is delegated behavior behind an intentional Role.
+- Persistence is delegated behavior behind an intentional Role. (`Design_Spine-guideline.md` §1.1).
 - JPA entities and repositories may retain framework-required forms and names.
 - Do not distribute repository calls throughout the business narrative.
 - Transactions settle at a declared boundary; remote calls and database locks
@@ -216,7 +196,7 @@ create an annotation-free wrapper or adapter merely to satisfy layering style.
 
 ### 5.4 Configuration and Refresh
 
-- Configuration values are Facts supplied through an owned Contract.
+- Configuration values are Facts supplied through an owned Contract. (`Design_Spine-guideline.md` §1.1).
 - Spring properties, refresh annotations, and configuration clients are
   delivery mechanisms, not semantic owners.
 - Keep secret material outside committed configuration.
@@ -256,10 +236,12 @@ naming, and Spring accidentals are governed by §§1–5 above.
 | `step Name: { ... }` | inline statements in the enclosing method; keep the step name in the cognitive companion rather than a structural comment |
 | `retry(P) { ... } trap (E e) { ... }` | Resilience4j `Decorators.ofSupplier(...)` using the declared retry policy and terminal exception branch |
 | `emit Event(...) on ch` | `ch.publishEvent(new Event(...));` through the bound channel instance (`on ch` selects it; omitted = default routing) |
-| `test S binds M { verify ... }` (`scenario S refines m`) | unit/integration test class or `@Nested class STest` binding `M` and verifying behavior `m` |
+| `test S binds M { verify ... }` (legacy `scenario S refines m`, transitional) | unit/integration test class or `@Nested class STest` binding `M` and verifying behavior `m` |
 | `aspect Name { ... }` | `@Aspect @Component public class Name` |
 | `advice around b(...)` | typed Around Advice interceptor for behavior `b` |
 | `proceed(...)` | `joinPoint.proceed(args)` |
+| `module Name uses [Aspect]` | `@Aspect @Component` registration via Spring/AspectJ container wiring; `attach` → advised bean |
+| `pointcut P = Module.behavior(params) -> Type` / `grant view to [P]` | AspectJ `@Pointcut` expression or a declared selector bean; a grant projects to an explicit view argument/lens |
 
 ## §7 Tests and Resources
 
@@ -305,7 +287,7 @@ to make directory trees look identical.
 
 Before accepting Java/Spring design:
 
-- [ ] The Concept companion contains runnable owned behavior and intent.
+- [ ] Shared core checklist (`Design_Spine-guideline.md` §9) satisfied.
 - [ ] The Java cell mirrors the Concept coordinate and exact Concept casing.
 - [ ] The same-named sovereign type owns cohesive state and behavior.
 - [ ] New Roles, packages, and public types passed a modular tradeoff.
@@ -331,8 +313,7 @@ The Architect ratified these Java-specific refinements on 2026-09-19:
   type when they bind its existing lifecycle or boundary; a thin adapter is
   extracted only when an independent boundary is earned.
 
-These decisions are integrated into §§2, 3, and 5. This section preserves the
-ratification trace and does not duplicate the operative rules.
+These decisions integrate into this host guideline; this section preserves the ratification trace and does not duplicate operative rules (`Design_Spine-guideline.md` §10).
 
 ## §11 Provenance
 

@@ -2,7 +2,7 @@
 
 **From defensive fragmentation to generative modular cohesion.**
 
-**Last_Synced:** 2026-12-15
+**Last_Synced:** 2026-12-30
 
 *A self-contained, pragmatic primer and working model — for an engineer or a knowledge worker, human or model. The key guidelines are stated up front as* **axioms**, *then applied with the instruments, gates, attention/recall disciplines, and worked examples across both code and knowledge. The* ***why****, the full proofs, and the deeper ontology live in the* **references**: *this document is the complete working model, not the full historical argument.*
 
@@ -82,6 +82,8 @@ Two crises frame the shift.
 > **The result:** *Everyone owns a tool; nobody owns the Concept.* When a leader asks, *"What are our exact rules for a partial refund right now?"*, the team has to hold a two-hour archaeological meeting across four tools just to reconstruct the answer.
 
 > **The inversion.** SOLID taught us to split by default, blind to the fact that breaking a cohesive module is often far worse than keeping it whole. FLUID keeps cohesive context together so verification is immediate, cellular, and clear. We optimize for the **speed of proof, not the speed of typing**.
+
+> **Rescue the pioneers.** FLUID restores what the primary sources meant before the slogans drifted: DeMarco's (1979, pp. 310–311) warning that dividing cohesive elements raises coupling and lowers readability, and Meyer's (1988, pp. 57/60) two-sided permission to improve modules under bounded conditions. We consult the founder at the cited page, never a saying of a saying.
 
 > **Deeper reading:** the FLUID Manifesto, *The Two Crises*; `Appendix M — The Second Software Crisis`.
 
@@ -297,7 +299,7 @@ In FLUID there is no split between "the people who manage requirements," "the pe
 | Role | What They Own & Ratify |
 | :--- | :--- |
 | **1. Product Leader** | Owns the **Why**, business value, scope boundaries, and ratifies **Requirements** & final **Acceptance**. |
-| **2. Architecture / Knowledge Leader** *(Canonical Roles: **Architect** & **Custodian**; DAMA: **Knowledge Architect** & **Knowledge Manager / Data Steward**)* | The **Architect** designs Concept Boundaries, Ontology, and Glossary (`Concise Names`) and ratifies structural distinctions; the **Custodian** stewards the GitHub SSOT, vocabulary completeness, trace discipline, and review-gated Confluence/SharePoint projections (responsibility without arbitrary scope ownership). |
+| **2. Architecture / Knowledge Leader** *(Canonical Roles: **Architect** *(Master of Distinctions)* & **Custodian**; DAMA: **Knowledge Architect** & **Knowledge Manager / Data Steward** — analogy)* | The **Architect** designs Concept Boundaries, Ontology, and Glossary (`Concise Names`) and ratifies structural distinctions; owns the **projection rule** — one living truth generates code, docs, decks; realign the view, never keep competing copies. The **Custodian** stewards the GitHub SSOT, vocabulary completeness, trace discipline, and review-gated Confluence/SharePoint projections (responsibility without arbitrary scope ownership). |
 | **3. Project / Flow Leader** | Owns the **6-Flow Intake Routing**, **Kanban WIP Limits** (`1` active focus per actor), milestone pacing, and unblocking. |
 | **4. Execution / Development Leader** | Owns turning the agreed Concept specification into working reality (processes, documents, or code). |
 | **5. Verification / Quality Leader** | Owns the **Conditions of Satisfaction** and proves that the result works on real cases and real data (not wishful thinking). |
@@ -308,6 +310,24 @@ In FLUID there is no split between "the people who manage requirements," "the pe
 ## 8. The FLUID SDLC — intake, naming, and verification
 
 Because every software class, DKR specification, commitment (`-commitment.md`), and project (`-project.md`) is a `Modular_Concept`, FLUID unifies project delivery and software engineering into one lifecycle. (The `0D · 1D · 2D · 3D` Knowledge-Time geometry is §6.1.)
+
+**The SDLC v2 distinctions (light lens).** One canonical core, two depths (light for PMs/broader audiences; technical for engineers/architects — same distinctions, never contradiction; source: `products/FLUID/SDLC/SDLC_v2_Distinction_Matrix.md`):
+
+| # | Distinction | In practice |
+| :-: | :-- | :-- |
+| 1 | **Two crises** | Writing got cheap; proving it right got expensive — optimize for speed of proof. |
+| 2 | **Silos** | Everyone owns a tool; nobody owns the Concept — chat, tickets, wikis, code each speak a dialect. |
+| 3 | **Split-by-default reflex** | Splitting by default multiplies coordination cost and hides the whole; keep intent, data, behavior together until a gate earns a split. |
+| 4 | **Rescue the pioneers** | Restore what DeMarco (1979) and Meyer (1988) actually meant — read the founder at the cited page. |
+| 5 | **Naming** | A good name is a gravity well in the problem's own language; bad names become dumping grounds or forced splits. |
+| 6 | **S → F** | Fluid Cohesion: keep intent, data, behavior together; split only when a tradeoff earns it. |
+| 7 | **Metrics** | `CC` / `D` / `Lᵥ` are a methodology (`Read as:` captions); human bounds Miller/Cowan; LLM metrics measured per model/cohort; delivery data overrides claims. |
+| 8 | **O → L** | Living Contracts: built to improve, not frozen in stone. |
+| 9 | **Living Documents** | Plain-English intent + modular concepts in one malleable document; modular ≠ split. |
+| 10 | **Cohesive verification families + agreed DoD** | Think first; agree what Done means; prove in iron; Client accepts — CM1–CM3, CCT/PT/AT, `Provider Done ≠ Client Accepted` (§8.3). |
+| 11 | **Projections / Architect role** | One living truth generates code, docs, decks; realign the view, never keep competing copies; the Architect is Master of Distinctions. |
+| 12 | **One language (SDD + DDD + TDD)** | Write the spec first, model the domain, test first — one shared language (§8.4). |
+| 13 | **Pilot** | A/B pilot removed from source docs (Author ruling 2026-12-29); any future pilot is a proposal with measures/decision rule, not a result. |
 
 ### 8.1 The 6-Flow Intake Router & Tailored Development Case
 
@@ -336,6 +356,17 @@ When creating or overhauling a process, specification, or module — especially 
 6. **Step 6 — Write the Linear Script & Run the Aloud Homonym Check (`T6`):** Write the process from top to bottom as a clean, readable script of steps, rules, and agreements (1D Pseudocode; `test Name binds Module` over `UC-*` cases). Then **read it aloud as a dialogue**: if the same word carries two meanings in two places, fix the name immediately. *(Prevents Ambiguity; closes `VG-6`.)*
 7. **Step 7 — Verify Against Real Scenarios (`T7`):** Walk concrete test scenarios (happy paths and failure cases) against the specification and **real outcomes** — real collaborators, real persistence, real contract invariants — before declaring the work accepted (`VG-7` Iron Proof), over mocks that verify hollow shells. *(Guarantees Unbroken Trust.)*
 
+**Canonical task cycle (phase = focus default; tasks revisitable; no effort quotas/RUP percentages).** `T1–T7` is the modeling/naming spine; the lifecycle work itself is organized under four CfA phases and canonical `<CfA_Phase>.<Task>` activities:
+
+| CfA phase | Canonical tasks (focus defaults) | Exit / evidence |
+| :--- | :--- | :--- |
+| **Preparation** | `Preparation.IntentScope` · `Preparation.OntologyDiscovery` · `Preparation.CohesionContracts` · `Preparation.ConceptualDesign` · `Preparation.ExploratoryProjection` (POC/code probes allowed as non-authoritative sandbox) | full conceptual model + verification design + draft Conceptual Cohesive Tests → **CM1 Concept Baseline** |
+| **Negotiation** | `Negotiation.ScopeReview` · `Negotiation.DoDAgreement` · `Negotiation.ProjectionReview` | Client+Provider agree **DoD** (CCT test set + acceptance criteria + projection requirements) → **CM2 Projection-Ready Concept** (no committed projection before CM2) |
+| **Execution** | `Execution.GapClosure` · `Execution.ProjectionDelivery` | concept first on any semantic gap; deliver committed projections + **Projection Tests** (code first-class `Mixed`) → Provider Done |
+| **Acceptance** | *(no authoring task — Client authority)* | **Acceptance Tests** in the Client context → `Accept` (or reopen tasks/iterate) → **CM3 Accepted Solution** |
+
+**Concept sovereignty & two-viewpoint rule:** committed projections never evolve independently of the concept — a semantic change starts in the concept, is re-verified/re-certified, then projected; exploratory POCs are non-authoritative sandbox probes. **Provider Done ≠ Client Accepted**; Client acceptance may reopen Execution/Preparation tasks.
+
 ### 1.a Naming & Escalation (`Naming-protocol.md` — Tier-0 alongside the Five Guidelines)
 
 > **A distinction is a naming act that creates reality.** Naming is the primary operational act of architecture, not cosmetic labeling.
@@ -348,9 +379,19 @@ When creating or overhauling a process, specification, or module — especially 
   - **Tier 3 — Outer-Edge Only:** `Repository`, `Config`, `Filter` (permitted only at actual system outer edges, never as domain-core buckets).
   Run the **4-Rung Origination Ladder** in strict order: **1. Native Domain → 2. Compose [primary evolutionary engine] → 3. Borrow → 4. Creative / Figurative / New Words** (crystallized on promotion). Verify at three moments: `T4` Intent before naming · `T5` neutral numbered alternatives with tradeoffs, `[RECOMMENDED]`, `Combined Recommendation`, and `Architect decision: pending` (unratified names stay provisional) · `T6` Aloud Homonym Check + Focal Reasonability Check (`E = 1` skippability).
 
-### 8.3 Dual-Substrate Verification (`VG-6` + `VG-7`)
+### 8.3 Cohesive Verification Families (`CCT` · `PT` · `AT` — `Cognitive | Mixed`)
 
-Group behavior with neutral tokens before Deferred Concise Naming (`T1–T5`), walk `test Name binds Module` (`UC-*`) on 1D Pseudocode (`T6/VG-6` cognitive walk), and prove on **real iron** (`T7/VG-7`) — over mocks that verify hollow shells. A Cohesive Module keeps exclusive authority over the *writes* and exposes unlimited read projections; tests assert the real state delta and the emitted event traces, not a simulated double.
+Verification is not a single gate — it is three **phase-agnostic activity families**, each executed in a declared evidence mode (`Cognitive` = whole-reading/reasoning validation; `Mixed` = cognitive validation + mechanical assertions/proofs) and a declared viewpoint (`Provider` · `Client` · `Joint`):
+
+| Family (`Verification.*`) | What it verifies | Mode & viewpoint | When / evidence |
+| :--- | :--- | :--- | :--- |
+| **Conceptual Cohesive Test** (`Verification.ConceptualCohesiveTest`) | The **concept as a whole** — intent fit, Contract/trinity integrity, invariants, contradiction/tension resolution, cross-module cohesion, continuity, boundary cases | `Cognitive` or `Mixed`; Provider (or Joint) vs agreed **DoD** | Mandatory **CM2 pre-projection boundary** (`T6/VG-6`); iterative until pass; failure re-enters conceptual design |
+| **Projection Test** (`Verification.ProjectionTest`) | Each **projection** against the certified concept — code, diagram, presentation, infographic, documentation, guideline, HTML; traceability, legend, reader fidelity, no drift | `Cognitive` (narrative/visual) or `Mixed` (code first-class: compile + mechanical/behavioral proof + cognitive trace); Provider/Joint | During `Execution.ProjectionDelivery`, after CCT certification; projections never outrun the certified concept |
+| **Acceptance Test** (`Verification.AcceptanceTest`) | The **delivered outcome** in the Client context against Intent/Scope/Conditions of Satisfaction and dissemination criteria | `Cognitive` or `Mixed`; **Client** viewpoint | At Execution → Acceptance; yields `Accept` or reopens the relevant projection/concept task |
+
+**Agreed DoD & two-viewpoint rule:** at Negotiation the Client and Provider agree the **Definition of Done** — the CCT test set, acceptance criteria, and projection requirements/verification. **Provider Done ≠ Client Accepted** (`INV-SDLC-019/020`): Provider verification proves against the DoD; Client Acceptance verifies the outcome. Maturity labels (not gate IDs): **CM1 Concept Baseline** → **CM2 Projection-Ready Concept** → **CM3 Accepted Solution**; CfA gates remain the authority gates.
+
+**Real-iron anchors (`VG-6` + `VG-7`).** Group behavior with neutral tokens before Deferred Concise Naming (`T1–T5`), walk `test Name binds Module` (`UC-*`) on 1D Pseudocode (`T6/VG-6` cognitive walk), and prove on **real iron** (`T7/VG-7`) — over mocks that verify hollow shells. A Cohesive Module keeps exclusive authority over the *writes* and exposes unlimited read projections; tests assert the real state delta and the emitted event traces, not a simulated double.
 
 - **Unified Module Ontology (`Modular_Concept §1–§4`):** Every module declaration introduces a definition face (`PascalCase`) and default singleton cell (`lowerCamelCase`, `INV-UMO-001`). **Structural Dyad:** `refines` governs single lineage; `binds` governs composition and scope conduit (prohibit `implements`/`plays`). **State / Fact / Event Triad:**
   - `entity` = owned mutable state (local scope encapsulation, no public setter leaks, mutable-by-default working collections `INV-LLP-007/008`, Fact snapshots at Contract boundaries);
@@ -360,7 +401,17 @@ Group behavior with neutral tokens before Deferred Concise Naming (`T1–T5`), w
 
 Where real iron is impractical, the **Collaborator Fidelity Hierarchy** prices the substitute: (1) integral execution with **real components** (live DB, real services); (2) **deterministic, contract-locked fakes at cold boundaries** (`D = 22`) — contract-locked, not scriptable substitutes; (3) **mocks & stubs, strictly last resort**, with the resulting proof boundary reported honestly. A cognitive PASS at `VG-6` never substitutes for mechanical proof at `VG-7` (Non-Substitution Law). *(Modular_Attention-paper §10; `Modular_Concept-concept.md §7.1`, `INV-MCC-018`.)*
 
-> **Deeper reading:** `Modular_Attention-paper §10` (Iron Proof / the Modular Test — real collaborators, no mocks); `Modular_Concept-concept.md §7.1` (Collaborator Fidelity Hierarchy, `INV-MCC-018`); `FLUID_Pseudocode-protocol.md`.
+### 8.4 One Living Language: SDD + DDD + TDD
+
+The three industry practices are rescued as **one language**, not three workflows with mapping tax:
+
+- **SDD (Spec-Driven Development):** write the specification first — in FLUID, specifications *are* the living **Conceptual Model** (`*-concept.md`); downstream artifacts are projections.
+- **DDD (Domain-Driven Design):** model the problem domain in its own language — the Concept *is* the domain model, with Contracts, Lenses, Invariants, and Events.
+- **TDD (Test-Driven Development):** test first — but first-citizen tests are the **Conceptual Cohesive Tests** (`Cognitive|Mixed`) on the concept, followed by **Projection Tests** (code first-class `Mixed`) and **Acceptance Tests** in the Client context.
+
+**Concept sovereign; zero mapping tax; full names first.** A projection is rebuilt from the certified concept — never a competing source of truth; code, diagrams, docs, decks, guidelines, and HTML are deterministic/reader projections; any semantic change updates the concept first and re-certifies (CM2) before re-projection.
+
+> **Deeper reading:** `FLUID_SDLC-concept.md §4.5` (`INV-SDLC-019/020`); `Modular_Concept-concept.md §7.0`; `Document-concept.md §3.1`; `SDLC_v2_Distinction_Matrix.md`; `Modular_Attention-paper §10` (Iron Proof / the Modular Test — real collaborators, no mocks); `Modular_Concept-concept.md §7.1` (Collaborator Fidelity Hierarchy, `INV-MCC-018`); `FLUID_Pseudocode-protocol.md`.
 
 ---
 
@@ -451,7 +502,9 @@ Same polynomial time for the two good ones; the differentiator is **memory** —
 
 ---
 
-## 10. The Verification Triad
+## 10. The Verification Cost Triad (Complexity · Comments · Understanding)
+
+> This is the **cost model** of verification latency (`Lᵥ`) — three coupled *levers*. It is distinct from the three cohesive verification **test families** (Conceptual Cohesive Tests · Projection Tests · Acceptance Tests) defined in §8.3.
 
 Verification has three levers, and they are **coupled**, not independent. Write the cost as one function:
 
@@ -490,6 +543,7 @@ The claims here are not all of one kind; we grade them openly.
 - **Self-Evident.** Generation is now nearly free, verification is not; fragmentation raises verification cost, cohesion lowers it. Argued from first principles, no statistics required. This is the substance.
 - **Industry Evidence.** The decay of the craft is documented by independent sources, each backing one specific claim: Lientz & Swanson (1980) — maintenance dominates software cost (change/verify, not type, is the real cost); Albrecht (1979) — output should be measured by function (function points), not lines; DeMarco (1979) — dividing cohesive elements increases coupling and decreases readability (the "you pay twice" law); Meyer (1988) — five modularity criteria (`Decomposability`, `Composability`, `Understandability`, `Continuity`, `Protection`) bridged across `Module ≡ Concept`.
 - **Early Tries.** The Forge's own measured collapses (agent-boot Cognitive Complexity ~150×; boot Verification Latency ~12.5× in tool-call count) are **n = 1** self-measurements — real, but single-system. They are shared *with the full replication protocol* so you can reproduce them.
+- **Pilot discipline.** Controlled A/B piloting was removed from the SDLC source docs (Author ruling 2026-12-29); any future pilot is a **proposal** with explicit measures and a decision rule — never a reported result. Delivery data overrides claims.
 
 > **Our formulas and thresholds are calibrated hypotheses, not dogmas. Test them on your own systems — your data overrides our claims.**
 

@@ -8,19 +8,11 @@
 
 ## §1 Authority and Boundary
 
-This guideline is a C++ host-language projection. It specializes:
-
-- `FLUID-concept.md` for cohesion, Contracts, Fractal Menu choices, and modular tradeoffs;
-- `Modular_Concept-concept.md` for Concepts, Roles, Facts, companion implementations, proof-substrate selection (§7); naming, placement, design, and bounded execution belong to `FLUID_SDLC-concept.md §4`;
-- `FLUID_Pseudocode-protocol.md` for the substrate-neutral grammar and construct spine.
-
-It does not redefine those authorities. When this guideline conflicts with a
-current governing Concept or protocol, the governing source wins and this
-guideline requires refinement.
+This guideline is a Cpp host-language specialization (Specialized Concept, `INV-OWN-003/005`). Shared authority, boundary, twin-taxonomy core, and shared frames: `Design_Spine-guideline.md` §1–§11 (ruling F1 = A, `INV-FRAG-005`). Host specifics: §1.2 baseline, §2 path projection, §3–§5, §6 translation table, §7–§11.
 
 ### 1.1 Ownership Boundary
 
-FLUID naming authority stops at the ownership boundary.
+Boundary law: `Design_Spine-guideline.md` §1.1. Host application:
 
 - Apply this guideline to C++ identities we own and intentionally forge.
 - Preserve borrowed standard/vendor libraries, C/FFI/ABI, generated bindings,
@@ -28,11 +20,7 @@ FLUID naming authority stops at the ownership boundary.
   exactly when contract fidelity requires it.
 - Prefer direct use of an authoritative shared contract over a cosmetic local
   interface, DTO, wrapper, adapter, typedef, or conversion chain.
-- Translate only when contracts materially differ, and localize that translation
-  at the boundary that owns the difference.
-
-The objective is Babel collapse: remove redundant translation, not foreign
-vocabulary that our system has promised to honor.
+- Translation boundary + Babel collapse: `Design_Spine-guideline.md` §1.1.
 
 ### 1.2 Supported C++ Baseline
 
@@ -49,14 +37,9 @@ this guideline.
 
 ## §2 Twin Taxonomy and Companion Structure
 
-Every sovereign FLUID Concept has aligned cognitive and mechanical substrates.
-The roots remain physically separate; their relative semantic coordinate mirrors
-exactly.
+Twin-taxonomy core: `Design_Spine-guideline.md` §2. Host mechanical projection:
 
 ```text
-Cognitive:
-<dkr>/concepts/<relativeScope>/<Concept>/<Concept>-concept.md
-
 Mechanical public Contract:
 include/<organizationRoot>/<relativeScope>/<Concept>/<Concept>.hpp
 
@@ -88,10 +71,7 @@ templates, inlining, build, ABI, or distribution constraints.
 
 ### 2.2 Colocation Means One Semantic Cell
 
-The same Concept coordinate gathers the mechanical matter that changes and must
-be verified together:
-
-- cognitive behavior and intent remain in `<Concept>-concept.md`;
+Colocation core: `Design_Spine-guideline.md` §2.2. Host mechanical matter:
 - public C++ Contract and implementation remain in mirrored include/src cells;
 - embedded Roles, Facts, errors, templates, private helpers, and adapters remain
   with the owning Concept;
@@ -316,7 +296,7 @@ isolation, ABI, lifecycle, translation, platform, or proof obligations earn it.
 
 ### 5.3 Persistence and Transactions
 
-- Persistence is delegated behavior behind an intentional Role.
+- Persistence is delegated behavior behind an intentional Role. (`Design_Spine-guideline.md` §1.1).
 - ORM/database records may retain library/schema-required shapes and names.
 - Do not distribute connection/transaction handles throughout domain behavior.
 - Settle transactions at a declared boundary; do not hold locks/transactions
@@ -324,7 +304,7 @@ isolation, ABI, lifecycle, translation, platform, or proof obligations earn it.
 
 ### 5.4 Configuration and Secrets
 
-- Configuration values are Facts supplied through an owned Contract.
+- Configuration values are Facts supplied through an owned Contract. (`Design_Spine-guideline.md` §1.1).
 - CLI/env/file/service values are untrusted; parse and validate once at startup or
   an explicit refresh boundary.
 - Keep secrets outside committed files, logs, core dumps, and diagnostic output;
@@ -385,10 +365,12 @@ and framework/build accidentals are governed by §§1–5.
 | `step Name: { ... }` | inline statements in the enclosing function; keep the step name in the cognitive companion rather than a synthetic scope/comment |
 | `retry(P) { ... } trap (E e) { ... }` | bounded loop matching typed expected/error or declared exception, applying policy backoff/cancellation through bound runtime Roles, then terminal branch |
 | `emit Event(...) on ch` | `ch.emit(Event{...});` through the bound channel instance (`on ch` selects it; omitted = default routing); async/message channels use their bound Role and explicit failure/cancellation Contract |
-| `test S binds M { verify ... }` (`scenario S refines m`) | test-runner case named `S` in `ConceptTest.cpp`, binding `M` and correlated to behavior `m`; runner macros remain borrowed syntax |
+| `test S binds M { verify ... }` (legacy `scenario S refines m`, transitional) | test-runner case named `S` in `ConceptTest.cpp`, binding `M` and correlated to behavior `m`; runner macros remain borrowed syntax |
 | `aspect Name { ... }` | owned decorator/middleware class or higher-order callable implementing a bound interception Role |
 | `advice around b(...)` | typed wrapper preserving behavior `b`'s parameter/return/error/lifetime Contract |
 | `proceed(...)` | invoke the bound target/next exactly once with perfect forwarding where ownership requires it |
+| `module Name uses [Aspect]` | decorator/middleware registration at the boundary |
+| `pointcut P = Module.behavior(params) -> Type` / `grant view to [P]` | declared selector; a grant projects to an explicit view argument |
 
 ## §7 Tests and Resources
 
@@ -431,7 +413,7 @@ and framework/build accidentals are governed by §§1–5.
 
 Before accepting C++ design:
 
-- [ ] The Concept companion contains runnable owned behavior and intent.
+- [ ] Shared core checklist (`Design_Spine-guideline.md` §9) satisfied.
 - [ ] Include/source/test cells mirror the Concept coordinate and casing.
 - [ ] Header/source/build projections preserve one semantic owner.
 - [ ] The same-named sovereign form owns cohesive state and behavior.
@@ -483,8 +465,7 @@ The Architect ratified these C++-specific refinements on 2026-09-19:
 - **`CPPG-D13` — Owned identifier casing:** owned semantics preserve FLUID
   `PascalCase` / `lowerCamelCase`; ABI/FFI/generated/borrowed names remain verbatim.
 
-These decisions are integrated into §§1–5. This section preserves the
-ratification trace and does not duplicate the operative rules.
+These decisions integrate into this host guideline; this section preserves the ratification trace and does not duplicate operative rules (`Design_Spine-guideline.md` §10).
 
 ## §11 Provenance
 

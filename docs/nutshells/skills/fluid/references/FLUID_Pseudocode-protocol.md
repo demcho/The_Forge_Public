@@ -1,6 +1,6 @@
 # FLUID Pseudocode — Specification Protocol for Conceptual Models
 **Last_Synced:** 2026-11-10T13:30:00Z
-**Dialect_Version:** 2.2 (Linear Steps & First-Class Test Modules)
+**Dialect_Version:** 2.4 (Async-CfA · Call Stack & Caller-Granted Visibility · Named Pointcuts · AOP Gaps)
 > Owns the formal syntax, EBNF grammar, Meyer DbC lifecycle, and Conceptual-Model specification rules for FLUID Pseudocode; delegates overarching modularity canon to `FLUID-concept.md` and document suffix typing to `Document-concept.md`.
 > Content belongs here only when it specifies formal pseudo-code grammar, scenario testing constructs, or language translation tables.
 
@@ -9,6 +9,7 @@
   - `FLUID-concept.md` — Constitutional guidelines, modular cohesion, and distance physics.
 - **Related Protocols & Concepts:**
   - `../Modular_Concept/Modular_Concept-concept.md` — Modular Fractal Abstractions, State/Fact/Event triad (§3), and `VG-6`/`VG-7` test execution (§7).
+  - `../Methodology/Design/Design_Spine-guideline.md` — shared host-language specialization spine (authority anchor, twin-taxonomy core, shared checklist/migration frame; ruling F1 = A, `INV-FRAG-005`).
   - `../Methodology/Design/Java-guideline.md` — Java and Spring design, placement, naming, and framework-accidental projection.
   - `../Methodology/Design/Python-guideline.md` — Python design, placement, naming, and framework-accidental projection.
   - `../Methodology/Design/TypeScript-guideline.md` — TypeScript design, placement, naming, and framework-accidental projection.
@@ -25,7 +26,7 @@
 
 Establish an unambiguous, syntax-sparse, and substrate-neutral formal specification dialect that captures 100% of domain behavior, branch decisions, and invariants while abstracting away commodity framework mechanics.
 
-> **Incremental Migration Policy (`FLUID-concept.md §1.9.2` & `FLUID_SDLC-concept.md §4`):** FLUID Pseudocode v2.2 (`module`, `binds`, `refines`, `lens`, `entity`, `fact`, `event`, `behavior`, `step`, `test ... binds`) is the authoritative formal dialect for all new FLUID Concepts and VG-6 cognitive verifications. **Pseudo-Java** remains a valid transitional dialect for existing specifications; zero disruptive retroactive rewrites are mandated (`INV-SDLC-014`). Provenance: R5 (`202610091745`), R6 (`202610091923`), Linear Steps & Test Modules (`202610231245`).
+> **Incremental Migration Policy (`FLUID-concept.md §1.9.2` & `FLUID_SDLC-concept.md §4`):** FLUID Pseudocode v2.4 (`module`, `binds`, `refines`, `lens`, `entity`, `fact`, `event`, `behavior`, `step`, `test ... binds`, plus the additive v2.3 definition-first header clauses, the optional behavior locus/entropy clause, the Predefined `Policy` fact, and the additive v2.4 call-stack / caller-granted visibility / named pointcut wave) is the authoritative formal dialect for all new FLUID Concepts and VG-6 cognitive verifications. **Pseudo-Java** remains a valid transitional dialect for existing specifications; zero disruptive retroactive rewrites are mandated (`INV-SDLC-014`). Provenance: R5 (`202610091745`), R6 (`202610091923`), Linear Steps & Test Modules (`202610231245`).
 
 ---
 
@@ -47,8 +48,8 @@ Establish an unambiguous, syntax-sparse, and substrate-neutral formal specificat
 11. **Detail-Only Commenting Invariant:** Code and pseudocode comments MUST add necessary domain details, business rules, or non-obvious constraints. Comments MUST NOT reword method signatures or decorate code with architectural synonyms.
 12. **Peer Behavior & Flat Scope Invariant:** Behaviors are declared strictly at the module level as peers sharing the module's local scope. Nested behavior declarations (`behavior` inside `behavior`) are prohibited to prevent hidden stack capture, variable shadowing, and unmeasured complexity ($CC \le 81$). Reusable subroutines are authored as peer behaviors on the module; local inline closures are bound via `val fn = (params) => expr` lambdas; and linear narrative chapters are structured using in-place `step Name: { ... }` blocks. Step blocks share the behavior's stack frame without block isolation—variables declared via `val` within a step remain in scope and reachable by downstream steps within that behavior, so any un-collapsed live `val`/`var` carried across steps widens the downstream **Entry Cut / Exit Cut** (`FLUID-concept.md §2.4.2`).
 13. **Scoped Aliasing (Zero-Distance Disambiguation):** Local `alias Qualified.Type as LocalType` declared within an enclosing module resolves homonyms, namespace collisions, and legacy transitions at zero distance ($D = 0.1$) without Hungarian identifier prefixes.
-14. **Language-Level Introspection (`nameof`, `stack()`):** Compile-time symbolic reflection (`nameof(Module.behavior)`) eliminates fragile magic strings in UCP CommandKeys and telemetry; `this.module` and `this.behavior` reify ambient coordinates; and `stack()` returns an immutable sequence of call frames (`CallFrame`) for 100% trace accountability.
-15. **First-Class Typed Aspects (Unified `around` Advice):** Cross-cutting concerns are declared via `aspect Name` with explicit pointcuts (`pointcut P = [M.b]`) and typed `around` advice behaviors mimicking target signatures. Invoking `proceed(...)` forwards execution to the target. Modules declare aspect boundaries explicitly (`module M uses [Aspect]`) or attach at module boundaries (`attach Aspect to [M.b]`).
+14. **Language-Level Introspection (`nameof`, `stack()`) & the Call Stack:** Compile-time symbolic reflection (`nameof(Module.behavior)`) eliminates fragile magic strings in UCP CommandKeys and telemetry; `this.module` and `this.behavior` reify ambient coordinates. **`stack()` returns `Seq[CallFrame]` (immutable)** — each `CallFrame` is a Fact snapshot of one in-flight `CallContext` (`§2.38`, `§2.40`) carrying `module · behavior · seq · intent · ownedBy/performedBy · inBehalfOf? · status · request?` — the **vertical chain of in-flight CfAs** (`seq` is horizontal). **Intent-trace continuity:** the stack tells *why*, not only *what* (`§2.40`, `INV-CST-001/002/003`). Readable at the call boundary via `CallerView.stack()` under the visibility law (`§2.41`); never a domain branching axis (`§5`).
+15. **First-Class Typed Aspects (Unified `around` Advice) — v2.4:** Cross-cutting concerns are declared via `aspect Name` with **named pointcuts** (`pointcut P = Module.behavior(params) -> Type`; signature-shaped + patterns `*`/`**` + scopes `this|subtree|external|all`, `§2.44`) and typed `around` advice behaviors mimicking target signatures. Invoking `proceed(...)` forwards execution to the target. Modules declare aspect boundaries explicitly (`module M uses [Aspect]`) or attach at module boundaries (`attach Aspect to [P]`). **The `around` advice IS a CfA decorator** (it sees the call-CfA: request / `proceed` = Execution / result / `trap` = Counter) and obeys the same caller-visibility law (`INV-AOP-001`). **One advice form** — `before`/`after`/`afterThrowing` are idioms of `around` (proceed at end/start; `INV-AOP-003`); **ordering** of multiple aspects on one pointcut is declared explicitly (`INV-AOP-002`); `AspectMember` admits `val` constants (`INV-AOP-004`); `aspect` = host-platform interceptor (accidental/compat), **Intelligent Lens** = FLUID-native boundary decorator (`INV-AOP-009`); an aspect is admissible only when **declared** at the `uses`/`attach` site — the boundary is visible, the body is not (`INV-AOP-010`, `INV-COD-004`).
 16. **The Named Block Module Invariant ($CC = (E + C)^2 \le 81$):** Within an unbroken behavior thread, Cognitive Complexity is governed by the universal formula $CC = (E + C)^2$. A module requires an explicit boundary and a Concise Name. An isolated statement is an elemental unit. A grouped, named block statement (`step Name: { ... }`) possesses an explicit boundary (`{ ... }`) and a Concise Name (`Name`), qualifying as a Level 1 Local Module ($D = 0.3$) that collapses its internal statements into a single active Element ($E = 1$) at the behavior zoom level iff it satisfies the six Module properties (identity, cohesion, boundary, contract with visible inputs/outputs, cognitive containment, and fractal form). Loose, un-bounded statements cannot collapse and each count as an active elemental module ($E = 1$).
 17. **Control Flow as Coupling ($C$):** Control structures balance modular element collapse against control coupling ($C$): loops collapse collection cardinality into $E = 1$ coupled to loop control ($C_{\text{loop}} = 1$ or $2$); `if-else` branches introduce two branch modules coupled by 1 predicate ($E = 2, C = 1 \implies CC = 9$); multi-way `switch` counts $K$ named case modules coupled by 1 selector ($E = K, C = 1$). Bounded by Miller's human verification ceiling: $E + C \le 9 \implies CC \le 81$. Branching or switching over $\ge 9$ active units breaches the ceiling, prompting architectural evaluation of alternatives (e.g. decision maps, table-driven routing, or strategy polymorphism).
 18. **The Network Cliff Isolation Law:** Remote network calls with retry/trap resilience ($D = 22.0$) MUST be encapsulated within an explicit named `step` block; loose network cliffs floating in behavior execution are prohibited.
@@ -71,6 +72,32 @@ Establish an unambiguous, syntax-sparse, and substrate-neutral formal specificat
 31. **Polymorphic Variant Discrimination (`INV-LLP-006`):** Polymorphic collections serialize concrete variants with the concise domain discriminator (`"type": "CreditCard"`). Fully-qualified classpaths (`Id.CLASS`) are prohibited — they are a remote-code-execution deserialization vector. Unknown variants fail closed.
 32. **Mutable-by-Default Collection Physics (`INV-LLP-007`):** Collections within module local scope are mutable by default (`+=`, in-place updates, $D = 0.5$) under Local Scope Encapsulation and single-writer authority. Immutability is enforced at the Contract Interface via Fact snapshots, not by persistent tree copying inside working cells.
 33. **Direct Collection Query Affordances (`INV-LLP-008`):** Pure query affordances (`.filter()`, `.map()`, `.find()`, `.sum()`, `.count`, comprehension loops `for x in xs where p`) exist natively on collections. Separate disposable pipeline abstractions (`Stream<T>`), entrance taxes (`.stream()`), and exit taxes (`.collect()`) are prohibited.
+
+34. **Definition-First Header (`FLUID Pseudocode v2.3`, additive):** The module header may declare the Concept's definition slots — `intent("...")`, `disposition(Authoritative|Scoped, Ephemeral|Temporal|Transcendental)`, `locus(...)`, `exports[...]`, and `reuse[...]` — while behaviors stay unchanged. One base + two dimensions: **definition (header) + behavior (1D thread)**. Absent slot = zero syntax; the norm needs no marking (Convention Over Configuration, §2.9). The existing `uses [...]` (AspectList) and `ref` (type modifier) are never overloaded; `reuse` is the new clause.
+
+35. **Knowledge Leverage by Concise Name:** A `reuse[...]` reference names another Concept by Concise Name at zero distance ($D = 0.1$) and resolves through the **Concept Dictionary** / glossary stack / Semantic Pointers (`Modular_Concept-concept.md §8.3, §4`) — the linker is the existing `catalog_resolver.py` registry (aliases + `exports_concepts`), referenced, never re-implemented. A Concept is reused by declaration, not by prose retyping.
+
+36. **Mixture Spectrum (Locus & Entropy Bound):** A `behavior` — or a module header — may declare an optional **locus class** along the spectrum `deterministic · stochastic · probabilistic · cognitive` (`mixed` is the default and is written with **no** syntax) and an optional **entropy bound** (tolerance / sample count / seed / error bar). Mirrors the base's `Kind Law` (`Actor = CognitivePart × MechanicalPart`), `Mixed Primacy`, `Partition Test`, `Determinism Maximization`, and `Stochastic Containment` (`Modular_Concept-concept.md §2`); pure kinds are spectrum ends — linguistic beings are mixtures. The deterministic frame and the stochastic element stay separated at a declared, reviewable boundary.
+
+37. **Locus → Proof Mode:** The declared locus selects the honest-verdict mode: deterministic → seeded fixtures (`VG-7`); stochastic/probabilistic → seeded sampling + tolerance assertions; cognitive → `VG-6` walk with marked inference (`Modular_Concept-concept.md §7.2`; tokens `PASS_WITHIN_TOLERANCE`, `PASS_SAMPLED`). A declared-deterministic behavior falsified by a stochastic verdict is a declaration/measurement mismatch (`FAIL`).
+
+38. **Call-CfA Vocabulary (extends `INV-MCC-007` to the call boundary):** A collaborator method invocation through a cast `(character: Lens = actor)` is a **Conversation for Action in miniature**: `require` = Inbound Request · the `lens` contract = Promise/Binding · the collaborator's `behavior` = Execution · the returned `fact` / yield / `emit` = Report Completion · the caller's `ensure` / `assert emitted` = Accept · a typed `fail with E` = Decline · `retry(P)` = bounded re-negotiation (Resume/Refine under the negotiated `Policy`) · `trap (E e)` = Counter (compensating pivot) · exhaustion = `Blocked`/`Defer`. Delegation has **two senses**, both CfAs: `delegation(behavior)` — the method-invocation cast inside one 1D Thread ($D = 0.5$); `delegation(commitment)` — Space-Time Delegation (`INV-MCC-007`, $D = 1.5$–$22.0$, a Commitment Execution Unit). This names the Intent-as-Action Law (`Modular_Concept-concept.md §1.2`) at the call boundary; retry semantics need no separate meta-model.
+
+39. **Retry & Failure-Class Law:** `retry(P) { ... } trap (E e) { ... }` is a **declared bounded policy** over a typed failure surface: `Policy({ retry, backoff, on })` is a **predefined root `fact`** admitted through Map-to-Fact projection (`INV-LLP-004`, §2.29). Retry re-attempts only declared retryable classes, inside a bounded budget (max attempts × backoff × retryable classes), under an idempotency guarantee or Cold Boundary isolation, then escalates; a retry of a cognitive/stochastic part is a declared **re-sampling** under the §2.36 mixture contract. The two-scale rule converges: code `retry(P)` (≤3 transient attempts, `§2.18`) ↔ commitment `Blocked` rule 5bis (≤3 then escalate, `FLUID_SDLC-concept.md §3.5`). One failure construct only — `retry(P) … trap`; the unused `attempt { … } trap` form is retired.
+
+40. **CallFrame & CallStack Law (v2.4):** A `CallFrame` is an immutable **Fact snapshot of one in-flight `CallContext`** (`INV-TC-014`); fields `module · behavior · seq · intent · ownedBy/performedBy · inBehalfOf? · status · request?`; `stack()` → `Seq[CallFrame]` (top = most recent caller first); **vertical stack ↔ horizontal `seq`**; **intent-trace continuity** (the Intent-Ownership Cascade per frame, `Modular_Concept §2`). `CallFrame`/`CallStack` are read-only at the call boundary through the visibility law; never a branching axis (`§5:529`).
+
+41. **Caller-Granted Visibility Law (v2.4):** Context visibility is **closed by default**: **same scope → the call signature (module · behavior · parameter names) is visible** (the floor); **other scope → not visible** unless granted. The caller **grants** a view — `grant view to [<pointcut or inline selector>] only [intent, seq, contextRefs]` (absent = declared context, never private `entity`) — and the callee receives a **`CallerView` lens** (upcast-narrowed — Role cascade: upcast narrows, downcast forbidden). **No silent read** (Impersonation-Refusal spirit; `INV-MRP-001`). `contextRefs: Map[Text, ref]` on the `CallContext` — declared, granted-only; identity `ref` or `fact`, never a mutable `entity` by copy (Axiom 5; `INV-CST-005`).
+
+42. **Async Call = CfA in Flight (v2.4):** An asynchronous call is the call-CfA (`§2.38`) with a **temporal gap**: the call returns a **handle** = the CfA *opened*; the callee runs on another `1D` Thread of Intent; **`await` = wait for Report Completion**; the caller's `ensure` remains the **Accept**; `Cancel` = caller's right on the in-flight CfA; timeout = the CfA's `Blocked`/`Defer` boundary; retry = bounded re-negotiation (`§2.39`); failure = typed `Decline`. **No `Future` primitive; no CPS syntax** — a callback is the Accept handed forward (**CfA role inversion** — named peer `behavior` typed by a `lens`, failure re-attaches); a continuation is a reified Thread-of-Intent residual (domain ≡ temporal `Session Resume`/Residue, `INV-MCC-007`). **`CallContext`** (`§2.38`) is the CfA reified as a value (status · partial · result · error · callbacks · cancel; the simple form is the degenerate context).
+
+43. **Parallel Threads of Intent & Locking (v2.4):** Concurrency = **N `1D` Threads of Intent in parallel**; the mechanism (thread · process · coroutine · async/await) is **accidental topology** (Topology Law, `Modular_Concept §6`); threads interact only through Shared Knowledge (`fact`s/`event`s) and owned `entity` state (single-writer, `INV-UMO-008`); a race is *temporal inversion* across threads (Axiom 5; $U_{span}$ multiplication). Threads may carry **same or different intents** — parallel tasks acting on the **same content/resource** serialize via **`lock(resource) { … }`** (or optimistic CAS on `seq`); the lock is keyed by the **resource**, never the thread or the intent; the locked unit is the atomic local commitment (`INV-SFE-001`); **deadlock avoidance by one total lock order** (Concise Name / declared `lockOrder`), two-phase acquisition, no lock across a Network Cliff (`§2.18`), bounded `tryLock` + timeout; no lock-state branching in a `behavior` (`INV-TC-015`).
+
+44. **Named Pointcuts — the Shared Selector Language (v2.4):** A pointcut is a **named selector**, almost identical to a method-signature definition — `pointcut P = Module.behavior(param: Type) -> Type` — **plus patterns** (`*` one-segment, `**` subtree) and **scopes** (`this` = enclosing module · `subtree` · `external` · `all`). **One language, two consumers:** **grants** (`grant view to [P]`) **and AOP** (`attach Aspect to [P]`, `advice … for [P]`) reference the same named pointcut; inline expressions admitted. The scopes are the vocabulary of the §2.41 default-by-scope table.
+
+45. **Coordination Grammar & Subscription Registry (v2.4):** `test Name binds Module` hosts the verification-layer concurrency grammar: `thread T = call(...)` (a `1D` Thread of Intent), `schedule planned { interleave [A,B] · await X.reached(step)|emitted(E)|satisfies(expr) · then X.start()|resume()|park() }` (deterministic interleaving — zero flaky), `lens Clock { now() -> Instant }` (`system`/`fixed`/`sequence`; `at` only through a bound Clock), `seq` (T1 Ordinal from named `step` boundaries) and `reify(expr)` (data by value; collaborators by identity). **Subscription:** `subscribe Name to [E]`; **`Subscribes_Event:`** is the consumer-side counterpart of `Emits_Event:` (a `terminal` marker for an unsubscribed `outbox` event); **Coordination Parity** — every `await X.emitted(E)` gate ⇒ a declared `subscribe … to [E]` path.
+
+46. **AOP Gap Wave (v2.4):** `uses [Aspect]` / `attach Aspect to [P]` have §5 translation rows and host-guideline rows (`INV-AOP-006`); `AspectDecl` accepts `HeaderClause` and `AdviceDecl` accepts `LocusClause` (`INV-AOP-007`); the aspect family carries a glossary row + Triggers + §9 rules + §10 Key Invariants (`INV-AOP-008`); `AspectMember` admits `val` (`INV-AOP-004`); aspect ordering is declared (`INV-AOP-002`); `Aspect = CfA decorator` (`INV-AOP-001`); `aspect` vs **Intelligent Lens** boundary stated (`INV-AOP-009`); declared-at-site readability (`INV-AOP-010`); step-level pointcut is a candidate only.
 
 ---
 
@@ -110,8 +137,23 @@ TypeRef          ::= PrimitiveType
 (* --- Top-Level Declarations --- *)
 CompilationUnit  ::= ModuleDecl | AspectDecl | TestDecl
 
-ModuleDecl       ::= "module" PascalCaseIdent ( "binds" PascalCaseIdent )? ( "refines" PascalCaseIdent )? ( "uses" "[" AspectList "]" )? "{" ModuleMember* "}"
+ModuleDecl       ::= "module" PascalCaseIdent ( "binds" PascalCaseIdent )? ( "refines" PascalCaseIdent )? ( "uses" "[" AspectList "]" )?
+                     HeaderClause* "{" ModuleMember* "}"
 AspectList       ::= PascalCaseIdent ( "," PascalCaseIdent )*
+
+(* --- Definition-First Header Clauses (v2.3, additive, §2.34-§2.37) --- *)
+HeaderClause     ::= "intent" "(" StringLiteral ")"
+                   | "disposition" "(" PascalCaseIdent ( "," PascalCaseIdent )? ")"
+                   | LocusClause
+                   | "exports" "[" PascalCaseIdent ( "," PascalCaseIdent )* "]"
+                   | "reuse" "[" ReuseRef ( "," ReuseRef )* "]"
+                   | "grant" "view" "to" "[" GrantSelectorList "]" ( "only" "[" GrantFieldList "]" )?
+GrantSelectorList ::= GrantSelector ( "," GrantSelector )*
+GrantSelector    ::= PascalCaseIdent | PointcutExpr
+GrantFieldList   ::= PascalCaseIdent ( "," PascalCaseIdent )*
+ReuseRef         ::= PascalCaseIdent ( "as" PascalCaseIdent )?
+LocusClause      ::= "locus" "(" LocusClass ( "," "entropy" ":" Expr )? ")"
+LocusClass       ::= "deterministic" | "stochastic" | "probabilistic" | "cognitive" | "mixed"
 
 ModuleMember     ::= InvariantStmt
                    | LensDecl
@@ -122,6 +164,7 @@ ModuleMember     ::= InvariantStmt
                    | TestDecl
                    | AliasDecl
                    | AttachDecl
+                   | SubscribeDecl
                    | ModuleDecl
                    | BindStmt
                    | "shared" ( EntityDecl | FactDecl )
@@ -131,16 +174,29 @@ InvariantStmt    ::= "invariant" Expr
 (* --- Aliasing & Attachment --- *)
 AliasDecl        ::= "alias" QualifiedIdent "as" PascalCaseIdent
 QualifiedIdent   ::= PascalCaseIdent ( "." PascalCaseIdent )*
+SubscribeDecl    ::= "subscribe" SubscriberRef "to" "[" EventTargetList "]"
+SubscriberRef    ::= PascalCaseIdent "." ( CamelCaseIdent | "*" )
+EventTargetList  ::= PascalCaseIdent ( "," PascalCaseIdent )*
+
+(* --- Aspects & Named Pointcuts (v2.4) --- *)
+AspectDecl       ::= "aspect" PascalCaseIdent ( "binds" PascalCaseIdent )? HeaderClause* "{" AspectMember* "}"
+AspectMember     ::= PointcutDecl | AdviceDecl | InvariantStmt | ValDecl
+(* A named pointcut is a selector almost identical to a method signature definition,
+   plus wildcard patterns and a scope qualifier (§2.44). *)
+PointcutDecl     ::= "pointcut" PascalCaseIdent "=" PointcutExpr
+PointcutExpr     ::= PointcutScope? SignaturePattern
+PointcutScope    ::= "this" "." | "subtree" "." | "external" "." | "all" "."
+SignaturePattern ::= QualifiedPattern ParameterPattern? ( "->" TypePattern )?
+QualifiedPattern ::= PascalCaseIdent ( "." ( CamelCaseIdent | "*" | "**" ) )*
+ParameterPattern ::= "(" ( PatternParam ( "," PatternParam )* )? ")"
+PatternParam     ::= ( CamelCaseIdent ":" ( TypeRef | "*" ) )? | "..."
+TypePattern      ::= TypeRef | "*"
 AttachDecl       ::= "attach" PascalCaseIdent "to" "[" PointcutTargetList "]"
-
-(* --- Aspects & Pointcuts --- *)
-AspectDecl       ::= "aspect" PascalCaseIdent ( "binds" PascalCaseIdent )? "{" AspectMember* "}"
-AspectMember     ::= PointcutDecl | AdviceDecl | InvariantStmt
-PointcutDecl     ::= "pointcut" PascalCaseIdent "=" "[" PointcutTargetList "]"
 PointcutTargetList ::= PointcutTarget ( "," PointcutTarget )*
-PointcutTarget   ::= PascalCaseIdent "." ( CamelCaseIdent | "*" )
+PointcutTarget   ::= PascalCaseIdent "." ( CamelCaseIdent | "*" | "**" ) | PascalCaseIdent
 
-AdviceDecl       ::= "advice" "around" CamelCaseIdent "(" ParameterList? ")" ( "->" TypeRef )? "{" BehaviorBody "}"
+AdviceDecl       ::= "advice" "around" CamelCaseIdent ( "for" "[" PointcutTargetList "]" )? "(" ParameterList? ")" ( "->" TypeRef )? LocusClause? "{" BehaviorBody "}"
+OrderDecl        ::= "order" "[" PascalCaseIdent ( "," PascalCaseIdent )* "]"
 
 (* --- Living Lenses, Owned State, Facts & Events --- *)
 (* Lens: focused affordance filter, zero internal state (INV-LLP-001). Absence of a body
@@ -176,7 +232,7 @@ OperatorDef      ::= ("+" | "-" | "*" | "/") ( "by" TypeRef )?
 EventDecl        ::= "event" PascalCaseIdent "(" FactFieldList? ")"
 
 (* --- Module Behaviors --- *)
-BehaviorDecl     ::= "behavior" CamelCaseIdent ( "refines" BehaviorRef )? "(" ParameterList? ")" ( "->" TypeRef )? "{" BehaviorBody "}"
+BehaviorDecl     ::= "behavior" CamelCaseIdent ( "refines" BehaviorRef )? "(" ParameterList? ")" ( "->" TypeRef )? LocusClause? "{" BehaviorBody "}"
 BehaviorRef      ::= ( PascalCaseIdent "." )? CamelCaseIdent
 
 ParameterList    ::= Parameter ("," Parameter)*
@@ -196,8 +252,8 @@ Statement        ::= ValDecl
                    | ForStmt
                    | WhileStmt
                    | SwitchStmt
-                   | AttemptTrapStmt
                    | CallStmt
+                   | LockStmt
                    | Expr
 
 ValDecl          ::= "val" CamelCaseIdent ( ":" TypeRef )? "=" Expr
@@ -211,13 +267,13 @@ WhileStmt        ::= "while" Expr "{" Statement* "}"
 SwitchStmt       ::= "switch" Expr "{" CaseClause+ DefaultClause? "}"
 CaseClause       ::= "case" ( PascalCaseIdent | Literal ) ":" ( "{" Statement* "}" | Statement )
 DefaultClause    ::= "default" ":" ( "{" Statement* "}" | Statement )
-AttemptTrapStmt  ::= "attempt" "{" Statement* "}"
-                     ( "trap" "(" PascalCaseIdent ( CamelCaseIdent )? ")" "{" Statement* "}" )+
 EmitStmt         ::= "emit" PascalCaseIdent ( "(" ArgumentList? ")" )? ( "on" ChannelTarget )?
 ChannelTarget    ::= CamelCaseIdent | "[" CamelCaseIdent ("," CamelCaseIdent)* "]"
 YieldStmt        ::= "yield" Expr
 ProceedStmt      ::= ( "val" CamelCaseIdent "=" )? "proceed" "(" ArgumentList? ")"
 CallStmt         ::= Expr "." CamelCaseIdent "(" ArgumentList? ")"
+LockStmt         ::= "lock" "(" Expr ")" "{" Statement* "}"
+ReifyExpr        ::= "reify" "(" Expr ")"        (* Axiom 5 — entity → Fact at current coordinate *)
 
 (* --- Expressions & Resilience --- *)
 Expr             ::= LogicalOrExpr
@@ -231,12 +287,15 @@ MultiplicativeExpr ::= UnaryExpr ( ( "*" | "/" ) UnaryExpr )*
 UnaryExpr        ::= "not" UnaryExpr | "-" UnaryExpr | PrimaryExpr
 
 PrimaryExpr      ::= Literal
+                   | PolicyLiteral
                    | NameOfExpr
                    | AmbientContextExpr
                    | StackIntrospectExpr
                    | DynamicResolveExpr
                    | OldExpr
                    | RetryTrapExpr
+                   | ReifyExpr
+                   | StackExpr
                    | IfExpr
                    | LambdaExpr
                    | CallExpr
@@ -251,6 +310,7 @@ StackIntrospectExpr ::= "stack" "(" ")"
 DynamicResolveExpr  ::= "resolveRole" "(" Expr ")"
 
 OldExpr          ::= "old" "(" Expr ")"
+StackExpr        ::= "stack" "(" ")"
 RetryTrapExpr    ::= "retry" "(" ( PascalCaseIdent | CamelCaseIdent ) ")" "{" Statement* "}" 
                      ( "trap" "(" PascalCaseIdent ( CamelCaseIdent )? ")" "{" Statement* "}" )?
 
@@ -277,6 +337,9 @@ Literal          ::= IntLiteral | DecLiteral | FloatLiteral | DurationLiteral
                    | StringLiteral | ArrayLiteral | MapLiteral
                    | "true" | "false" | "null" | "now()"
 
+(* Predefined root Fact — Map-to-Fact projection (INV-LLP-004, §2.39) *)
+PolicyLiteral    ::= "Policy" "(" MapLiteral ")"
+
 (* --- Native Collection & Substrate Affordances (semantic registry) --- *)
 (* Collections are mutable by default in local scope (+=, in-place; INV-LLP-007).
    Pure queries are native MemberAccessExpr calls (INV-LLP-008):
@@ -291,8 +354,18 @@ Literal          ::= IntLiteral | DecLiteral | FloatLiteral | DurationLiteral
 (* --- Test Modules, Binds & Verification Blocks --- *)
 TestDecl         ::= "test" PascalCaseIdent "binds" PascalCaseIdent "{" TestMember* "}"
                    | ScenarioDecl                                 (* transitional legacy compatibility *)
-TestMember       ::= BindStmt | ValDecl | VerifyBlock
+TestMember       ::= BindStmt | ValDecl | ThreadDecl | ScheduleStmt | VerifyBlock
 VerifyBlock      ::= "verify" ( CallExpr )? "{" AssertStmt* "}"
+
+(* --- Verification-layer concurrency: inside `test … binds`, never a behavior body (INV-TC-001) --- *)
+ThreadDecl       ::= "thread" PascalCaseIdent "=" CallExpr
+ScheduleStmt     ::= "schedule" "planned" "{" ScheduleDirective* "}"
+ScheduleDirective ::= InterleaveStmt | AwaitStmt | ThenStmt
+InterleaveStmt   ::= "interleave" "[" PascalCaseIdent ( "," PascalCaseIdent )* "]"
+AwaitStmt        ::= "await" PascalCaseIdent "." AwaitPredicate
+AwaitPredicate   ::= "reached" "(" StepRef ")" | "emitted" "(" PascalCaseIdent ")" | "satisfies" "(" Expr ")"
+ThenStmt         ::= "then" PascalCaseIdent "." ( "start" | "resume" | "park" ) "(" ")"
+StepRef          ::= StringLiteral | PascalCaseIdent
 
 ScenarioDecl     ::= "scenario" PascalCaseIdent "refines" CamelCaseIdent "{" ScenarioMember* "}"
 ScenarioMember   ::= BindStmt | PostBlock
@@ -444,6 +517,8 @@ generic translation recommendations.
 Do not add a new language column here. Forge that language's guideline and table,
 then add one reference row above.
 
+Every host guideline points to the shared spine owner `Design_Spine-guideline.md` (`§1`–`§11` shared core; ruling F1 = A, `INV-FRAG-005`); per-host `§6` translation tables remain authoritative in the host files.
+
 ### 5.1 Generic Cross-Language Translation Recommendations
 
 The six authoritative language tables demonstrate the following common
@@ -459,7 +534,7 @@ language guideline above and use this table only to preserve shared intent.
    host's syntax or average incompatible mechanisms.
 3. When hosts differ, the generic row names the decision the host must make and
    leaves the concrete choice to the language guideline.
-4. The language guideline is authoritative for syntax, casing, placement,
+4. The language guideline is a Scoped-Authoritative Specialized Concept (`INV-OWN-003/005`), authoritative within its host scope for syntax, casing, placement,
    ownership representation, runtime/framework mechanics, and exceptions.
 5. Every language guideline maps the exact complete construct spine. Adding a
    promoted language requires row-by-row revalidation of this table; incompatible
@@ -493,9 +568,22 @@ language guideline above and use this table only to preserve shared intent.
 | `require cond else fail E` | Explicit admission branch producing the declared typed failure before owned work proceeds | Use the host's exception/error/`Result` mechanism; preserve failure meaning rather than assertions or generic codes. |
 | `ensure cond` | Explicit terminal postcondition branch producing a named Contract failure | Do not rely on assertions that disappear in production; reserve panic/termination for proven programmer invariants. |
 | `step Name: { ... }` | Same-frame inline statements in the enclosing behavior | Keep the step identity in the cognitive companion unless the host has a native named block that preserves scope/lifetime semantics exactly. |
-| `retry(P) { ... } trap (E e) { ... }` | Bounded retry using the declared policy, typed failure branch, and terminal outcome | Preserve cancellation, sync/async behavior, backoff, timeout, and Network Cliff isolation through host/runtime Roles. |
+| `Policy({ retry, backoff, on })` | Predefined `fact` — declared bounded retry policy (attempts, backoff, retryable failure classes); Map-to-Fact projection | Map to host config/constructor; never retry outside declared classes; idempotency precondition. |
+| `retry(P) { ... } trap (E e) { ... }` | Bounded retry using the declared policy, typed failure branch, and terminal outcome (§2.39) | Preserve cancellation, sync/async behavior, backoff, timeout, and Network Cliff isolation through host/runtime Roles. |
+| `intent(...)` / `disposition(...)` / `exports[...]` / `reuse[...]` (header clauses, v2.3) | Definition-first header: declared intent, disposition, exports, and concept reuse (resolved by Concise Name via the Concept Dictionary — `catalog_resolver.py`) | Header slots project onto host metadata/docstring/config; reuse resolves by name, zero copy. |
+| `locus(deterministic \| stochastic \| probabilistic \| cognitive, entropy: N)` | Optional locus class + entropy bound on a behavior/module; `mixed` = default (no syntax) | Map to host fixture/sampling/tolerance harness; locus selects the honest-verdict mode (deterministic → VG-7 fixtures; stochastic → seeded sampling; cognitive → VG-6 walk). |
 | `emit Event(...) on ch` | Emit one typed Event through a bound channel instance | Preserve Event identity and delivery failure semantics; runtime transport remains accidental. |
 | `test S binds M { verify ... }` (`scenario S refines m`) | Host-native test subcontext binding `M` and verifying behavior `m` | Use the project's test runner without letting runner syntax own production design; follow the Collaborator Fidelity Hierarchy (`Modular_Concept-concept.md §7.1`: integral real components first, contract-locked fakes second, mocks last). |
 | `aspect Name { ... }` | Owned interceptor/decorator/middleware unit around declared behavior points | Select the host/framework mechanism; the aspect remains accidental and cannot own domain branching. |
 | `advice around b(...)` | Typed wrapper preserving behavior `b`'s input, output, error, ownership, and async Contract | Preserve exactly-once continuation unless the Contract explicitly states otherwise. |
 | `proceed(...)` | Invoke the bound next/target exactly once with host-correct argument, ownership, async, and error propagation | Do not duplicate, swallow, or detach the continuation. |
+| `module Name uses [Aspect]` | Aspect boundary declared at the module — the host interceptor registration | Map to `@Aspect` wiring (Spring/AspectJ), decorator/middleware registration, or an earned interceptor Role; the aspect stays accidental (no domain branching). |
+| `attach Aspect to [P]` | Attach an aspect to a named pointcut (or inline selector) at the module boundary | Same host mechanism as `uses`; resolve `P` by its signature-shaped selector (patterns + scope). |
+| `pointcut P = Module.behavior(params) -> Type` / `subtree.*` / `external.*` | Named selector: signature-shaped + patterns + scopes; **shared by grants and AOP** | Map the selector to the host's pointcut expression / decorator registration key; one declared name, two consumers. |
+| `grant view to [P] only [intent, seq, contextRefs]` | Caller-granted context view (closed by default; same scope → call signature floor) | Project to an explicit view argument/lens the callee receives; never ambient reads; no grant = request facts only. |
+| `CallFrame` / `stack()` (per `§2.40`) | Immutable Fact snapshot of an in-flight `CallContext`; the vertical chain of CfAs | Map to a structured backtrace/context snapshot; read-only; never a branching axis. |
+| `contextRefs: Map[Text, ref]` | The granted map of named references on the `CallContext` | Map to a typed reference map; identity `ref` or `fact`, never a mutable entity copy. |
+| `lock(resource) { ... }` (per `§2.43`) | Resource-keyed serialization for parallel same-resource access; total lock order; atomic unit | Map to host mutex/lock or optimistic CAS on `seq`; ascending acquire, reverse release; no lock across a Network Cliff. |
+| `thread T = call(...)` / `schedule planned { interleave · await · then }` (test layer) | Deterministic concurrency verification inside `test … binds` | Map to host test harness: seeded scheduler/controlled interleaving; zero flaky. |
+| `subscribe Name to [E]` | Event-subscription wiring (cross-cutting, outside the domain thread) | Map to host listener registration (`@EventListener`, handler registry, observer); with `Subscribes_Event:` as the registry counterpart. |
+| `lens Clock { now() -> Instant }` / `seq` / `at` / `reify(expr)` | Injectable time lens; T1 logical coordinate; T2 physical instant; reification | Map Clock to `Clock`/`system`/`fixed`/`sequence`; `at` resolves only through a bound Clock; `reify` copies data by value. |

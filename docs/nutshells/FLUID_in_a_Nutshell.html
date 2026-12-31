@@ -99,7 +99,7 @@ margin-bottom: 0.5em;
 <h1 id="fluid-in-a-nutshell">FLUID in a Nutshell</h1>
 <p><strong>From defensive fragmentation to generative modular
 cohesion.</strong></p>
-<p><strong>Last_Synced:</strong> 2026-12-15</p>
+<p><strong>Last_Synced:</strong> 2026-12-30</p>
 <p><em>A self-contained, pragmatic primer and working model — for an
 engineer or a knowledge worker, human or model. The key guidelines are
 stated up front as</em> <strong>axioms</strong>, <em>then applied with
@@ -426,6 +426,14 @@ blind to the fact that breaking a cohesive module is often far worse
 than keeping it whole. FLUID keeps cohesive context together so
 verification is immediate, cellular, and clear. We optimize for the
 <strong>speed of proof, not the speed of typing</strong>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Rescue the pioneers.</strong> FLUID restores what the primary
+sources meant before the slogans drifted: DeMarco’s (1979, pp. 310–311)
+warning that dividing cohesive elements raises coupling and lowers
+readability, and Meyer’s (1988, pp. 57/60) two-sided permission to
+improve modules under bounded conditions. We consult the founder at the
+cited page, never a saying of a saying.</p>
 </blockquote>
 <blockquote>
 <p><strong>Deeper reading:</strong> the FLUID Manifesto, <em>The Two
@@ -1334,12 +1342,15 @@ value, scope boundaries, and ratifies <strong>Requirements</strong>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>2. Architecture / Knowledge
-Leader</strong> <em>(Canonical Roles: <strong>Architect</strong> &amp;
-<strong>Custodian</strong>; DAMA: <strong>Knowledge Architect</strong>
-&amp; <strong>Knowledge Manager / Data Steward</strong>)</em></td>
+Leader</strong> <em>(Canonical Roles: <strong>Architect</strong>
+</em>(Master of Distinctions)* &amp; <strong>Custodian</strong>; DAMA:
+<strong>Knowledge Architect</strong> &amp; <strong>Knowledge Manager /
+Data Steward</strong> — analogy)*</td>
 <td style="text-align: left;">The <strong>Architect</strong> designs
 Concept Boundaries, Ontology, and Glossary (<code>Concise Names</code>)
-and ratifies structural distinctions; the <strong>Custodian</strong>
+and ratifies structural distinctions; owns the <strong>projection
+rule</strong> — one living truth generates code, docs, decks; realign
+the view, never keep competing copies. The <strong>Custodian</strong>
 stewards the GitHub SSOT, vocabulary completeness, trace discipline, and
 review-gated Confluence/SharePoint projections (responsibility without
 arbitrary scope ownership).</td>
@@ -1380,6 +1391,115 @@ alongside the Product Leader.</td>
 a <code>Modular_Concept</code>, FLUID unifies project delivery and
 software engineering into one lifecycle. (The
 <code>0D · 1D · 2D · 3D</code> Knowledge-Time geometry is §6.1.)</p>
+<p><strong>The SDLC v2 distinctions (light lens).</strong> One canonical
+core, two depths (light for PMs/broader audiences; technical for
+engineers/architects — same distinctions, never contradiction; source:
+<code>products/FLUID/SDLC/SDLC_v2_Distinction_Matrix.md</code>):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th style="text-align: left;">Distinction</th>
+<th style="text-align: left;">In practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><strong>Two crises</strong></td>
+<td style="text-align: left;">Writing got cheap; proving it right got
+expensive — optimize for speed of proof.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><strong>Silos</strong></td>
+<td style="text-align: left;">Everyone owns a tool; nobody owns the
+Concept — chat, tickets, wikis, code each speak a dialect.</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><strong>Split-by-default
+reflex</strong></td>
+<td style="text-align: left;">Splitting by default multiplies
+coordination cost and hides the whole; keep intent, data, behavior
+together until a gate earns a split.</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><strong>Rescue the pioneers</strong></td>
+<td style="text-align: left;">Restore what DeMarco (1979) and Meyer
+(1988) actually meant — read the founder at the cited page.</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><strong>Naming</strong></td>
+<td style="text-align: left;">A good name is a gravity well in the
+problem’s own language; bad names become dumping grounds or forced
+splits.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><strong>S → F</strong></td>
+<td style="text-align: left;">Fluid Cohesion: keep intent, data,
+behavior together; split only when a tradeoff earns it.</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><strong>Metrics</strong></td>
+<td style="text-align: left;"><code>CC</code> / <code>D</code> /
+<code>Lᵥ</code> are a methodology (<code>Read as:</code> captions);
+human bounds Miller/Cowan; LLM metrics measured per model/cohort;
+delivery data overrides claims.</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><strong>O → L</strong></td>
+<td style="text-align: left;">Living Contracts: built to improve, not
+frozen in stone.</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;"><strong>Living Documents</strong></td>
+<td style="text-align: left;">Plain-English intent + modular concepts in
+one malleable document; modular ≠ split.</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"><strong>Cohesive verification families +
+agreed DoD</strong></td>
+<td style="text-align: left;">Think first; agree what Done means; prove
+in iron; Client accepts — CM1–CM3, CCT/PT/AT,
+<code>Provider Done ≠ Client Accepted</code> (§8.3).</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><strong>Projections / Architect
+role</strong></td>
+<td style="text-align: left;">One living truth generates code, docs,
+decks; realign the view, never keep competing copies; the Architect is
+Master of Distinctions.</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><strong>One language (SDD + DDD +
+TDD)</strong></td>
+<td style="text-align: left;">Write the spec first, model the domain,
+test first — one shared language (§8.4).</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;"><strong>Pilot</strong></td>
+<td style="text-align: left;">A/B pilot removed from source docs (Author
+ruling 2026-12-29); any future pilot is a proposal with
+measures/decision rule, not a result.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="the-6-flow-intake-router-tailored-development-case">8.1 The
 6-Flow Intake Router &amp; Tailored Development Case</h3>
 <p>At intake, classify every incoming request into <strong>one of Six
@@ -1534,6 +1654,71 @@ invariants — before declaring the work accepted (<code>VG-7</code> Iron
 Proof), over mocks that verify hollow shells. <em>(Guarantees Unbroken
 Trust.)</em></li>
 </ol>
+<p><strong>Canonical task cycle (phase = focus default; tasks
+revisitable; no effort quotas/RUP percentages).</strong>
+<code>T1–T7</code> is the modeling/naming spine; the lifecycle work
+itself is organized under four CfA phases and canonical
+<code>&lt;CfA_Phase&gt;.&lt;Task&gt;</code> activities:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">CfA phase</th>
+<th style="text-align: left;">Canonical tasks (focus defaults)</th>
+<th style="text-align: left;">Exit / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Preparation</strong></td>
+<td style="text-align: left;"><code>Preparation.IntentScope</code> ·
+<code>Preparation.OntologyDiscovery</code> ·
+<code>Preparation.CohesionContracts</code> ·
+<code>Preparation.ConceptualDesign</code> ·
+<code>Preparation.ExploratoryProjection</code> (POC/code probes allowed
+as non-authoritative sandbox)</td>
+<td style="text-align: left;">full conceptual model + verification
+design + draft Conceptual Cohesive Tests → <strong>CM1 Concept
+Baseline</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Negotiation</strong></td>
+<td style="text-align: left;"><code>Negotiation.ScopeReview</code> ·
+<code>Negotiation.DoDAgreement</code> ·
+<code>Negotiation.ProjectionReview</code></td>
+<td style="text-align: left;">Client+Provider agree <strong>DoD</strong>
+(CCT test set + acceptance criteria + projection requirements) →
+<strong>CM2 Projection-Ready Concept</strong> (no committed projection
+before CM2)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Execution</strong></td>
+<td style="text-align: left;"><code>Execution.GapClosure</code> ·
+<code>Execution.ProjectionDelivery</code></td>
+<td style="text-align: left;">concept first on any semantic gap; deliver
+committed projections + <strong>Projection Tests</strong> (code
+first-class <code>Mixed</code>) → Provider Done</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Acceptance</strong></td>
+<td style="text-align: left;"><em>(no authoring task — Client
+authority)</em></td>
+<td style="text-align: left;"><strong>Acceptance Tests</strong> in the
+Client context → <code>Accept</code> (or reopen tasks/iterate) →
+<strong>CM3 Accepted Solution</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Concept sovereignty &amp; two-viewpoint rule:</strong>
+committed projections never evolve independently of the concept — a
+semantic change starts in the concept, is re-verified/re-certified, then
+projected; exploratory POCs are non-authoritative sandbox probes.
+<strong>Provider Done ≠ Client Accepted</strong>; Client acceptance may
+reopen Execution/Preparation tasks.</p>
 <h3 id="a-naming-escalation-naming-protocol.md-tier-0-alongside-the-five-guidelines">1.a
 Naming &amp; Escalation (<code>Naming-protocol.md</code> — Tier-0
 alongside the Five Guidelines)</h3>
@@ -1593,16 +1778,91 @@ provisional) · <code>T6</code> Aloud Homonym Check + Focal Reasonability
 Check (<code>E = 1</code> skippability).</li>
 </ul></li>
 </ul>
-<h3 id="dual-substrate-verification-vg-6-vg-7">8.3 Dual-Substrate
-Verification (<code>VG-6</code> + <code>VG-7</code>)</h3>
-<p>Group behavior with neutral tokens before Deferred Concise Naming
-(<code>T1–T5</code>), walk <code>test Name binds Module</code>
-(<code>UC-*</code>) on 1D Pseudocode (<code>T6/VG-6</code> cognitive
-walk), and prove on <strong>real iron</strong> (<code>T7/VG-7</code>) —
-over mocks that verify hollow shells. A Cohesive Module keeps exclusive
-authority over the <em>writes</em> and exposes unlimited read
-projections; tests assert the real state delta and the emitted event
-traces, not a simulated double.</p>
+<h3 id="cohesive-verification-families-cct-pt-at-cognitive-mixed">8.3
+Cohesive Verification Families (<code>CCT</code> · <code>PT</code> ·
+<code>AT</code> — <code>Cognitive | Mixed</code>)</h3>
+<p>Verification is not a single gate — it is three
+<strong>phase-agnostic activity families</strong>, each executed in a
+declared evidence mode (<code>Cognitive</code> = whole-reading/reasoning
+validation; <code>Mixed</code> = cognitive validation + mechanical
+assertions/proofs) and a declared viewpoint (<code>Provider</code> ·
+<code>Client</code> · <code>Joint</code>):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Family (<code>Verification.*</code>)</th>
+<th style="text-align: left;">What it verifies</th>
+<th style="text-align: left;">Mode &amp; viewpoint</th>
+<th style="text-align: left;">When / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Conceptual Cohesive Test</strong>
+(<code>Verification.ConceptualCohesiveTest</code>)</td>
+<td style="text-align: left;">The <strong>concept as a whole</strong> —
+intent fit, Contract/trinity integrity, invariants,
+contradiction/tension resolution, cross-module cohesion, continuity,
+boundary cases</td>
+<td style="text-align: left;"><code>Cognitive</code> or
+<code>Mixed</code>; Provider (or Joint) vs agreed
+<strong>DoD</strong></td>
+<td style="text-align: left;">Mandatory <strong>CM2 pre-projection
+boundary</strong> (<code>T6/VG-6</code>); iterative until pass; failure
+re-enters conceptual design</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Projection Test</strong>
+(<code>Verification.ProjectionTest</code>)</td>
+<td style="text-align: left;">Each <strong>projection</strong> against
+the certified concept — code, diagram, presentation, infographic,
+documentation, guideline, HTML; traceability, legend, reader fidelity,
+no drift</td>
+<td style="text-align: left;"><code>Cognitive</code> (narrative/visual)
+or <code>Mixed</code> (code first-class: compile + mechanical/behavioral
+proof + cognitive trace); Provider/Joint</td>
+<td style="text-align: left;">During
+<code>Execution.ProjectionDelivery</code>, after CCT certification;
+projections never outrun the certified concept</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Acceptance Test</strong>
+(<code>Verification.AcceptanceTest</code>)</td>
+<td style="text-align: left;">The <strong>delivered outcome</strong> in
+the Client context against Intent/Scope/Conditions of Satisfaction and
+dissemination criteria</td>
+<td style="text-align: left;"><code>Cognitive</code> or
+<code>Mixed</code>; <strong>Client</strong> viewpoint</td>
+<td style="text-align: left;">At Execution → Acceptance; yields
+<code>Accept</code> or reopens the relevant projection/concept task</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Agreed DoD &amp; two-viewpoint rule:</strong> at Negotiation
+the Client and Provider agree the <strong>Definition of Done</strong> —
+the CCT test set, acceptance criteria, and projection
+requirements/verification. <strong>Provider Done ≠ Client
+Accepted</strong> (<code>INV-SDLC-019/020</code>): Provider verification
+proves against the DoD; Client Acceptance verifies the outcome. Maturity
+labels (not gate IDs): <strong>CM1 Concept Baseline</strong> →
+<strong>CM2 Projection-Ready Concept</strong> → <strong>CM3 Accepted
+Solution</strong>; CfA gates remain the authority gates.</p>
+<p><strong>Real-iron anchors (<code>VG-6</code> +
+<code>VG-7</code>).</strong> Group behavior with neutral tokens before
+Deferred Concise Naming (<code>T1–T5</code>), walk
+<code>test Name binds Module</code> (<code>UC-*</code>) on 1D Pseudocode
+(<code>T6/VG-6</code> cognitive walk), and prove on <strong>real
+iron</strong> (<code>T7/VG-7</code>) — over mocks that verify hollow
+shells. A Cohesive Module keeps exclusive authority over the
+<em>writes</em> and exposes unlimited read projections; tests assert the
+real state delta and the emitted event traces, not a simulated
+double.</p>
 <ul>
 <li><strong>Unified Module Ontology
 (<code>Modular_Concept §1–§4</code>):</strong> Every module declaration
@@ -1641,8 +1901,36 @@ resulting proof boundary reported honestly. A cognitive PASS at
 <code>VG-7</code> (Non-Substitution Law). <em>(Modular_Attention-paper
 §10; <code>Modular_Concept-concept.md §7.1</code>,
 <code>INV-MCC-018</code>.)</em></p>
+<h3 id="one-living-language-sdd-ddd-tdd">8.4 One Living Language: SDD +
+DDD + TDD</h3>
+<p>The three industry practices are rescued as <strong>one
+language</strong>, not three workflows with mapping tax:</p>
+<ul>
+<li><strong>SDD (Spec-Driven Development):</strong> write the
+specification first — in FLUID, specifications <em>are</em> the living
+<strong>Conceptual Model</strong> (<code>*-concept.md</code>);
+downstream artifacts are projections.</li>
+<li><strong>DDD (Domain-Driven Design):</strong> model the problem
+domain in its own language — the Concept <em>is</em> the domain model,
+with Contracts, Lenses, Invariants, and Events.</li>
+<li><strong>TDD (Test-Driven Development):</strong> test first — but
+first-citizen tests are the <strong>Conceptual Cohesive Tests</strong>
+(<code>Cognitive|Mixed</code>) on the concept, followed by
+<strong>Projection Tests</strong> (code first-class <code>Mixed</code>)
+and <strong>Acceptance Tests</strong> in the Client context.</li>
+</ul>
+<p><strong>Concept sovereign; zero mapping tax; full names
+first.</strong> A projection is rebuilt from the certified concept —
+never a competing source of truth; code, diagrams, docs, decks,
+guidelines, and HTML are deterministic/reader projections; any semantic
+change updates the concept first and re-certifies (CM2) before
+re-projection.</p>
 <blockquote>
 <p><strong>Deeper reading:</strong>
+<code>FLUID_SDLC-concept.md §4.5</code> (<code>INV-SDLC-019/020</code>);
+<code>Modular_Concept-concept.md §7.0</code>;
+<code>Document-concept.md §3.1</code>;
+<code>SDLC_v2_Distinction_Matrix.md</code>;
 <code>Modular_Attention-paper §10</code> (Iron Proof / the Modular Test
 — real collaborators, no mocks);
 <code>Modular_Concept-concept.md §7.1</code> (Collaborator Fidelity
@@ -1902,7 +2190,15 @@ afternoon; the AI assistant answers policy questions accurately because
 its context is bounded, cohesive, and free of contradictions.</li>
 </ul>
 <hr />
-<h2 id="the-verification-triad">10. The Verification Triad</h2>
+<h2 id="the-verification-cost-triad-complexity-comments-understanding">10.
+The Verification Cost Triad (Complexity · Comments · Understanding)</h2>
+<blockquote>
+<p>This is the <strong>cost model</strong> of verification latency
+(<code>Lᵥ</code>) — three coupled <em>levers</em>. It is distinct from
+the three cohesive verification <strong>test families</strong>
+(Conceptual Cohesive Tests · Projection Tests · Acceptance Tests)
+defined in §8.3.</p>
+</blockquote>
 <p>Verification has three levers, and they are <strong>coupled</strong>,
 not independent. Write the cost as one function:</p>
 <pre><code>Lᵥ ≈ Σ (local-complexity cost per unit)  +  Σ (boundary/traversal cost)  +  (comment-drift risk)
@@ -1995,6 +2291,11 @@ criteria (<code>Decomposability</code>, <code>Composability</code>,
 in tool-call count) are <strong>n = 1</strong> self-measurements — real,
 but single-system. They are shared <em>with the full replication
 protocol</em> so you can reproduce them.</li>
+<li><strong>Pilot discipline.</strong> Controlled A/B piloting was
+removed from the SDLC source docs (Author ruling 2026-12-29); any future
+pilot is a <strong>proposal</strong> with explicit measures and a
+decision rule — never a reported result. Delivery data overrides
+claims.</li>
 </ul>
 <blockquote>
 <p><strong>Our formulas and thresholds are calibrated hypotheses, not

@@ -7,30 +7,18 @@
 
 ## §1 Authority and Boundary
 
-This guideline is a Python host-language projection. It specializes:
-
-- `FLUID-concept.md` for cohesion, Contracts, Fractal Menu choices, and modular tradeoffs;
-- `Modular_Concept-concept.md` for Concepts, Roles, Facts, companion implementations, proof-substrate selection (§7); naming, placement, design, and bounded execution belong to `FLUID_SDLC-concept.md §4`;
-- `FLUID_Pseudocode-protocol.md` for the substrate-neutral grammar and construct spine.
-
-It does not redefine those authorities. When this guideline conflicts with a
-current governing Concept or protocol, the governing source wins and this
-guideline requires refinement.
+This guideline is a Python host-language specialization (Specialized Concept, `INV-OWN-003/005`). Shared authority, boundary, twin-taxonomy core, and shared frames: `Design_Spine-guideline.md` §1–§11 (ruling F1 = A, `INV-FRAG-005`). Host specifics: §1.2 baseline, §2 path projection, §3–§5, §6 translation table, §7–§11.
 
 ### 1.1 Ownership Boundary
 
-FLUID naming authority stops at the ownership boundary.
+Boundary law: `Design_Spine-guideline.md` §1.1. Host application:
 
 - Apply this guideline to Python identities we own and intentionally forge.
 - Preserve borrowed Python, library, legacy, JSON, XML, database, REST, generated
   schema, and shared-model vocabulary exactly when contract fidelity requires it.
 - Prefer direct use of an authoritative shared contract over a cosmetic local
   dataclass, wrapper, or mapper.
-- Translate only when contracts materially differ, and localize that translation
-  at the boundary that owns the difference.
-
-The objective is Babel collapse: remove redundant translation, not foreign
-vocabulary that our system has promised to honor.
+- Translation boundary + Babel collapse: `Design_Spine-guideline.md` §1.1.
 
 ### 1.2 Supported Python Baseline
 
@@ -42,14 +30,9 @@ version-qualified translations; it does not silently weaken this guideline.
 
 ## §2 Twin Taxonomy and Companion Structure
 
-Every sovereign FLUID Concept has aligned cognitive and mechanical substrates.
-The roots remain physically separate; their relative semantic coordinate mirrors
-exactly at the Concept segment.
+Twin-taxonomy core: `Design_Spine-guideline.md` §2. Host mechanical projection:
 
 ```text
-Cognitive:
-<dkr>/concepts/<relativeScope>/<Concept>/<Concept>-concept.md
-
 Mechanical (atomic module-as-Concept):
 src/<organizationRoot>/<relativeScope>/<Concept>.py
 
@@ -91,10 +74,7 @@ segment name and its casing, not at the file/folder arity.
 
 ### 2.2 Colocation Means One Semantic Cell
 
-The same Concept coordinate gathers the mechanical matter that changes and must
-be verified together:
-
-- cognitive behavior and intent remain in `<Concept>-concept.md`;
+Colocation core: `Design_Spine-guideline.md` §2.2. Host mechanical matter:
 - Python behavior and state remain in the mirrored Concept module/package;
 - tests and owned fixtures remain in their mirrored roots;
 - external configuration, migrations, and borrowed contracts remain with their
@@ -295,7 +275,7 @@ create a framework-free wrapper merely to satisfy layering style.
 
 ### 5.3 Persistence and ORM
 
-- Persistence is delegated behavior behind an intentional Role.
+- Persistence is delegated behavior behind an intentional Role. (`Design_Spine-guideline.md` §1.1).
 - ORM models (SQLAlchemy/Django) may retain framework-required forms and names.
 - Do not distribute query/session calls throughout the business narrative.
 - Transactions and sessions settle at a declared boundary; remote calls and locks
@@ -303,7 +283,7 @@ create a framework-free wrapper merely to satisfy layering style.
 
 ### 5.4 Configuration and Secrets
 
-- Configuration values are Facts supplied through an owned Contract.
+- Configuration values are Facts supplied through an owned Contract. (`Design_Spine-guideline.md` §1.1).
 - Settings objects, env vars, and config clients are delivery mechanisms, not
   semantic owners.
 - Keep secret material outside committed configuration.
@@ -352,10 +332,12 @@ naming, and framework accidentals are governed by §§1–5 above.
 | `step Name: { ... }` | Inline the statements in the enclosing function and keep the step name in the cognitive companion; emit no structural comment or synthetic Python scope |
 | `retry(P) { ... } trap (E e) { ... }` | Bounded `for attempt in range(P.maxAttempts): try: ... except E as e: ...`; apply declared backoff with `time.sleep(...)` in synchronous behavior or `await asyncio.sleep(...)` in asynchronous behavior, selected by the enclosing behavior's execution Contract |
 | `emit Event(...) on ch` | `ch.emit(Event(...))` through the bound channel instance (`on ch` selects it; omitted = default routing) |
-| `test S binds M { verify ... }` (`scenario S refines m`) | `pytest` function `def test_S(): ...` in `test_<Concept>.py`, binding `M` and preserving test identity after the discovery prefix |
+| `test S binds M { verify ... }` (legacy `scenario S refines m`, transitional) | `pytest` function `def test_S(): ...` in `test_<Concept>.py`, binding `M` and preserving test identity after the discovery prefix |
 | `aspect Name { ... }` | Callable decorator class `class Name:` implementing `__call__(self, target)` |
 | `advice around b(...)` | `@functools.wraps(target)` wrapper created by `Name.__call__` |
 | `proceed(...)` | `return target(*args, **kwargs)` inside that wrapper |
+| `module Name uses [Aspect]` | decorator/middleware registration at the boundary — an earned interceptor Role |
+| `pointcut P = Module.behavior(params) -> Type` / `grant view to [P]` | declared selector function/pattern; a grant projects to an explicit view argument |
 
 Python has no first-class aspects or named blocks. The callable-decorator and
 same-frame inline projections above are the deterministic equivalents and must
@@ -408,7 +390,7 @@ make directory trees look identical.
 
 Before accepting Python design:
 
-- [ ] The Concept companion contains runnable owned behavior and intent.
+- [ ] Shared core checklist (`Design_Spine-guideline.md` §9) satisfied.
 - [ ] The Python module/package mirrors the Concept coordinate and exact Concept casing.
 - [ ] The same-named sovereign unit owns cohesive state and behavior.
 - [ ] Atomic module-to-package promotion preserved one sovereign home and the public import Contract.
@@ -448,8 +430,7 @@ The Architect ratified these Python-specific refinements on 2026-09-19:
 - **`PG-D7` — Supported baseline:** deterministic targets assume Python 3.11+;
   older constrained runtimes declare explicit backports or qualified mappings.
 
-These decisions are integrated into §§1–3. This section preserves the
-ratification trace and does not duplicate the operative rules.
+These decisions integrate into this host guideline; this section preserves the ratification trace and does not duplicate operative rules (`Design_Spine-guideline.md` §10).
 
 ## §11 Provenance
 
